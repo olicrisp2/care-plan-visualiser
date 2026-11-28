@@ -3,49 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chiropractic Care-Plan Visualiser v2</title>
+  <title>Chiropractic Care-Plan Visualiser v2.1</title>
   <style>
     /* =========================================================================
-       DESIGN TOKENS & BASE RESET (100% Inline — Zero External Dependencies)
+       WARM-CLINICAL DESIGN TOKENS (100% Inline — Zero External Dependencies)
        ========================================================================= */
     :root {
-      --bg-page: #f8fafc;       /* Slate 50 */
+      /* Canvas & Surfaces */
+      --bg-canvas: #f7f8f5;       /* Warm off-white / soft stone */
       --bg-card: #ffffff;
-      --bg-subtle: #f1f5f9;     /* Slate 100 */
-      --bg-hover: #e2e8f0;      /* Slate 200 */
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --bg-subtle: #eff2ed;       /* Soft warm neutral tint */
+      --bg-hover: #e4e8e3;
+      --border: #e4e8e3;
+      --border-strong: #cdd4cc;
 
-      --teal: #0f766e;          /* Primary Clinical Teal */
-      --teal-dark: #115e59;
-      --teal-soft: #f0fdfa;
-      --teal-border: #99f6e4;
+      /* Primary Clinical Authority — Deep Clinical Teal & Slate */
+      --teal: #0f5c5c;
+      --teal-dark: #0b4646;
+      --teal-soft: #eaf3f2;
+      --teal-border: #b6d6d5;
 
-      --emerald: #059669;       /* Savings & NICE Evidence */
-      --emerald-soft: #ecfdf5;
-      --emerald-border: #a7f3d0;
-
-      --amber: #d97706;         /* Nudges & PR Checkpoints */
-      --amber-dark: #92400e;
-      --amber-soft: #fffbeb;
-      --amber-border: #fcd34d;
-
-      --coral: #dc2626;         /* Boom-Bust Flare Wave */
-      --coral-soft: #fef2f2;
-      --coral-border: #fecaca;
-
-      --slate-900: #0f172a;
+      --slate-900: #1e293b;       /* Clinical Slate */
       --slate-700: #334155;
       --slate-600: #475569;
       --slate-500: #64748b;
       --slate-400: #94a3b8;
 
+      /* Positive Milestones & Savings — Muted Sage / Forest Green */
+      --sage: #2d6a4f;
+      --sage-dark: #1f4f3a;
+      --sage-soft: #eaf3ee;
+      --sage-border: #b7d7c5;
+
+      /* Caution, Nudges, Flare Pattern & Unavailable Dates — Warm Amber / Terracotta */
+      --amber: #b45309;
+      --terracotta: #c26d2d;
+      --amber-dark: #853d07;
+      --amber-soft: #fef5ea;
+      --amber-border: #ecc89b;
+
+      /* Radii & Depth */
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
-      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.18);
+      --shadow-sm: 0 1px 2px rgba(30, 41, 59, 0.05);
+      --shadow-md: 0 4px 14px rgba(30, 41, 59, 0.07);
+      --shadow-lg: 0 20px 44px rgba(30, 41, 59, 0.18);
     }
 
     *, *::before, *::after {
@@ -56,14 +59,17 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
+      background-color: var(--bg-canvas);
       color: var(--slate-900);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
-    button {
+    button, input {
       font-family: inherit;
+    }
+
+    button {
       cursor: pointer;
       border: none;
       background: none;
@@ -82,7 +88,7 @@
     }
 
     .header-inner {
-      max-width: 1500px;
+      max-width: 1520px;
       margin: 0 auto;
       padding: 11px 20px;
       display: flex;
@@ -102,7 +108,7 @@
       width: 40px;
       height: 40px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--teal) 0%, #0d9488 100%);
+      background: linear-gradient(135deg, var(--teal) 0%, var(--sage) 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -142,27 +148,27 @@
       font-weight: 600;
     }
 
-    .pill-zero-phi {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border: 1px solid var(--emerald-border);
+    .pill-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
     }
 
-    .pill-gcc {
+    .pill-teal {
       background: var(--teal-soft);
       color: var(--teal);
       border: 1px solid var(--teal-border);
     }
 
     /* =========================================================================
-       2-COLUMN IPAD LANDSCAPE WORKSPACE (38% LEFT / 62% RIGHT)
+       2-COLUMN IPAD LANDSCAPE WORKSPACE (40% LEFT / 60% RIGHT)
        ========================================================================= */
     .workspace {
-      max-width: 1500px;
+      max-width: 1520px;
       margin: 0 auto;
-      padding: 16px 20px 32px;
+      padding: 16px 20px 36px;
       display: grid;
-      grid-template-columns: 38% 62%;
+      grid-template-columns: 40% 60%;
       gap: 18px;
       align-items: start;
     }
@@ -241,8 +247,46 @@
     }
 
     /* =========================================================================
-       LEFT COLUMN: PRESETS, DURATION, STEPPERS, NUDGES
+       LEFT COLUMN: PRESETS WITH HIDE/SHOW, FLEXIBLE DURATION, STEPPERS
        ========================================================================= */
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-chip {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .btn-chip:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+    .btn-chip.amber:hover {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .preset-panel {
+      display: block;
+    }
+    .preset-panel.hidden {
+      display: none;
+    }
+
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -250,7 +294,7 @@
     }
 
     .preset-btn {
-      min-height: 42px;
+      min-height: 44px;
       padding: 8px 10px;
       border-radius: 10px;
       font-size: 12px;
@@ -264,13 +308,11 @@
       justify-content: center;
       transition: all 0.15s ease;
     }
-
     .preset-btn:hover {
       background: var(--teal-soft);
       border-color: var(--teal-border);
       color: var(--teal-dark);
     }
-
     .preset-btn.active {
       background: var(--teal);
       border-color: var(--teal);
@@ -281,105 +323,62 @@
     .preset-tag {
       font-size: 10px;
       font-weight: 500;
-      opacity: 0.82;
-      margin-top: 1px;
+      opacity: 0.85;
+      margin-top: 2px;
     }
 
-    .btn-text-reset {
-      min-height: 32px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--slate-500);
-      background: var(--bg-subtle);
-      transition: all 0.15s;
-    }
-    .btn-text-reset:hover {
-      background: var(--coral-soft);
-      color: var(--coral);
-    }
-
-    .duration-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-    }
-
-    .dur-btn {
-      min-height: 40px;
-      border-radius: 10px;
-      font-size: 12.5px;
+    .active-preset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
       font-weight: 700;
-      background: var(--bg-subtle);
-      color: var(--slate-700);
-      border: 1px solid var(--border);
-      transition: all 0.15s;
-    }
-    .dur-btn:hover { background: var(--bg-hover); }
-    .dur-btn.active {
-      background: var(--teal);
-      color: #ffffff;
-      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 2px;
     }
 
-    /* Smart Pricing-Cliff Nudge Banners */
-    .nudge-stack {
+    /* Flexible Duration Stepper (1-24 Weeks) */
+    .duration-bar {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+    }
+
+    .dur-stepper {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
-    .nudge-stack:empty { display: none; }
 
-    .nudge-card {
-      background: var(--amber-soft);
-      border: 1.5px solid var(--amber-border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      color: var(--amber-dark);
-      box-shadow: var(--shadow-sm);
+    .dur-readout {
+      min-width: 78px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate-900);
+      font-variant-numeric: tabular-nums;
     }
 
-    .nudge-body {
-      display: flex;
-      gap: 9px;
-      align-items: flex-start;
-      font-size: 12.5px;
-      line-height: 1.4;
+    .dur-pr-meta {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--slate-600);
+      line-height: 1.35;
+    }
+    .dur-pr-meta strong {
+      color: var(--teal);
     }
 
-    .nudge-actions {
-      margin-top: 9px;
-      padding-left: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn-nudge {
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--amber);
-      color: #ffffff;
-      transition: opacity 0.15s;
-    }
-    .btn-nudge:hover { opacity: 0.92; }
-
-    .btn-nudge-ghost {
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      background: #ffffff;
-      color: var(--amber-dark);
-      border: 1px solid var(--amber-border);
-    }
-
-    /* Pool Status Badges */
+    /* Pool Badges & Modality Steppers */
     .pool-badge {
       padding: 4px 10px;
       border-radius: 999px;
@@ -395,12 +394,11 @@
       border-color: var(--teal-border);
     }
     .pool-badge.t2 {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border-color: var(--emerald-border);
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-color: var(--sage-border);
     }
 
-    /* Modality Steppers (40px+ Touch Targets) */
     .mod-list {
       display: flex;
       flex-direction: column;
@@ -475,7 +473,7 @@
       color: var(--teal);
       border: 1px solid var(--teal-border);
     }
-    .step-plus:hover { background: #ccfbf1; }
+    .step-plus:hover { background: #d6e9e8; }
 
     .step-val {
       width: 28px;
@@ -486,7 +484,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Pool C Orthotics 4-Way Bar */
+    /* Pool C Orthotics 4-Way Selector */
     .orth-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -521,8 +519,325 @@
     }
 
     /* =========================================================================
-       RIGHT COLUMN: ROAD TO RECOVERY SVG & EVIDENCE DRAWER
+       NEW SCHEDULING & AVAILABILITY PANEL (START DATE, DAYS, TIMES, MINI-CAL)
        ========================================================================= */
+    .date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+    }
+
+    .date-input {
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .date-input:focus {
+      outline: 2px solid var(--teal);
+      border-color: var(--teal);
+    }
+
+    .span-readout {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .sub-label {
+      margin: 12px 0 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .day-pill {
+      min-height: 36px;
+      min-width: 48px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--slate-600);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .day-pill:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+    .day-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .time-pill {
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--slate-600);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .time-pill:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+    .time-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    /* Compact Interactive Mini-Calendar for "Cannot Do" Dates */
+    .mini-cal {
+      margin-top: 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .cal-month-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .cal-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--slate-700);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-nav-btn:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      margin-bottom: 4px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .cal-day {
+      height: 34px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.12s;
+      color: var(--slate-400);
+      background: transparent;
+    }
+
+    .cal-day.in-plan {
+      background: #ffffff;
+      color: var(--slate-900);
+      border: 1px solid var(--border);
+    }
+    .cal-day.in-plan:hover {
+      border-color: var(--terracotta);
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+    }
+
+    .cal-day.is-start {
+      border-color: var(--teal);
+      box-shadow: inset 0 0 0 1px var(--teal);
+    }
+
+    .cal-day.is-blocked {
+      background: var(--amber) !important;
+      color: #ffffff !important;
+      border-color: var(--amber) !important;
+      font-weight: 800;
+    }
+
+    .cal-day.outside-clickable:hover {
+      background: var(--bg-subtle);
+      color: var(--slate-700);
+    }
+
+    .cal-legend {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      color: var(--slate-500);
+    }
+
+    .blocked-chips {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .amber-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+    }
+    .amber-chip button {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--amber);
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    /* =========================================================================
+       RIGHT COLUMN: EVIDENCE DRAWER, ROAD TO RECOVERY SVG, SCHEDULE, NUDGES
+       ========================================================================= */
+    .evidence-drawer {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .evidence-trigger {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .evidence-trigger:hover { background: var(--bg-canvas); }
+
+    .evidence-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .ev-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .ev-badge.sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
+    }
+    .ev-badge.amber {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+    }
+    .ev-badge.slate {
+      background: var(--bg-subtle);
+      color: var(--slate-600);
+      border: 1px solid var(--border-strong);
+    }
+
+    .ev-chevron {
+      color: var(--slate-500);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .evidence-drawer.open .ev-chevron {
+      transform: rotate(180deg);
+    }
+
+    .evidence-content {
+      display: none;
+      padding: 12px 15px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-canvas);
+      font-size: 12.5px;
+      color: var(--slate-700);
+      line-height: 1.5;
+    }
+    .evidence-drawer.open .evidence-content {
+      display: block;
+    }
+
+    .ev-adjunct-warn {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-dark);
+      font-size: 11.5px;
+    }
+
     .visual-head {
       display: flex;
       align-items: flex-start;
@@ -541,7 +856,7 @@
 
     .visual-title {
       margin: 0;
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--slate-900);
     }
@@ -592,11 +907,13 @@
       height: 16px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
       transition: transform 0.2s;
     }
-    .switch.on { background: var(--amber); }
-    .switch.on::after { transform: translateX(14px); }
+    .switch.on-amber { background: var(--terracotta); }
+    .switch.on-amber::after { transform: translateX(14px); }
+    .switch.on-teal { background: var(--teal); }
+    .switch.on-teal::after { transform: translateX(14px); }
 
     .svg-frame {
       width: 100%;
@@ -612,90 +929,7 @@
       height: auto;
     }
 
-    /* Collapsible 1-Tap Clinical Evidence & NICE Note Drawer */
-    .evidence-drawer {
-      margin-top: 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--bg-page);
-      overflow: hidden;
-    }
-
-    .evidence-trigger {
-      width: 100%;
-      min-height: 44px;
-      padding: 9px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: left;
-      transition: background 0.15s;
-    }
-    .evidence-trigger:hover { background: var(--bg-subtle); }
-
-    .evidence-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex-wrap: wrap;
-    }
-
-    .ev-badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .ev-badge.green {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border: 1px solid var(--emerald-border);
-    }
-    .ev-badge.amber {
-      background: var(--amber-soft);
-      color: var(--amber-dark);
-      border: 1px solid var(--amber-border);
-    }
-    .ev-badge.slate {
-      background: var(--bg-subtle);
-      color: var(--slate-600);
-      border: 1px solid var(--border-strong);
-    }
-
-    .ev-chevron {
-      color: var(--slate-500);
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-    .evidence-drawer.open .ev-chevron {
-      transform: rotate(180deg);
-    }
-
-    .evidence-content {
-      display: none;
-      padding: 12px 14px 14px;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-      font-size: 12.5px;
-      color: var(--slate-700);
-      line-height: 1.5;
-    }
-    .evidence-drawer.open .evidence-content {
-      display: block;
-    }
-
-    .ev-adjunct-warn {
-      margin-top: 9px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      color: var(--amber-dark);
-      font-size: 11.5px;
-    }
-
-    /* Compact Weekly Session Schedule Strip */
+    /* Weekly Calendar Roadmap */
     .legend-strip {
       display: flex;
       flex-wrap: wrap;
@@ -721,27 +955,32 @@
     }
 
     .week-card {
-      background: var(--bg-page);
+      background: var(--bg-canvas);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px;
       min-height: 74px;
     }
     .week-card.is-pr {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
     }
 
     .week-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 4px;
       margin-bottom: 5px;
     }
     .week-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--slate-900);
+    }
+    .week-date {
+      font-weight: 500;
+      color: var(--slate-500);
     }
     .pr-chip {
       font-size: 9.5px;
@@ -749,9 +988,10 @@
       padding: 2px 5px;
       border-radius: 5px;
       color: #ffffff;
+      flex-shrink: 0;
     }
-    .pr-chip.pr1 { background: var(--amber); }
-    .pr-chip.pr2 { background: var(--teal); }
+    .pr-chip.pr1 { background: var(--terracotta); }
+    .pr-chip.pr2 { background: var(--sage); }
 
     .pill-list {
       display: flex;
@@ -779,35 +1019,108 @@
       border-radius: 50%;
       flex-shrink: 0;
     }
+    .avoid-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .rest-txt {
       font-size: 10.5px;
       color: var(--slate-400);
       font-style: italic;
     }
 
+    /* Smart Pricing-Cliff Nudge Banners (Warm Amber) */
+    .nudge-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nudge-stack:empty { display: none; }
+
+    .nudge-card {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      color: var(--amber-dark);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nudge-body {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      line-height: 1.4;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .btn-nudge {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--amber);
+      color: #ffffff;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+    .btn-nudge:hover { opacity: 0.92; }
+
+    .btn-nudge-ghost {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+      white-space: nowrap;
+    }
+
     /* =========================================================================
-       SHARED DECISION-MAKING 3-COLUMN OPTION GRID (IPDAS / OPTION-GRID)
+       SHARED DECISION-MAKING OPTION GRID (2-COL DEFAULT / 3-COL WITH STARTER)
        ========================================================================= */
     .option-grid {
       display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .option-grid.three-col {
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
     }
     @media (max-width: 760px) {
-      .option-grid { grid-template-columns: 1fr; }
+      .option-grid, .option-grid.three-col {
+        grid-template-columns: 1fr;
+      }
     }
 
     .opt-card {
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 13px;
+      padding: 14px;
       background: #ffffff;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.15s ease;
-      position: relative;
     }
     .opt-card:hover { border-color: var(--border-strong); }
 
@@ -815,6 +1128,10 @@
       border-color: var(--teal);
       background: var(--teal-soft);
       box-shadow: 0 0 0 1px var(--teal);
+    }
+
+    .opt-card.hidden-card {
+      display: none;
     }
 
     .opt-top {
@@ -858,7 +1175,7 @@
 
     .opt-name {
       margin: 0 0 6px;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--slate-900);
     }
@@ -866,18 +1183,18 @@
     .opt-price-row {
       display: flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .opt-price {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 800;
       color: var(--slate-900);
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
     }
     .opt-strike {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--slate-400);
       text-decoration: line-through;
       font-variant-numeric: tabular-nums;
@@ -893,13 +1210,13 @@
     .save-pill {
       display: inline-block;
       margin-bottom: 8px;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border: 1px solid var(--emerald-border);
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
     }
 
     .opt-bullets {
@@ -914,7 +1231,7 @@
       color: var(--slate-600);
     }
 
-    /* Inline Instalment Toggle inside Option 3 */
+    /* Inline Instalment Toggle */
     .inst-wrap {
       margin-top: 10px;
       padding-top: 9px;
@@ -930,9 +1247,9 @@
       border: 1px solid var(--border);
     }
     .inst-btn {
-      min-height: 30px;
+      min-height: 32px;
       border-radius: 7px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--slate-600);
       transition: all 0.15s;
@@ -1016,13 +1333,13 @@
     }
 
     /* =========================================================================
-       PRINT / PDF MODAL (1-PAGE A4 ZERO-PHI HANDOFF)
+       1-PAGE A4 FRONT-DESK BOOKING TICKET MODAL & PRINT LAYOUT
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(30, 41, 59, 0.58);
       backdrop-filter: blur(3px);
       overflow-y: auto;
       padding: 18px 14px;
@@ -1031,7 +1348,7 @@
     .modal-backdrop.open { display: block; }
 
     .modal-dialog {
-      max-width: 820px;
+      max-width: 830px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 16px;
@@ -1051,15 +1368,15 @@
     }
 
     .print-sheet {
-      padding: 20px 24px;
+      padding: 18px 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .sheet-top {
       border-bottom: 2px solid var(--teal);
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -1073,25 +1390,25 @@
       min-width: 155px;
     }
 
-    .print-ev-box {
-      background: var(--emerald-soft);
-      border: 1px solid var(--emerald-border);
-      border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 11.5px;
-      color: var(--slate-700);
-    }
-
     .print-agreed {
-      background: var(--bg-page);
+      background: var(--bg-canvas);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .print-ev-box {
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 11px;
+      color: var(--slate-700);
     }
 
     .tear-divider {
@@ -1112,37 +1429,37 @@
     }
 
     .fd-ticket {
-      border: 2px solid var(--slate-700);
+      border: 2px solid var(--slate-900);
       border-radius: 12px;
-      padding: 13px 15px;
-      background: var(--bg-page);
+      padding: 12px 14px;
+      background: var(--bg-canvas);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .fd-action-banner {
       background: var(--amber-soft);
-      border: 1.5px solid var(--amber);
+      border: 1.5px solid var(--terracotta);
       border-radius: 9px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       color: var(--amber-dark);
     }
 
     .fd-checks-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 16px;
-      margin-top: 6px;
-      font-size: 11.5px;
+      gap: 8px 15px;
+      margin-top: 5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--slate-900);
     }
 
     .cb {
       display: inline-block;
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border: 1.5px solid var(--slate-700);
       border-radius: 3px;
       margin-right: 5px;
@@ -1150,10 +1467,62 @@
       background: #ffffff;
     }
 
+    /* High-visibility Scheduling & Availability Reception Box */
+    .fd-sched-box {
+      background: #ffffff;
+      border: 1.5px solid var(--teal-border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fd-sched-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+      .fd-sched-grid { grid-template-columns: 1fr; }
+    }
+
+    .fd-sched-prefs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .fd-sched-prefs { grid-template-columns: 1fr; }
+    }
+
+    .fd-blackout-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed var(--amber-border);
+    }
+
+    .blackout-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+    }
+
     .fd-cols {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
     @media (max-width: 600px) {
       .fd-cols { grid-template-columns: 1fr; }
@@ -1163,8 +1532,8 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 11.5px;
+      padding: 8px 11px;
+      font-size: 11px;
     }
 
     .fd-box h4 {
@@ -1181,15 +1550,15 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .orth-prompt-bar {
       background: #ffffff;
       border: 1px dashed var(--teal);
       border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 11.5px;
+      padding: 6px 11px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--teal-dark);
       display: flex;
@@ -1199,13 +1568,18 @@
       flex-wrap: wrap;
     }
 
+    .print-week-compact.many-weeks {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
     /* =========================================================================
        A4 SINGLE-PAGE PRINT RULES
        ========================================================================= */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 7mm;
+        margin: 6mm;
       }
       body {
         background: #ffffff !important;
@@ -1228,13 +1602,17 @@
       }
       .print-sheet {
         padding: 0 !important;
-        gap: 8px !important;
+        gap: 7px !important;
       }
       .week-card {
-        min-height: 52px !important;
-        padding: 5px 6px !important;
+        min-height: 44px !important;
+        padding: 4px 5px !important;
       }
-      .fd-ticket, .print-agreed {
+      .sess-pill, .avoid-pill {
+        font-size: 9px !important;
+        padding: 1px 4px !important;
+      }
+      .fd-ticket, .print-agreed, .fd-sched-box {
         break-inside: avoid;
       }
     }
@@ -1256,13 +1634,13 @@
             </svg>
           </div>
           <div>
-            <h1 class="brand-title">Chiropractic Care-Plan Visualiser v2</h1>
-            <p class="brand-sub">Shared Decision-Making ROF Planner &amp; Front-Desk Handoff</p>
+            <h1 class="brand-title">Chiropractic Care-Plan Visualiser v2.1</h1>
+            <p class="brand-sub">Warm-Clinical ROF Planner, Availability Capture &amp; Front-Desk Ticket</p>
           </div>
         </div>
         <div class="header-badges">
-          <span class="pill-badge pill-gcc">GCC / ASA / NICE-Aligned</span>
-          <span class="pill-badge pill-zero-phi">
+          <span class="pill-badge pill-teal">GCC / ASA / NICE-Aligned</span>
+          <span class="pill-badge pill-sage">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
@@ -1275,30 +1653,46 @@
     <main class="workspace">
 
       <!-- ===================================================================
-           LEFT COLUMN (38%): CLINICIAN CONTROLS
+           LEFT COLUMN (40%): CLINICIAN CONTROLS
            =================================================================== -->
       <section class="col-left" aria-label="Clinician Controls">
 
-        <!-- 1. Condition-Matched Clinical Presets & Duration -->
+        <!-- 1. Condition Presets with Hide/Show Toggle + 2. Flexible Duration -->
         <div class="card">
-          <div class="card-head">
-            <p class="kicker">1. Condition-Matched Presets</p>
-            <button type="button" class="btn-text-reset" onclick="applyPreset('custom')">Reset / Custom</button>
+          <div class="card-head" style="margin-bottom:8px;">
+            <p class="kicker">1. Condition Presets</p>
+            <div class="head-actions">
+              <button type="button" id="toggle-presets-btn" class="btn-chip" onclick="togglePresetsPanel()">Hide Presets</button>
+              <button type="button" class="btn-chip amber" onclick="applyPreset('custom')">Clear / Custom</button>
+            </div>
           </div>
 
-          <div class="preset-grid" id="preset-buttons"></div>
+          <div id="preset-collapsed-summary" style="display:none; margin-bottom:4px;">
+            <span id="active-preset-chip" class="active-preset-pill">Active: LBP (NICE NG59)</span>
+          </div>
+
+          <div id="preset-panel" class="preset-panel">
+            <div class="preset-grid" id="preset-buttons"></div>
+          </div>
 
           <div class="divider"></div>
 
+          <!-- 2. Flexible Duration Stepper (1–24 Weeks) -->
           <div class="card-head" style="margin-bottom:8px;">
-            <p class="kicker">2. Plan Duration</p>
-            <span id="pr-header-note" style="font-size:11.5px; font-weight:700; color:var(--teal);">PR1: Wk 4 • PR2: Wk 8</span>
+            <p class="kicker">2. Plan Duration (1–24 Weeks)</p>
           </div>
-          <div class="duration-row" id="duration-buttons"></div>
+          <div class="duration-bar">
+            <div class="dur-stepper">
+              <button type="button" class="step-btn step-minus" aria-label="Decrease weeks" onclick="stepWeeks(-1)">−</button>
+              <span id="val-weeks" class="dur-readout">8 weeks</span>
+              <button type="button" class="step-btn step-plus" aria-label="Increase weeks" onclick="stepWeeks(1)">+</button>
+            </div>
+            <div class="dur-pr-meta" id="dur-pr-meta">
+              <div><strong>PR1:</strong> Week 4</div>
+              <div><strong>PR2:</strong> Week 8</div>
+            </div>
+          </div>
         </div>
-
-        <!-- 4. Smart Pricing-Cliff Nudge Banner (Dynamic) -->
-        <div id="nudge-stack" class="nudge-stack" aria-live="polite"></div>
 
         <!-- 3A. Pool A: Core Modalities -->
         <div class="card">
@@ -1313,7 +1707,7 @@
           <div class="mod-list">
             <div class="mod-row">
               <div class="mod-meta-wrap">
-                <span class="dot" style="background:#0f766e;"></span>
+                <span class="dot" style="background:#0f5c5c;"></span>
                 <div>
                   <p class="mod-title">Adjustments</p>
                   <p class="mod-desc">15m (10m roller bed + 5m adj)</p>
@@ -1328,7 +1722,7 @@
 
             <div class="mod-row">
               <div class="mod-meta-wrap">
-                <span class="dot" style="background:#059669;"></span>
+                <span class="dot" style="background:#2d6a4f;"></span>
                 <div>
                   <p class="mod-title">Massage &amp; Sports Rehab</p>
                   <p class="mod-desc">30m appointment</p>
@@ -1343,7 +1737,7 @@
 
             <div class="mod-row">
               <div class="mod-meta-wrap">
-                <span class="dot" style="background:#2563eb;"></span>
+                <span class="dot" style="background:#3b6e8c;"></span>
                 <div>
                   <p class="mod-title">Decompression</p>
                   <p class="mod-desc">30m appointment</p>
@@ -1371,7 +1765,7 @@
           <div class="mod-list">
             <div class="mod-row">
               <div class="mod-meta-wrap">
-                <span class="dot" style="background:#d97706;"></span>
+                <span class="dot" style="background:#c26d2d;"></span>
                 <div>
                   <p class="mod-title">Shockwave Therapy (rESWT)</p>
                   <p class="mod-desc">30m appointment</p>
@@ -1386,7 +1780,7 @@
 
             <div class="mod-row">
               <div class="mod-meta-wrap">
-                <span class="dot" style="background:#7c3aed;"></span>
+                <span class="dot" style="background:#6d597a;"></span>
                 <div>
                   <p class="mod-title">Stimpod</p>
                   <p class="mod-desc">30m appointment</p>
@@ -1401,7 +1795,7 @@
 
             <div class="mod-row">
               <div class="mod-meta-wrap">
-                <span class="dot" style="background:#e11d48;"></span>
+                <span class="dot" style="background:#9c5a6c;"></span>
                 <div>
                   <p class="mod-title">60-min Sports Massage</p>
                   <p class="mod-desc">60m appointment</p>
@@ -1416,26 +1810,96 @@
           </div>
         </div>
 
-        <!-- 3C. Pool C: Fixed Orthotics Fitting -->
+        <!-- 3C. Pool C: Fixed Orthotics -->
         <div class="card">
           <div class="card-head">
             <div>
               <h2 class="card-title">Pool C — Orthotics Fitting (30m)</h2>
-              <p class="card-sub">(£20 fitting waived if purchased)</p>
+              <p class="card-sub">£20 fitting fee waived if custom pair purchased</p>
             </div>
             <span id="pool-c-badge" class="pool-badge">£0</span>
           </div>
           <div class="orth-grid" id="orthotics-buttons"></div>
         </div>
 
+        <!-- 4. NEW Scheduling & Availability Panel (For Front Desk PDF) -->
+        <div class="card">
+          <div class="card-head" style="margin-bottom:8px;">
+            <div>
+              <h2 class="card-title">4. Scheduling &amp; Availability</h2>
+              <p class="card-sub">Captured for Front Desk booking ticket (Zero-PHI)</p>
+            </div>
+          </div>
+
+          <!-- Start Date Picker + Calculated UK Plan Window -->
+          <div class="date-row">
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--slate-700);">
+              Start Date:
+              <input type="date" id="start-date-input" class="date-input" onchange="onStartDateChange(this.value)" />
+            </label>
+            <span id="plan-span-text" class="span-readout">28 Nov 2026 – 22 Jan 2027</span>
+          </div>
+
+          <!-- Preferred Days of Week -->
+          <div class="sub-label">
+            <span>Preferred Days of the Week</span>
+            <span style="font-weight:500; color:var(--slate-500);">Tap to select</span>
+          </div>
+          <div class="pill-group" id="pref-days-group"></div>
+
+          <!-- Preferred Times of Day -->
+          <div class="sub-label">
+            <span>Preferred Times of Day</span>
+            <span style="font-weight:500; color:var(--slate-500);">Multi-select</span>
+          </div>
+          <div class="pill-group" id="pref-times-group"></div>
+
+          <!-- Interactive Unavailable / "Cannot Do" Mini-Calendar -->
+          <div class="sub-label">
+            <span>Unavailable / "Cannot Do" Dates</span>
+            <button type="button" id="clear-blocked-btn" class="btn-chip amber" style="min-height:26px; padding:2px 8px; font-size:10.5px; display:none;" onclick="clearBlockedDates()">Clear All</button>
+          </div>
+          <div class="mini-cal">
+            <div class="cal-head">
+              <button type="button" class="cal-nav-btn" aria-label="Previous month" onclick="shiftCalMonth(-1)">‹</button>
+              <span id="cal-month-title" class="cal-month-title">November 2026</span>
+              <button type="button" class="cal-nav-btn" aria-label="Next month" onclick="shiftCalMonth(1)">›</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+            </div>
+            <div id="cal-grid" class="cal-grid"></div>
+            <div class="cal-legend">
+              <span>Outlined = Plan window</span>
+              <span style="color:var(--amber); font-weight:700;">Amber = Cannot Do (tap any date)</span>
+            </div>
+          </div>
+
+          <div id="blocked-chips" class="blocked-chips"></div>
+        </div>
+
       </section>
 
       <!-- ===================================================================
-           RIGHT COLUMN (62%): PATIENT-FACING VISUAL
+           RIGHT COLUMN (60%): PATIENT-FACING VISUAL
            =================================================================== -->
       <section class="col-right" aria-label="Patient-Facing Visual">
 
-        <!-- 1. Road to Recovery SVG + 2. Evidence Drawer + 3. Weekly Schedule -->
+        <!-- 1. Collapsible 1-Tap Clinical Evidence & NICE Note Drawer -->
+        <div id="evidence-drawer" class="evidence-drawer">
+          <button type="button" class="evidence-trigger" aria-expanded="false" onclick="toggleEvidenceDrawer()">
+            <span class="evidence-left">
+              <strong style="font-size:13px; color:var(--slate-900);">Clinical Evidence &amp; NICE Note</strong>
+              <span id="ev-badge" class="ev-badge sage">NICE Guideline-Backed</span>
+            </span>
+            <svg class="ev-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="evidence-content" class="evidence-content"></div>
+        </div>
+
+        <!-- 2. Interactive Road to Recovery SVG + 3. Week-by-Week Calendar Roadmap -->
         <div class="card">
           <div class="visual-head">
             <div>
@@ -1443,7 +1907,7 @@
                 <h2 id="visual-plan-heading" class="visual-title">Guided Recovery Roadmap — 8 Weeks</h2>
                 <span id="visual-visits-chip" class="visits-chip">16 Visits</span>
               </div>
-              <p class="card-sub">Objective progress reviews at PR1 &amp; PR2 to decide whether to continue, taper, or pause</p>
+              <p id="visual-dates-sub" class="card-sub">Objective progress reviews at PR1 &amp; PR2 — continue, taper, or pause</p>
             </div>
 
             <div class="toggle-pill" role="switch" aria-checked="false" tabindex="0" onclick="toggleBoomBust()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBoomBust();}">
@@ -1455,71 +1919,66 @@
           <!-- Interactive SVG Chart -->
           <div id="recovery-svg-host" class="svg-frame"></div>
 
-          <!-- Collapsible 1-Tap Clinical Evidence & NICE Note Drawer -->
-          <div id="evidence-drawer" class="evidence-drawer">
-            <button type="button" class="evidence-trigger" aria-expanded="false" onclick="toggleEvidenceDrawer()">
-              <span class="evidence-left">
-                <strong style="font-size:12.5px; color:var(--slate-900);">Clinical Evidence &amp; NICE Note</strong>
-                <span id="ev-badge" class="ev-badge green">NICE Guideline-Backed</span>
-              </span>
-              <svg class="ev-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div id="evidence-content" class="evidence-content"></div>
-          </div>
-
           <!-- Active Modality Legend -->
           <div id="legend-strip" class="legend-strip"></div>
 
-          <!-- Compact Weekly Session Schedule Strip -->
+          <!-- Week-by-Week Calendar Roadmap -->
           <div id="week-grid" class="week-grid"></div>
         </div>
 
-        <!-- 4. Shared Decision-Making 3-Column Option Grid -->
+        <!-- 4. Smart Pricing-Cliff Nudges (Warm Amber Banner) -->
+        <div id="nudge-stack" class="nudge-stack" aria-live="polite"></div>
+
+        <!-- 5. Shared Decision-Making Investment Section with Starter Block Toggle -->
         <div class="card">
-          <div class="card-head">
+          <div class="card-head" style="margin-bottom:12px;">
             <div>
               <h2 class="card-title" style="font-size:15.5px;">Shared Decision-Making — Compare Your Options</h2>
-              <p class="card-sub">Select the option that best fits your goals and budget. PAYG is always available with zero pressure.</p>
+              <p class="card-sub">Select the option that fits your goals and budget. PAYG is always available with zero pressure.</p>
+            </div>
+
+            <!-- Starter Block Toggle (OFF by default) -->
+            <div class="toggle-pill" role="switch" aria-checked="false" tabindex="0" onclick="toggleStarterBlock()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStarterBlock();}">
+              <span class="toggle-text">Show 6-Session Starter Block</span>
+              <span id="starter-switch" class="switch"></span>
             </div>
           </div>
 
-          <div class="option-grid">
+          <div id="option-grid" class="option-grid">
             <!-- Option 1: Pay-As-You-Go -->
             <div id="opt-card-payg" class="opt-card" onclick="selectOption('payg')">
               <div>
                 <div class="opt-top">
-                  <span class="opt-kicker">Option 1</span>
+                  <span class="opt-kicker">Pay-As-You-Go</span>
                   <span class="opt-radio"></span>
                 </div>
-                <h3 class="opt-name">Pay-As-You-Go</h3>
+                <h3 class="opt-name">Pay Per Visit (PAYG)</h3>
                 <div class="opt-price-row">
                   <span id="opt1-total" class="opt-price">£0</span>
                 </div>
                 <p id="opt1-weekly" class="opt-weekly">£0 / week equivalent</p>
                 <ul class="opt-bullets">
-                  <li>• Pay per visit at reception</li>
-                  <li>• Full flexibility session-by-session</li>
-                  <li>• No upfront commitment</li>
+                  <li>• Pay per appointment at reception</li>
+                  <li>• Full session-by-session flexibility</li>
+                  <li>• Zero upfront commitment</li>
                 </ul>
               </div>
             </div>
 
-            <!-- Option 2: 6-Session Starter Block -->
-            <div id="opt-card-starter" class="opt-card" onclick="selectOption('starter')">
+            <!-- Option 2: 6-Session Starter Block (Hidden when toggle is OFF) -->
+            <div id="opt-card-starter" class="opt-card hidden-card" onclick="selectOption('starter')">
               <div>
                 <div class="opt-top">
-                  <span class="opt-kicker">Option 2</span>
+                  <span class="opt-kicker">Starter Option</span>
                   <span class="opt-radio"></span>
                 </div>
-                <h3 id="opt2-title" class="opt-name">6-Session Starter Block</h3>
+                <h3 class="opt-name">6-Session Starter Block</h3>
                 <div class="opt-price-row">
                   <span id="opt2-total" class="opt-price">£360</span>
                   <span id="opt2-strike" class="opt-strike">£420</span>
                 </div>
                 <p id="opt2-weekly" class="opt-weekly">£90–£120 / week (3–4 wks)</p>
-                <span id="opt2-save" class="save-pill">Save £60</span>
+                <span id="opt2-save" class="save-pill">You save £60</span>
                 <ul class="opt-bullets">
                   <li id="opt2-pool-note">• 6× Core sessions @ £60/ea</li>
                   <li>• Structured trial through PR1 review</li>
@@ -1532,7 +1991,7 @@
             <div id="opt-card-full" class="opt-card selected" onclick="selectOption('full')">
               <div>
                 <div class="opt-top">
-                  <span class="opt-kicker">Option 3 • Full Plan</span>
+                  <span class="opt-kicker">Structured Care Plan</span>
                   <span class="opt-radio"></span>
                 </div>
                 <h3 class="opt-name">Full Care Plan</h3>
@@ -1544,24 +2003,24 @@
                 <span id="opt3-save" class="save-pill" style="display:none;">You save £0</span>
                 <ul class="opt-bullets">
                   <li id="opt3-summary-bullet">• Full configured plan</li>
-                  <li>• PR1 objective review (taper or pause)</li>
+                  <li>• PR1 objective review (continue, taper, or pause)</li>
                   <li>• PR1 &amp; PR2 billed as standard sessions</li>
                 </ul>
               </div>
 
-              <!-- Inline Instalment Split Toggle -->
+              <!-- Inline Payment Split Selector -->
               <div class="inst-wrap" onclick="event.stopPropagation()">
-                <div class="inst-pills" role="group" aria-label="Instalment split">
+                <div class="inst-pills" role="group" aria-label="Payment split">
                   <button type="button" class="inst-btn active" data-inst="1" onclick="setInstalments(1)">Upfront</button>
                   <button type="button" class="inst-btn" data-inst="2" onclick="setInstalments(2)">2× Pay</button>
                   <button type="button" class="inst-btn" data-inst="4" onclick="setInstalments(4)">4× Pay</button>
                 </div>
-                <p id="opt3-inst-detail" class="inst-detail">Single payment of £0</p>
+                <p id="opt3-inst-detail" class="inst-detail">Single upfront payment of £0</p>
               </div>
             </div>
           </div>
 
-          <!-- 5. Action Footer -->
+          <!-- 6. Action Footer -->
           <div class="action-footer">
             <button type="button" class="btn-secondary" onclick="applyPreset('custom')">Reset Plan</button>
             <button type="button" class="btn-primary" onclick="openSummaryModal()">
@@ -1570,7 +2029,7 @@
                 <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
                 <rect x="6" y="14" width="12" height="8"></rect>
               </svg>
-              Generate Front-Desk &amp; Patient Summary (Print / PDF)
+              Generate Front-Desk PDF / Print
             </button>
           </div>
         </div>
@@ -1583,14 +2042,14 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- =======================================================================
-       1-PAGE A4 HANDOFF SUMMARY MODAL (ZERO-PHI)
+       UPGRADED 1-PAGE A4 FRONT-DESK BOOKING TICKET MODAL (ZERO-PHI)
        ======================================================================= -->
-  <div id="summary-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Front-Desk and Patient Summary">
+  <div id="summary-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Front-Desk Booking Ticket and Patient Summary">
     <div class="modal-dialog">
       <div class="modal-toolbar no-print">
         <div style="display:flex; align-items:center; gap:8px;">
-          <strong style="font-size:14px; color:var(--slate-900);">1-Page A4 Patient &amp; Front-Desk Summary</strong>
-          <span class="pill-badge pill-zero-phi" style="padding:2px 8px; font-size:10.5px;">Zero-PHI</span>
+          <strong style="font-size:14px; color:var(--slate-900);">1-Page A4 Patient &amp; Front-Desk Ticket</strong>
+          <span class="pill-badge pill-sage" style="padding:2px 8px; font-size:10.5px;">Zero-PHI</span>
         </div>
         <div style="display:flex; gap:8px;">
           <button type="button" class="btn-secondary" style="min-height:36px; padding:6px 14px;" onclick="closeSummaryModal()">Back to Editor</button>
@@ -1599,54 +2058,53 @@
       </div>
 
       <div class="print-sheet">
-        <!-- TOP HALF: PATIENT SUMMARY -->
+        <!-- TOP HALF: PATIENT VISUAL SUMMARY -->
         <div class="sheet-top">
           <div>
             <p class="kicker" style="color:var(--teal);">Personalised Care-Plan Summary</p>
-            <h2 id="p-title" style="margin:2px 0 0; font-size:17.5px; color:var(--slate-900);">8-Week Care Plan — LBP (NICE NG59)</h2>
+            <h2 id="p-title" style="margin:2px 0 0; font-size:17px; color:var(--slate-900);">8-Week Care Plan — LBP (NICE NG59)</h2>
           </div>
-          <div style="font-size:12px; font-weight:600; color:var(--slate-700); display:flex; gap:14px; flex-wrap:wrap;">
+          <div style="font-size:11.5px; font-weight:600; color:var(--slate-700); display:flex; gap:14px; flex-wrap:wrap;">
             <span>Patient Name: <span class="handwrite-line">&nbsp;</span></span>
             <span>Date: <span class="handwrite-line" style="min-width:86px;">&nbsp;</span></span>
           </div>
         </div>
 
-        <!-- Road to Recovery Visual -->
-        <div id="p-svg-host" class="svg-frame" style="padding:3px;"></div>
+        <!-- Road to Recovery SVG -->
+        <div id="p-svg-host" class="svg-frame" style="padding:2px;"></div>
 
-        <!-- Weekly Schedule Strip -->
+        <!-- Compact Weekly Schedule Summary -->
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; flex-wrap:wrap; gap:6px;">
             <p class="kicker">Weekly Care Schedule &amp; Checkpoints</p>
-            <span id="p-pr-line" style="font-size:11px; font-weight:700; color:var(--teal);">PR1 Review: Week 4 • PR2 Review: Week 8</span>
+            <span id="p-pr-line" style="font-size:11px; font-weight:700; color:var(--teal);">PR1: Week 4 • PR2: Week 8</span>
           </div>
-          <div id="p-week-grid" class="week-grid"></div>
+          <div id="p-week-grid" class="week-grid print-week-compact"></div>
         </div>
 
-        <!-- Agreed Option & Payment Summary -->
+        <!-- Agreed Option + Clinical Evidence Note -->
         <div class="print-agreed">
           <div>
             <p class="kicker">Agreed Care Option</p>
-            <p id="p-opt-title" style="margin:2px 0 0; font-size:13.5px; font-weight:700; color:var(--slate-900);">Option 3: Full Care Plan — Upfront</p>
-            <p id="p-opt-sub" style="margin:1px 0 0; font-size:11px; color:var(--slate-500);">PAYG is always available. Progress is objectively reviewed at PR1 to continue, taper, or pause.</p>
+            <p id="p-opt-title" style="margin:2px 0 0; font-size:13px; font-weight:700; color:var(--slate-900);">Full Care Plan — Upfront</p>
+            <p id="p-opt-sub" style="margin:1px 0 0; font-size:10.5px; color:var(--slate-500);">PAYG is always available. Progress is objectively reviewed at PR1 to continue, taper, or pause.</p>
           </div>
           <div style="text-align:right;">
-            <div id="p-opt-total" style="font-size:20px; font-weight:800; color:var(--slate-900); font-variant-numeric:tabular-nums;">£800</div>
-            <div id="p-opt-save" style="font-size:11px; font-weight:700; color:var(--emerald);">You Save £320 vs. PAYG</div>
+            <div id="p-opt-total" style="font-size:19px; font-weight:800; color:var(--slate-900); font-variant-numeric:tabular-nums;">£800</div>
+            <div id="p-opt-save" style="font-size:11px; font-weight:700; color:var(--sage);">You Save £320 vs. PAYG</div>
           </div>
         </div>
 
-        <!-- 1-Sentence NICE / Clinical Evidence Note -->
         <div id="p-ev-box" class="print-ev-box"></div>
 
-        <!-- DASHED TEAR / DIVIDER LINE -->
+        <!-- TEAR / DIVIDER LINE -->
         <div class="tear-divider">✂ Reception Booking Ticket (Internal Front-Desk Use)</div>
 
         <!-- BOTTOM HALF: RECEPTION BOOKING TICKET -->
         <div class="fd-ticket">
           <!-- Bold Action Banner -->
           <div class="fd-action-banner">
-            <div style="font-size:12px; font-weight:800; letter-spacing:0.02em;">
+            <div style="font-size:11.5px; font-weight:800; letter-spacing:0.02em;">
               ACTION FOR FRONT DESK: Lock in Weeks 1–4 + PR1 Date Today
             </div>
             <div class="fd-checks-row">
@@ -1654,28 +2112,47 @@
               <span><span class="cb"></span>Wk 2 Booked</span>
               <span><span class="cb"></span>Wk 3 Booked</span>
               <span><span class="cb"></span>Wk 4 Booked</span>
-              <span><span class="cb"></span>PR1 Date: ______ / ______</span>
+              <span><span class="cb"></span>PR1 Booked: _____ / _____</span>
             </div>
           </div>
 
+          <!-- High-Visibility Scheduling & Availability Box -->
+          <div class="fd-sched-box">
+            <div style="font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--teal);">
+              Scheduling &amp; Availability
+            </div>
+            <div class="fd-sched-grid">
+              <div><strong>Start Date:</strong> <span id="fd-start-date">—</span></div>
+              <div><strong>Est. PR1 Week:</strong> <span id="fd-pr1-date">—</span></div>
+              <div><strong>Est. PR2 Week:</strong> <span id="fd-pr2-date">—</span></div>
+            </div>
+            <div class="fd-sched-prefs">
+              <div><strong>Preferred Days:</strong> <span id="fd-pref-days">Any day</span></div>
+              <div><strong>Preferred Times:</strong> <span id="fd-pref-times">Any time</span></div>
+            </div>
+            <div class="fd-blackout-row">
+              <strong style="color:var(--amber-dark); font-size:11px;">DO NOT BOOK (Unavailable Dates):</strong>
+              <span id="fd-blackout-dates" style="display:inline-flex; flex-wrap:wrap; gap:4px;">None noted</span>
+            </div>
+          </div>
+
+          <!-- Booking Checklist & Billing Summary -->
           <div class="fd-cols">
-            <!-- Modality Booking List -->
             <div class="fd-box">
-              <h4>Modalities &amp; Appointment Durations</h4>
+              <h4>Reception Booking Checklist</h4>
               <ul id="fd-mods" class="fd-list"></ul>
             </div>
 
-            <!-- Billing Summary -->
             <div class="fd-box">
-              <h4>Billing Pool &amp; Payment Summary</h4>
+              <h4>Billing Pools &amp; Payment</h4>
               <ul id="fd-billing" class="fd-list"></ul>
             </div>
           </div>
 
-          <!-- Dedicated Orthotics Prompt Checkbox -->
+          <!-- Dedicated Orthotics Assessment Checkbox -->
           <div class="orth-prompt-bar">
-            <span><span class="cb"></span><strong>Orthotics Assessment discussed / booked?</strong> (£20 fitting — waived if purchased)</span>
-            <span id="fd-orth-status" style="font-size:11px; font-weight:700; color:var(--slate-700);">Current plan: None</span>
+            <span><span class="cb"></span><strong>Orthotics Assessment (£20, waived if purchased)</strong> — discussed / booked?</span>
+            <span id="fd-orth-status" style="font-size:11px; font-weight:700; color:var(--slate-700);">Plan selection: None</span>
           </div>
         </div>
       </div>
@@ -1686,56 +2163,102 @@
        VANILLA JAVASCRIPT APPLICATION ENGINE
        ======================================================================= -->
   <script>
-    const DURATIONS = [4, 6, 8, 10, 12];
+    // -------------------------------------------------------------------------
+    // DATE UTILITIES (LOCAL TIMEZONE SAFE — UK FORMATTING)
+    // -------------------------------------------------------------------------
+    const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MONTHS_FULL  = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const DAYS_SHORT   = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    function toISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseISO(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(date, days) {
+      return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+    }
+
+    function fmtUKFull(date) {
+      return `${date.getDate()} ${MONTHS_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+    }
+
+    function fmtUKShort(date) {
+      return `${date.getDate()} ${MONTHS_SHORT[date.getMonth()]}`;
+    }
+
+    function fmtUKWithDay(iso) {
+      const d = parseISO(iso);
+      return `${DAYS_SHORT[d.getDay()]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`;
+    }
+
+    // -------------------------------------------------------------------------
+    // CLINICAL DATA, PRICING POOLS & PRESETS
+    // -------------------------------------------------------------------------
+    const PREF_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const PREF_TIMES = [
+      'Early AM 8–10',
+      'Late AM 10–12',
+      'Lunch 12–2',
+      'Afternoon 2–5',
+      'Evening 5–8'
+    ];
 
     const MODALITIES = {
-      adjustments:   { key: 'adjustments',   name: 'Adjustments',            short: 'Adj (15m)',      dur: '15m', pool: 'A', payg: 70,  color: '#0f766e' },
-      rehab30:       { key: 'rehab30',       name: 'Massage & Sports Rehab', short: 'Rehab (30m)',    dur: '30m', pool: 'A', payg: 70,  color: '#059669' },
-      decompression: { key: 'decompression', name: 'Decompression',          short: 'Decomp (30m)',   dur: '30m', pool: 'A', payg: 70,  color: '#2563eb' },
-      shockwave:     { key: 'shockwave',     name: 'Shockwave / rESWT',      short: 'rESWT (30m)',    dur: '30m', pool: 'B', payg: 100, color: '#d97706' },
-      stimpod:       { key: 'stimpod',       name: 'Stimpod',                short: 'Stimpod (30m)',  dur: '30m', pool: 'B', payg: 100, color: '#7c3aed' },
-      massage60:     { key: 'massage60',     name: '60-min Sports Massage',  short: 'Massage (60m)',  dur: '60m', pool: 'B', payg: 100, color: '#e11d48' }
+      adjustments:   { key: 'adjustments',   name: 'Adjustments',            short: 'Adj (15m)',      dur: '15m', pool: 'A', payg: 70,  color: '#0f5c5c' },
+      rehab30:       { key: 'rehab30',       name: 'Massage & Sports Rehab', short: 'Rehab (30m)',    dur: '30m', pool: 'A', payg: 70,  color: '#2d6a4f' },
+      decompression: { key: 'decompression', name: 'Decompression',          short: 'Decomp (30m)',   dur: '30m', pool: 'A', payg: 70,  color: '#3b6e8c' },
+      shockwave:     { key: 'shockwave',     name: 'Shockwave Therapy',      short: 'rESWT (30m)',    dur: '30m', pool: 'B', payg: 100, color: '#c26d2d' },
+      stimpod:       { key: 'stimpod',       name: 'Stimpod',                short: 'Stimpod (30m)',  dur: '30m', pool: 'B', payg: 100, color: '#6d597a' },
+      massage60:     { key: 'massage60',     name: '60m Sports Massage',     short: 'Massage (60m)',  dur: '60m', pool: 'B', payg: 100, color: '#9c5a6c' }
     };
 
     const ORTHOTICS = [
       { id: 'none',    label: 'None',         priceText: '£0',   price: 0,   desc: 'None' },
       { id: 'fitting', label: 'Fitting Only', priceText: '£20',  price: 20,  desc: '1× Orthotics Fitting Only (30m) — £20' },
-      { id: 'pair1',   label: '1 Pair',       priceText: '£350', price: 350, desc: '1× Orthotics Fitting + 1 Pair (30m) — £350 (£20 fee waived)' },
-      { id: 'pair2',   label: '2 Pairs',      priceText: '£500', price: 500, desc: '1× Orthotics Fitting + 2 Pairs (30m) — £500 (£20 fee waived)' }
+      { id: 'pair1',   label: '1 Pair',       priceText: '£350', price: 350, desc: '1× Orthotics Fitting + 1 Pair (30m) — £350 (£20 waived)' },
+      { id: 'pair2',   label: '2 Pairs',      priceText: '£500', price: 500, desc: '1× Orthotics Fitting + 2 Pairs (30m) — £500 (£20 waived)' }
     ];
 
     const PRESETS = [
       {
         id: 'lbp',
         label: 'LBP (NICE NG59)',
-        sub: '8 wks • 10 Adj + 6 Rehab',
+        sub: '8 wks • 12 Adj + 4 Rehab',
         weeks: 8,
-        counts: { adjustments: 10, rehab30: 6, decompression: 0, shockwave: 0, stimpod: 0, massage60: 0 },
+        counts: { adjustments: 12, rehab30: 4, decompression: 0, shockwave: 0, stimpod: 0, massage60: 0 },
         orthotics: 'none',
         evBadge: 'NICE Guideline-Backed',
-        evClass: 'green',
+        evClass: 'sage',
         citation: 'NICE guideline NG59 (updated 2026) recommends manual therapy for low back pain specifically when combined with a structured exercise and self-management programme.'
       },
       {
         id: 'hipknee',
         label: 'Hip / Knee OA (NG226)',
-        sub: '8 wks • 8 Adj + 8 Rehab + Fit',
+        sub: '8 wks • 8 Adj + 8 Rehab',
         weeks: 8,
         counts: { adjustments: 8, rehab30: 8, decompression: 0, shockwave: 0, stimpod: 0, massage60: 0 },
-        orthotics: 'fitting',
+        orthotics: 'none',
         evBadge: 'NICE Guideline-Backed',
-        evClass: 'green',
+        evClass: 'sage',
         citation: 'NICE guideline NG226 recommends supervised strengthening paired with manual therapy for hip and knee osteoarthritis, with orthotics considered where biomechanical loading limits movement.'
       },
       {
         id: 'plantar',
         label: 'Plantar Fasciitis (HTG200)',
-        sub: '6 wks • 6 rESWT + Fit',
+        sub: '6 wks • 6 rESWT + 2 Rehab + Fit',
         weeks: 6,
-        counts: { adjustments: 0, rehab30: 0, decompression: 0, shockwave: 6, stimpod: 0, massage60: 0 },
+        counts: { adjustments: 0, rehab30: 2, decompression: 0, shockwave: 6, stimpod: 0, massage60: 0 },
         orthotics: 'fitting',
         evBadge: 'NICE Guideline-Backed',
-        evClass: 'green',
+        evClass: 'sage',
         citation: 'NICE guidance (HTG200 / IPG311) recognises extracorporeal shockwave therapy as a safe, non-invasive option for persistent plantar fasciitis alongside loading rehab, with outcomes reviewed at key checkpoints.'
       },
       {
@@ -1746,7 +2269,7 @@
         counts: { adjustments: 10, rehab30: 6, decompression: 0, shockwave: 0, stimpod: 0, massage60: 0 },
         orthotics: 'none',
         evBadge: 'NICE Guideline-Backed',
-        evClass: 'green',
+        evClass: 'sage',
         citation: 'Multimodal care combining joint mobilisation, soft-tissue work, and graded resistance exercise is supported across clinical guidelines for mechanical neck and rotator cuff shoulder pain.'
       },
       {
@@ -1770,13 +2293,25 @@
       citation: 'Care plan tailored to clinical examination findings; progress is reviewed objectively at PR1 and PR2 to decide whether to continue, taper, or pause.'
     };
 
+    // -------------------------------------------------------------------------
+    // APPLICATION STATE (100% Client-Side, Zero-PHI)
+    // -------------------------------------------------------------------------
+    const today = new Date();
     const state = {
       presetId: 'lbp',
+      presetsHidden: false,
       weeks: 8,
-      counts: { adjustments: 10, rehab30: 6, decompression: 0, shockwave: 0, stimpod: 0, massage60: 0 },
+      counts: { adjustments: 12, rehab30: 4, decompression: 0, shockwave: 0, stimpod: 0, massage60: 0 },
       orthotics: 'none',
+      startDate: toISODate(today),
+      calYear: today.getFullYear(),
+      calMonth: today.getMonth(),
+      prefDays: [],           // e.g., ['Mon', 'Thu']
+      prefTimes: [],          // e.g., ['Early AM 8–10']
+      blockedDates: [],       // sorted array of 'YYYY-MM-DD'
       showBoomBust: false,
       evidenceOpen: false,
+      showStarter: false,     // OFF by default
       selectedOption: 'full', // 'payg' | 'starter' | 'full'
       instalments: 1          // 1 | 2 | 4
     };
@@ -1797,7 +2332,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // PRICING ENGINE (3 POOLS + STARTER BLOCK LOGIC)
+    // PRICING ENGINE (EXACT 3 POOLS + STARTER BLOCK)
     // -------------------------------------------------------------------------
     function calcPricing() {
       const c = state.counts;
@@ -1819,7 +2354,7 @@
       const totalPkg = poolAPkg + poolBPkg + poolCPrice;
       const totalSaving = Math.max(0, totalPayg - totalPkg);
 
-      // Option 2: 6-Session Starter Block based on primary active pool
+      // 6-Session Starter Block adapts to dominant pool
       const starterPool = poolBCount > poolACount ? 'B' : 'A';
       const starterRate = starterPool === 'B' ? 80 : 60;
       const starterPayg = starterPool === 'B' ? 600 : 420;
@@ -1835,7 +2370,6 @@
       };
     }
 
-    // Determine primary active modality inside a pool for 1-tap nudge buttons
     function getPrimaryModality(pool) {
       const keys = pool === 'A'
         ? ['adjustments', 'rehab30', 'decompression']
@@ -1844,11 +2378,39 @@
     }
 
     // -------------------------------------------------------------------------
-    // WEEKLY SCHEDULE DISTRIBUTION
+    // SCHEDULE & DATE WINDOW CALCULATIONS
     // -------------------------------------------------------------------------
+    function getPlanDates() {
+      const start = parseISO(state.startDate);
+      const end = addDays(start, state.weeks * 7 - 1);
+      const pr1Week = Math.max(1, Math.floor(state.weeks / 2));
+      const pr2Week = state.weeks;
+      const pr1Date = addDays(start, (pr1Week - 1) * 7);
+      const pr2Date = addDays(start, (pr2Week - 1) * 7);
+      return {
+        start, end,
+        startISO: toISODate(start),
+        endISO: toISODate(end),
+        pr1Week, pr2Week, pr1Date, pr2Date
+      };
+    }
+
     function buildSchedule() {
+      const { start } = getPlanDates();
       const weeks = state.weeks;
-      const slots = Array.from({ length: weeks }, (_, i) => ({ week: i + 1, items: [] }));
+      const slots = Array.from({ length: weeks }, (_, i) => {
+        const wStart = addDays(start, i * 7);
+        const wEnd = addDays(start, i * 7 + 6);
+        const wStartISO = toISODate(wStart);
+        const wEndISO = toISODate(wEnd);
+        const blockedInWeek = state.blockedDates.filter(iso => iso >= wStartISO && iso <= wEndISO);
+        return {
+          week: i + 1,
+          startDate: wStart,
+          items: [],
+          blocked: blockedInWeek
+        };
+      });
 
       if (state.orthotics !== 'none') {
         slots[0].items.push({ short: 'Orthotics Fit (30m)', color: '#475569' });
@@ -1866,12 +2428,13 @@
     }
 
     // -------------------------------------------------------------------------
-    // INTERACTIVE "ROAD TO RECOVERY" SVG GENERATOR (UK RCC & ASA/CAP COMPLIANT)
+    // INTERACTIVE "ROAD TO RECOVERY" SVG (WARM-CLINICAL PALETTE + REAL DATES)
     // -------------------------------------------------------------------------
     function generateRecoverySVG(prefix) {
       const weeks = state.weeks;
-      const pr1 = Math.floor(weeks / 2);
-      const pr2 = weeks;
+      const dates = getPlanDates();
+      const pr1 = dates.pr1Week;
+      const pr2 = dates.pr2Week;
       const p = calcPricing();
 
       const xStart = 122;
@@ -1894,14 +2457,12 @@
         return planT0 + ((w - 1) / (weeks - 1)) * (planT1 - planT0);
       }
 
-      // Main ascending path
       let mainD = '';
       for (let i = 0; i <= 60; i++) {
         const pt = ptOnCurve(i / 60);
         mainD += (i === 0 ? `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}` : ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
       }
 
-      // Shaded Care-Plan Span (Weeks 1..N)
       const p0 = ptOnCurve(planT0);
       const p1 = ptOnCurve(planT1);
       let shadeD = `M ${p0.x.toFixed(1)} 238`;
@@ -1915,7 +2476,7 @@
       const ptPR1 = ptOnCurve(weekToT(pr1));
       const ptPR2 = ptOnCurve(weekToT(pr2));
 
-      // Optional Boom-Bust Flare Pattern (branching below curve from PR1)
+      // Warm Amber / Terracotta Boom-Bust Flare Pattern
       const bx = ptPR1.x;
       const by = ptPR1.y;
       const boomBustD = `
@@ -1927,80 +2488,88 @@
         C ${(bx + 370).toFixed(1)} 166, ${(bx + 388).toFixed(1)} 210, 734 210
       `;
 
-      // Evenly spaced session dots along Weeks 1..N
       const dotCount = Math.min(p.totalVisits, 24);
       let dots = '';
       for (let i = 0; i < dotCount; i++) {
         const frac = dotCount === 1 ? 0.5 : i / (dotCount - 1);
         const pt = ptOnCurve(planT0 + frac * (planT1 - planT0));
-        dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.4" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />`;
+        dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.4" fill="#ffffff" stroke="#0f5c5c" stroke-width="1.8" />`;
       }
 
-      // X-axis Week Ticks
+      // Smart X-axis week ticks (adapts cleanly up to 24 weeks)
       let ticks = '';
+      const step = weeks <= 8 ? 1 : (weeks <= 14 ? 2 : 4);
       for (let w = 1; w <= weeks; w++) {
-        const showLbl = weeks <= 8 || w === 1 || w === pr1 || w === weeks || w % 2 === 0;
+        const isKey = w === 1 || w === pr1 || w === pr2;
+        if (!isKey && w % step !== 0) continue;
         const pt = ptOnCurve(weekToT(w));
-        ticks += `<line x1="${pt.x.toFixed(1)}" y1="238" x2="${pt.x.toFixed(1)}" y2="244" stroke="#cbd5e1" stroke-width="1.2" />`;
-        if (showLbl) {
-          const bold = w === pr1 || w === pr2;
-          ticks += `<text x="${pt.x.toFixed(1)}" y="257" text-anchor="middle" font-size="10.5" font-weight="${bold ? '700' : '500'}" fill="${bold ? '#0f172a' : '#64748b'}">Wk ${w}</text>`;
+        ticks += `<line x1="${pt.x.toFixed(1)}" y1="238" x2="${pt.x.toFixed(1)}" y2="244" stroke="#cdd4cc" stroke-width="1.2" />`;
+        const wDateStr = fmtUKShort(addDays(dates.start, (w - 1) * 7));
+        ticks += `<text x="${pt.x.toFixed(1)}" y="256" text-anchor="middle" font-size="10" font-weight="${isKey ? '700' : '500'}" fill="${isKey ? '#1e293b' : '#64748b'}">Wk ${w}</text>`;
+        if (isKey) {
+          ticks += `<text x="${pt.x.toFixed(1)}" y="268" text-anchor="middle" font-size="9" font-weight="600" fill="#0f5c5c">${wDateStr}</text>`;
         }
       }
 
+      // Keep PR1 callout neatly inside SVG bounds even for 1–2 week plans
+      const pr1BoxX = Math.max(118, Math.min(ptPR1.x - 86, 440));
+      const pr1BoxY = Math.max(40, ptPR1.y - 52);
+      const pr2BoxX = Math.max(118, Math.min(ptPR2.x - 82, 576));
+      const pr2BoxY = Math.max(40, ptPR2.y - 50);
+
       return `
-        <svg viewBox="0 0 760 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guided Recovery Roadmap">
+        <svg viewBox="0 0 760 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guided Recovery Roadmap">
           <defs>
             <linearGradient id="${prefix}-bar" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0%" stop-color="#f59e0b" />
-              <stop offset="50%" stop-color="#0f766e" />
-              <stop offset="100%" stop-color="#059669" />
+              <stop offset="0%" stop-color="#c26d2d" />
+              <stop offset="50%" stop-color="#0f5c5c" />
+              <stop offset="100%" stop-color="#2d6a4f" />
             </linearGradient>
             <linearGradient id="${prefix}-stroke" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stop-color="#d97706" />
-              <stop offset="45%" stop-color="#0f766e" />
-              <stop offset="100%" stop-color="#059669" />
+              <stop offset="0%" stop-color="#c26d2d" />
+              <stop offset="45%" stop-color="#0f5c5c" />
+              <stop offset="100%" stop-color="#2d6a4f" />
             </linearGradient>
             <linearGradient id="${prefix}-shade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0f766e" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#0f766e" stop-opacity="0.02" />
+              <stop offset="0%" stop-color="#2d6a4f" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#2d6a4f" stop-opacity="0.02" />
             </linearGradient>
           </defs>
 
-          <!-- Subtle Grid Lines -->
-          <line x1="114" y1="86" x2="742" y2="86" stroke="#f1f5f9" stroke-width="1" />
-          <line x1="114" y1="162" x2="742" y2="162" stroke="#f1f5f9" stroke-width="1" />
-          <line x1="114" y1="238" x2="742" y2="238" stroke="#cbd5e1" stroke-width="1.2" />
+          <!-- Subtle Horizontal Guides -->
+          <line x1="114" y1="86" x2="742" y2="86" stroke="#eff2ed" stroke-width="1" />
+          <line x1="114" y1="162" x2="742" y2="162" stroke="#eff2ed" stroke-width="1" />
+          <line x1="114" y1="238" x2="742" y2="238" stroke="#cdd4cc" stroke-width="1.2" />
 
           <!-- Left Phase Indicator -->
           <rect x="8" y="22" width="12" height="216" rx="6" fill="url(#${prefix}-bar)" />
-          <text x="27" y="42" font-size="10" font-weight="700" fill="#059669">Self-Management</text>
-          <text x="27" y="54" font-size="10" font-weight="700" fill="#059669">&amp; Resilience</text>
+          <text x="27" y="42" font-size="10" font-weight="700" fill="#2d6a4f">Self-Management</text>
+          <text x="27" y="54" font-size="10" font-weight="700" fill="#2d6a4f">&amp; Resilience</text>
 
-          <text x="27" y="124" font-size="10" font-weight="700" fill="#0f766e">Guided</text>
-          <text x="27" y="136" font-size="10" font-weight="700" fill="#0f766e">Progression</text>
+          <text x="27" y="124" font-size="10" font-weight="700" fill="#0f5c5c">Guided</text>
+          <text x="27" y="136" font-size="10" font-weight="700" fill="#0f5c5c">Progression</text>
 
           <text x="27" y="206" font-size="10" font-weight="700" fill="#b45309">Relief &amp; Load</text>
           <text x="27" y="218" font-size="10" font-weight="700" fill="#b45309">Reduction</text>
 
-          <!-- Shaded Care Plan Span -->
+          <!-- Shaded Care Plan Window -->
           <path d="${shadeD}" fill="url(#${prefix}-shade)" />
-          <line x1="${p1.x.toFixed(1)}" y1="24" x2="${p1.x.toFixed(1)}" y2="238" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5" />
+          <line x1="${p1.x.toFixed(1)}" y1="24" x2="${p1.x.toFixed(1)}" y2="238" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5" />
 
-          <!-- Span Pill -->
-          <rect x="${((p0.x + p1.x) / 2 - 84).toFixed(1)}" y="12" width="168" height="22" rx="11" fill="#f0fdfa" stroke="#99f6e4" />
-          <text x="${((p0.x + p1.x) / 2).toFixed(1)}" y="26.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">Active Plan: Weeks 1–${weeks}</text>
+          <!-- Plan Span Pill with Real UK Dates -->
+          <rect x="${((p0.x + p1.x) / 2 - 110).toFixed(1)}" y="10" width="220" height="22" rx="11" fill="#eaf3f2" stroke="#b6d6d5" />
+          <text x="${((p0.x + p1.x) / 2).toFixed(1)}" y="24.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0f5c5c">Start ${fmtUKShort(dates.start)} → End ${fmtUKShort(dates.end)} (${weeks} wks)</text>
 
           <!-- Upper Curve Title -->
-          <text x="642" y="27" text-anchor="middle" font-size="10.2" font-weight="700" fill="#059669">Guided Recovery &amp; Self-Management</text>
-          <text x="642" y="257" text-anchor="middle" font-size="10.2" font-weight="600" fill="#059669">Independent Self-Management →</text>
+          <text x="642" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#2d6a4f">Guided Recovery &amp; Self-Management</text>
+          <text x="642" y="257" text-anchor="middle" font-size="10" font-weight="600" fill="#2d6a4f">Independent Self-Management →</text>
 
-          <!-- Optional Boom-Bust Flare Wave -->
+          <!-- Optional Boom-Bust Flare Pattern (Warm Amber / Terracotta) -->
           ${state.showBoomBust ? `
-            <path d="${boomBustD}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.82" stroke-linecap="round" />
-            <rect x="${Math.min(bx + 88, 468).toFixed(1)}" y="176" width="212" height="32" rx="8" fill="#fffbeb" stroke="#fcd34d" />
-            <text x="${Math.min(bx + 194, 574).toFixed(1)}" y="189" text-anchor="middle" font-size="9.6" font-weight="700" fill="#92400e">Symptom-Only Care (Boom–Bust Pattern)</text>
-            <text x="${Math.min(bx + 194, 574).toFixed(1)}" y="202" text-anchor="middle" font-size="9.2" font-weight="500" fill="#b45309">Stopping before load capacity builds can invite flares</text>
+            <path d="${boomBustD}" fill="none" stroke="#c26d2d" stroke-width="2.6" stroke-dasharray="6 5" opacity="0.88" stroke-linecap="round" />
+            <rect x="${Math.min(bx + 86, 464).toFixed(1)}" y="176" width="218" height="32" rx="8" fill="#fef5ea" stroke="#ecc89b" />
+            <text x="${Math.min(bx + 195, 573).toFixed(1)}" y="189" text-anchor="middle" font-size="9.5" font-weight="700" fill="#853d07">Symptom-Only Care (Boom–Bust Pattern)</text>
+            <text x="${Math.min(bx + 195, 573).toFixed(1)}" y="202" text-anchor="middle" font-size="9" font-weight="500" fill="#b45309">Stopping before load capacity builds can invite flares</text>
           ` : ''}
 
           <!-- Primary Ascending Curve -->
@@ -2009,20 +2578,22 @@
           <!-- Session Dots -->
           ${dots}
 
-          <!-- PR1 Callout Badge -->
-          <circle cx="${ptPR1.x.toFixed(1)}" cy="${ptPR1.y.toFixed(1)}" r="6.8" fill="#d97706" stroke="#ffffff" stroke-width="2.4" />
-          <g transform="translate(${(ptPR1.x - 82).toFixed(1)}, ${(ptPR1.y - 50).toFixed(1)})">
-            <rect x="0" y="0" width="164" height="35" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
-            <text x="82" y="14" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b45309">PR1 Review (Included) • Wk ${pr1}</text>
-            <text x="82" y="27" text-anchor="middle" font-size="9" font-weight="500" fill="#475569">Objective check: continue, taper, or pause</text>
-          </g>
+          <!-- PR1 Callout Badge (only separate if pr1 !== pr2) -->
+          ${pr1 !== pr2 ? `
+            <circle cx="${ptPR1.x.toFixed(1)}" cy="${ptPR1.y.toFixed(1)}" r="6.8" fill="#c26d2d" stroke="#ffffff" stroke-width="2.4" />
+            <g transform="translate(${pr1BoxX.toFixed(1)}, ${pr1BoxY.toFixed(1)})">
+              <rect x="0" y="0" width="172" height="36" rx="8" fill="#ffffff" stroke="#c26d2d" stroke-width="1.4" />
+              <text x="86" y="14" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b45309">PR1 Review • Wk ${pr1} (${fmtUKShort(dates.pr1Date)})</text>
+              <text x="86" y="27" text-anchor="middle" font-size="9" font-weight="500" fill="#475569">Continue, Taper, or Pause</text>
+            </g>
+          ` : ''}
 
           <!-- PR2 Callout Badge -->
-          <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="6.8" fill="#0f766e" stroke="#ffffff" stroke-width="2.4" />
-          <g transform="translate(${(ptPR2.x - 78).toFixed(1)}, ${(ptPR2.y - 48).toFixed(1)})">
-            <rect x="0" y="0" width="156" height="35" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4" />
-            <text x="78" y="14" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f766e">PR2 Review (Included) • Wk ${pr2}</text>
-            <text x="78" y="27" text-anchor="middle" font-size="9" font-weight="500" fill="#475569">Outcome check &amp; self-management</text>
+          <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="6.8" fill="#2d6a4f" stroke="#ffffff" stroke-width="2.4" />
+          <g transform="translate(${pr2BoxX.toFixed(1)}, ${pr2BoxY.toFixed(1)})">
+            <rect x="0" y="0" width="166" height="36" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.4" />
+            <text x="83" y="14" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2d6a4f">PR2 Review • Wk ${pr2} (${fmtUKShort(dates.pr2Date)})</text>
+            <text x="83" y="27" text-anchor="middle" font-size="9" font-weight="500" fill="#475569">Outcome check &amp; self-management</text>
           </g>
 
           <!-- Week Ticks -->
@@ -2032,8 +2603,67 @@
     }
 
     // -------------------------------------------------------------------------
+    // MINI-CALENDAR RENDERER (UK MONDAY-FIRST)
+    // -------------------------------------------------------------------------
+    function renderMiniCalendar() {
+      const y = state.calYear;
+      const m = state.calMonth;
+      document.getElementById('cal-month-title').textContent = `${MONTHS_FULL[m]} ${y}`;
+
+      const { startISO, endISO } = getPlanDates();
+      const firstOfMonth = new Date(y, m, 1);
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      // Convert JS Sunday=0..Saturday=6 into Monday=0..Sunday=6
+      const leadBlanks = (firstOfMonth.getDay() + 6) % 7;
+
+      let cells = '';
+      for (let i = 0; i < leadBlanks; i++) {
+        cells += `<div></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(y, m, d);
+        const iso = toISODate(dt);
+        const inPlan = iso >= startISO && iso <= endISO;
+        const isStart = iso === startISO;
+        const isBlocked = state.blockedDates.includes(iso);
+
+        let cls = 'cal-day';
+        if (inPlan) cls += ' in-plan';
+        else cls += ' outside-clickable';
+        if (isStart) cls += ' is-start';
+        if (isBlocked) cls += ' is-blocked';
+
+        cells += `<button type="button" class="${cls}" aria-pressed="${isBlocked}" title="${fmtUKWithDay(iso)}" onclick="toggleBlockedDate('${iso}')">${d}</button>`;
+      }
+
+      document.getElementById('cal-grid').innerHTML = cells;
+
+      // Render removable amber chips
+      const clearBtn = document.getElementById('clear-blocked-btn');
+      clearBtn.style.display = state.blockedDates.length > 0 ? 'inline-flex' : 'none';
+
+      const chipsEl = document.getElementById('blocked-chips');
+      if (state.blockedDates.length === 0) {
+        chipsEl.innerHTML = '';
+      } else {
+        chipsEl.innerHTML = state.blockedDates.map(iso => `
+          <span class="amber-chip">
+            ${fmtUKWithDay(iso)}
+            <button type="button" aria-label="Remove ${fmtUKWithDay(iso)}" onclick="toggleBlockedDate('${iso}')">×</button>
+          </span>
+        `).join('');
+      }
+    }
+
+    // -------------------------------------------------------------------------
     // STATE MUTATIONS
     // -------------------------------------------------------------------------
+    function togglePresetsPanel() {
+      state.presetsHidden = !state.presetsHidden;
+      render();
+    }
+
     function applyPreset(id) {
       if (id === 'custom') {
         state.presetId = 'custom';
@@ -2051,18 +2681,66 @@
       render();
     }
 
-    function setDuration(w) {
-      state.weeks = w;
+    function stepWeeks(delta) {
+      state.weeks = Math.max(1, Math.min(24, state.weeks + delta));
       render();
     }
 
     function stepMod(key, delta) {
-      state.counts[key] = Math.max(0, Math.min(40, state.counts[key] + delta));
+      state.counts[key] = Math.max(0, Math.min(48, state.counts[key] + delta));
       render();
     }
 
     function setOrthotics(id) {
       state.orthotics = id;
+      render();
+    }
+
+    function onStartDateChange(val) {
+      if (!val) return;
+      state.startDate = val;
+      const d = parseISO(val);
+      state.calYear = d.getFullYear();
+      state.calMonth = d.getMonth();
+      render();
+    }
+
+    function togglePrefDay(day) {
+      const idx = state.prefDays.indexOf(day);
+      if (idx >= 0) state.prefDays.splice(idx, 1);
+      else state.prefDays.push(day);
+      // Keep canonical Mon..Sat order
+      state.prefDays.sort((a, b) => PREF_DAYS.indexOf(a) - PREF_DAYS.indexOf(b));
+      render();
+    }
+
+    function togglePrefTime(slot) {
+      const idx = state.prefTimes.indexOf(slot);
+      if (idx >= 0) state.prefTimes.splice(idx, 1);
+      else state.prefTimes.push(slot);
+      state.prefTimes.sort((a, b) => PREF_TIMES.indexOf(a) - PREF_TIMES.indexOf(b));
+      render();
+    }
+
+    function shiftCalMonth(delta) {
+      const dt = new Date(state.calYear, state.calMonth + delta, 1);
+      state.calYear = dt.getFullYear();
+      state.calMonth = dt.getMonth();
+      renderMiniCalendar();
+    }
+
+    function toggleBlockedDate(iso) {
+      const idx = state.blockedDates.indexOf(iso);
+      if (idx >= 0) state.blockedDates.splice(idx, 1);
+      else {
+        state.blockedDates.push(iso);
+        state.blockedDates.sort();
+      }
+      render();
+    }
+
+    function clearBlockedDates() {
+      state.blockedDates = [];
       render();
     }
 
@@ -2073,6 +2751,14 @@
 
     function toggleEvidenceDrawer() {
       state.evidenceOpen = !state.evidenceOpen;
+      render();
+    }
+
+    function toggleStarterBlock() {
+      state.showStarter = !state.showStarter;
+      if (!state.showStarter && state.selectedOption === 'starter') {
+        state.selectedOption = 'full';
+      }
       render();
     }
 
@@ -2092,11 +2778,17 @@
     // -------------------------------------------------------------------------
     function render() {
       const p = calcPricing();
-      const pr1 = Math.floor(state.weeks / 2);
-      const pr2 = state.weeks;
+      const dates = getPlanDates();
+      const pr1 = dates.pr1Week;
+      const pr2 = dates.pr2Week;
       const activePreset = PRESETS.find(x => x.id === state.presetId) || CUSTOM_EVIDENCE;
 
-      // 1. Preset pills
+      // 1. Presets & Hide/Show toggle
+      document.getElementById('toggle-presets-btn').textContent = state.presetsHidden ? 'Show Presets' : 'Hide Presets';
+      document.getElementById('preset-panel').classList.toggle('hidden', state.presetsHidden);
+      document.getElementById('preset-collapsed-summary').style.display = state.presetsHidden ? 'block' : 'none';
+      document.getElementById('active-preset-chip').textContent = `Active: ${activePreset.label}`;
+
       document.getElementById('preset-buttons').innerHTML = PRESETS.map(pr => `
         <button type="button" class="preset-btn ${state.presetId === pr.id ? 'active' : ''}" onclick="applyPreset('${pr.id}')">
           <span>${pr.label}</span>
@@ -2104,13 +2796,14 @@
         </button>
       `).join('');
 
-      // 2. Duration pills
-      document.getElementById('pr-header-note').textContent = `PR1: Wk ${pr1} • PR2: Wk ${pr2}`;
-      document.getElementById('duration-buttons').innerHTML = DURATIONS.map(w => `
-        <button type="button" class="dur-btn ${state.weeks === w ? 'active' : ''}" onclick="setDuration(${w})">${w} wks</button>
-      `).join('');
+      // 2. Flexible Duration Stepper (1–24 Weeks)
+      document.getElementById('val-weeks').textContent = `${state.weeks} week${state.weeks === 1 ? '' : 's'}`;
+      document.getElementById('dur-pr-meta').innerHTML = `
+        <div><strong>PR1:</strong> Wk ${pr1} (${fmtUKShort(dates.pr1Date)})</div>
+        <div><strong>PR2:</strong> Wk ${pr2} (${fmtUKShort(dates.pr2Date)})</div>
+      `;
 
-      // 3. Modality steppers & Live Pool Tier Status Badges
+      // 3. Modality Steppers & Pool Tier Status Badges
       Object.keys(MODALITIES).forEach(k => {
         document.getElementById('val-' + k).textContent = state.counts[k];
       });
@@ -2148,62 +2841,21 @@
         </button>
       `).join('');
 
-      // 4. Smart Pricing-Cliff Nudges
-      const nudges = [];
-      const primaryA = getPrimaryModality('A');
-      if (p.poolACount === 14 || p.poolACount === 15) {
-        const add = 16 - p.poolACount;
-        const drop = p.poolAPkg - 800;
-        nudges.push(`
-          <div class="nudge-card">
-            <div class="nudge-body">
-              <span>⚡</span>
-              <div><strong>Pricing Cliff (Pool A):</strong> 16 Core sessions at £50 (£800) is <strong>£${drop} CHEAPER</strong> than ${p.poolACount} sessions (${gbp(p.poolAPkg)})! Adding ${add} more Core session${add > 1 ? 's' : ''} drops the total by £${drop}.</div>
-            </div>
-            <div class="nudge-actions">
-              <button type="button" class="btn-nudge" onclick="stepMod('${primaryA}', ${add})">+${add} ${MODALITIES[primaryA].name} (Save £${drop})</button>
-            </div>
-          </div>
-        `);
-      } else if (p.poolACount === 13) {
-        nudges.push(`
-          <div class="nudge-card">
-            <div class="nudge-body">
-              <span>💡</span>
-              <div><strong>Tier-2 Tip (Pool A):</strong> At 13 Core sessions (£780), adding <strong>3 more sessions</strong> unlocks the £50 rate (£800) — costing only <strong>£20 extra total</strong>.</div>
-            </div>
-            <div class="nudge-actions">
-              <button type="button" class="btn-nudge-ghost" onclick="stepMod('${primaryA}', 3)">+3 ${MODALITIES[primaryA].name} (+£20 total)</button>
-            </div>
-          </div>
-        `);
-      }
+      // 4. Scheduling & Availability Panel
+      document.getElementById('start-date-input').value = state.startDate;
+      document.getElementById('plan-span-text').textContent = `${fmtUKFull(dates.start)} – ${fmtUKFull(dates.end)}`;
 
-      if (p.poolBCount === 5) {
-        const primaryB = getPrimaryModality('B');
-        nudges.push(`
-          <div class="nudge-card">
-            <div class="nudge-body">
-              <span>⚡</span>
-              <div><strong>Pricing Cliff (Pool B):</strong> 6 Specialist sessions at £80 (£480) is <strong>£20 CHEAPER</strong> than 5 sessions at £100 (£500)!</div>
-            </div>
-            <div class="nudge-actions">
-              <button type="button" class="btn-nudge" onclick="stepMod('${primaryB}', 1)">+1 ${MODALITIES[primaryB].name} (Save £20)</button>
-            </div>
-          </div>
-        `);
-      }
-      document.getElementById('nudge-stack').innerHTML = nudges.join('');
+      document.getElementById('pref-days-group').innerHTML = PREF_DAYS.map(d => `
+        <button type="button" class="day-pill ${state.prefDays.includes(d) ? 'active' : ''}" onclick="togglePrefDay('${d}')">${d}</button>
+      `).join('');
 
-      // 5. Road to Recovery SVG Visualiser
-      document.getElementById('visual-plan-heading').textContent = `Guided Recovery Roadmap — ${state.weeks} Weeks`;
-      document.getElementById('visual-visits-chip').textContent = `${p.totalVisits} Visit${p.totalVisits === 1 ? '' : 's'}`;
-      const sw = document.getElementById('boombust-switch');
-      sw.classList.toggle('on', state.showBoomBust);
-      sw.parentElement.setAttribute('aria-checked', String(state.showBoomBust));
-      document.getElementById('recovery-svg-host').innerHTML = generateRecoverySVG('live');
+      document.getElementById('pref-times-group').innerHTML = PREF_TIMES.map(t => `
+        <button type="button" class="time-pill ${state.prefTimes.includes(t) ? 'active' : ''}" onclick="togglePrefTime('${t}')">${t}</button>
+      `).join('');
 
-      // 6. Collapsible Clinical Evidence & NICE Note Drawer
+      renderMiniCalendar();
+
+      // 5. Right Column — Evidence Drawer
       const drawer = document.getElementById('evidence-drawer');
       drawer.classList.toggle('open', state.evidenceOpen);
       drawer.querySelector('.evidence-trigger').setAttribute('aria-expanded', String(state.evidenceOpen));
@@ -2214,11 +2866,21 @@
 
       let evHTML = `<strong>${activePreset.label}:</strong> ${activePreset.citation}`;
       if (state.presetId === 'lbp' && (state.counts.decompression > 0 || state.orthotics !== 'none')) {
-        evHTML += `<div class="ev-adjunct-warn"><strong>Clinician Transparency Note (NICE NG59):</strong> NICE NG59 does not recommend traction/decompression or foot orthotics for low back pain. Where added above, these are clinician-selected adjuncts reviewed objectively at PR1.</div>`;
+        evHTML += `<div class="ev-adjunct-warn"><strong>Clinician Transparency Note (NICE NG59):</strong> NICE NG59 does not recommend traction/decompression or foot orthotics for routine low back pain. Where added above, these are used clinically where indicated and reviewed objectively at PR1.</div>`;
       }
       document.getElementById('evidence-content').innerHTML = evHTML;
 
-      // 7. Legend & Compact Weekly Session Schedule Strip
+      // 6. Right Column — Road to Recovery SVG
+      document.getElementById('visual-plan-heading').textContent = `Guided Recovery Roadmap — ${state.weeks} Week${state.weeks === 1 ? '' : 's'}`;
+      document.getElementById('visual-visits-chip').textContent = `${p.totalVisits} Visit${p.totalVisits === 1 ? '' : 's'}`;
+      document.getElementById('visual-dates-sub').textContent = `${fmtUKFull(dates.start)} to ${fmtUKFull(dates.end)} • PR1 & PR2 objective review checkpoints`;
+
+      const bbSw = document.getElementById('boombust-switch');
+      bbSw.classList.toggle('on-amber', state.showBoomBust);
+      bbSw.parentElement.setAttribute('aria-checked', String(state.showBoomBust));
+      document.getElementById('recovery-svg-host').innerHTML = generateRecoverySVG('live');
+
+      // 7. Right Column — Legend & Week-by-Week Calendar Roadmap
       const legendItems = [];
       Object.values(MODALITIES).forEach(m => {
         if (state.counts[m.key] > 0) {
@@ -2230,12 +2892,61 @@
       }
       document.getElementById('legend-strip').innerHTML = legendItems.length
         ? legendItems.join('')
-        : '<span style="color:var(--slate-400); font-style:italic;">Select a clinical preset or add sessions on the left to build the weekly roadmap.</span>';
+        : '<span style="color:var(--slate-400); font-style:italic;">Select a preset or add sessions on the left to build the weekly roadmap.</span>';
 
       const schedule = buildSchedule();
       document.getElementById('week-grid').innerHTML = renderWeekCardsHTML(schedule, pr1, pr2);
 
-      // 8. Shared Decision-Making 3-Column Option Grid
+      // 8. Right Column — Smart Pricing-Cliff Nudges
+      const nudges = [];
+      const primaryA = getPrimaryModality('A');
+      if (p.poolACount === 14 || p.poolACount === 15) {
+        const add = 16 - p.poolACount;
+        const drop = p.poolAPkg - 800;
+        nudges.push(`
+          <div class="nudge-card">
+            <div class="nudge-body">
+              <span>⚡</span>
+              <div><strong>Pricing Cliff (Pool A):</strong> 16 Core sessions at £50 (£800) is <strong>£${drop} CHEAPER</strong> than ${p.poolACount} sessions (${gbp(p.poolAPkg)}). Adding ${add} more Core session${add > 1 ? 's' : ''} drops the total by £${drop}.</div>
+            </div>
+            <button type="button" class="btn-nudge" onclick="stepMod('${primaryA}', ${add})">+${add} ${MODALITIES[primaryA].name} (Save £${drop})</button>
+          </div>
+        `);
+      } else if (p.poolACount === 13) {
+        nudges.push(`
+          <div class="nudge-card">
+            <div class="nudge-body">
+              <span>💡</span>
+              <div><strong>Tier-2 Tip (Pool A):</strong> At 13 Core sessions (£780), adding <strong>3 extra sessions</strong> unlocks the £50 rate (£800) — just <strong>£20 more total</strong>.</div>
+            </div>
+            <button type="button" class="btn-nudge-ghost" onclick="stepMod('${primaryA}', 3)">+3 ${MODALITIES[primaryA].name} (+£20 total)</button>
+          </div>
+        `);
+      }
+
+      if (p.poolBCount === 5) {
+        const primaryB = getPrimaryModality('B');
+        nudges.push(`
+          <div class="nudge-card">
+            <div class="nudge-body">
+              <span>⚡</span>
+              <div><strong>Pricing Cliff (Pool B):</strong> 6 Specialist sessions at £80 (£480) is <strong>£20 CHEAPER</strong> than 5 sessions at £100 (£500).</div>
+            </div>
+            <button type="button" class="btn-nudge" onclick="stepMod('${primaryB}', 1)">+1 ${MODALITIES[primaryB].name} (Save £20)</button>
+          </div>
+        `);
+      }
+      document.getElementById('nudge-stack').innerHTML = nudges.join('');
+
+      // 9. Right Column — Shared Decision-Making Option Grid + Starter Toggle
+      const stSw = document.getElementById('starter-switch');
+      stSw.classList.toggle('on-teal', state.showStarter);
+      stSw.parentElement.setAttribute('aria-checked', String(state.showStarter));
+
+      const optGrid = document.getElementById('option-grid');
+      optGrid.classList.toggle('three-col', state.showStarter);
+      document.getElementById('opt-card-starter').classList.toggle('hidden-card', !state.showStarter);
+
       document.getElementById('opt-card-payg').classList.toggle('selected', state.selectedOption === 'payg');
       document.getElementById('opt-card-starter').classList.toggle('selected', state.selectedOption === 'starter');
       document.getElementById('opt-card-full').classList.toggle('selected', state.selectedOption === 'full');
@@ -2255,7 +2966,7 @@
 
       // Option 3: Full Care Plan
       document.getElementById('opt3-total').textContent = gbp(p.totalPkg);
-      document.getElementById('opt3-weekly').textContent = `${gbp(Math.round(p.totalPkg / state.weeks))} / week over ${state.weeks} wks`;
+      document.getElementById('opt3-weekly').textContent = `${gbp(Math.round(p.totalPkg / state.weeks))} / week over ${state.weeks} wk${state.weeks === 1 ? '' : 's'}`;
 
       const opt3Strike = document.getElementById('opt3-strike');
       const opt3Save = document.getElementById('opt3-save');
@@ -2269,7 +2980,7 @@
         opt3Save.style.display = 'none';
       }
 
-      document.getElementById('opt3-summary-bullet').textContent = `• All ${p.totalVisits} visit${p.totalVisits === 1 ? '' : 's'} over ${state.weeks} weeks`;
+      document.getElementById('opt3-summary-bullet').textContent = `• All ${p.totalVisits} visit${p.totalVisits === 1 ? '' : 's'} over ${state.weeks} week${state.weeks === 1 ? '' : 's'}`;
 
       document.querySelectorAll('.inst-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.inst) === state.instalments);
@@ -2286,21 +2997,29 @@
         const pills = slot.items.length
           ? slot.items.map(it => `<div class="sess-pill"><span class="sess-dot" style="background:${it.color};"></span>${it.short}</div>`).join('')
           : `<div class="rest-txt">Self-management</div>`;
+
+        const avoidHTML = slot.blocked.length
+          ? `<div class="avoid-pill">Avoid: ${slot.blocked.map(iso => fmtUKShort(parseISO(iso))).join(', ')}</div>`
+          : '';
+
         return `
           <div class="week-card ${isPR1 || isPR2 ? 'is-pr' : ''}">
             <div class="week-top">
-              <span class="week-label">Week ${slot.week}</span>
-              ${isPR1 ? '<span class="pr-chip pr1">PR1</span>' : ''}
+              <span class="week-label">Wk ${slot.week} <span class="week-date">• ${fmtUKShort(slot.startDate)}</span></span>
+              ${isPR1 && !isPR2 ? '<span class="pr-chip pr1">PR1</span>' : ''}
               ${isPR2 ? '<span class="pr-chip pr2">PR2</span>' : ''}
             </div>
-            <div class="pill-list">${pills}</div>
+            <div class="pill-list">
+              ${pills}
+              ${avoidHTML}
+            </div>
           </div>
         `;
       }).join('');
     }
 
     // -------------------------------------------------------------------------
-    // 1-PAGE A4 FRONT-DESK & PATIENT SUMMARY MODAL
+    // 1-PAGE A4 FRONT-DESK BOOKING TICKET MODAL
     // -------------------------------------------------------------------------
     function openSummaryModal() {
       const p = calcPricing();
@@ -2309,38 +3028,42 @@
         return;
       }
 
-      const pr1 = Math.floor(state.weeks / 2);
-      const pr2 = state.weeks;
+      const dates = getPlanDates();
+      const pr1 = dates.pr1Week;
+      const pr2 = dates.pr2Week;
       const activePreset = PRESETS.find(x => x.id === state.presetId) || CUSTOM_EVIDENCE;
       const schedule = buildSchedule();
 
       // Top Half: Patient Summary
       document.getElementById('p-title').textContent = `${state.weeks}-Week Care Plan — ${activePreset.label}`;
       document.getElementById('p-svg-host').innerHTML = generateRecoverySVG('print');
-      document.getElementById('p-pr-line').textContent = `PR1 Review (Included): Week ${pr1} • PR2 Review (Included): Week ${pr2}`;
-      document.getElementById('p-week-grid').innerHTML = renderWeekCardsHTML(schedule, pr1, pr2);
+      document.getElementById('p-pr-line').textContent = `PR1 Review: Wk ${pr1} (${fmtUKShort(dates.pr1Date)}) • PR2 Review: Wk ${pr2} (${fmtUKShort(dates.pr2Date)})`;
 
-      // Agreed Option Calculation
+      const pWeekGrid = document.getElementById('p-week-grid');
+      pWeekGrid.classList.toggle('many-weeks', state.weeks > 8);
+      pWeekGrid.innerHTML = renderWeekCardsHTML(schedule, pr1, pr2);
+
+      // Agreed Option Summary
       let optTitle = '';
       let optSub = 'PAYG is always available. Progress is objectively reviewed at PR1 to continue, taper, or pause.';
       let optTotal = 0;
       let optSaveText = '';
 
       if (state.selectedOption === 'payg') {
-        optTitle = 'Option 1: Pay-As-You-Go (PAYG)';
-        optSub = 'Paid per individual appointment at reception. Full flexibility, no upfront commitment.';
+        optTitle = 'Pay-As-You-Go (PAYG)';
+        optSub = 'Paid per appointment at reception. Full flexibility with zero upfront commitment.';
         optTotal = p.totalPayg;
       } else if (state.selectedOption === 'starter') {
-        optTitle = `Option 2: 6-Session Starter Block (${p.starterPool === 'B' ? 'Specialist' : 'Core'} Pool)`;
+        optTitle = `6-Session Starter Block (${p.starterPool === 'B' ? 'Specialist' : 'Core'} Pool)`;
         optSub = `Structured trial through PR1 review (6 × £${p.starterRate}).`;
         optTotal = p.starterTotal;
         optSaveText = `You Save £${p.starterSave} vs. PAYG`;
       } else {
         optTotal = p.totalPkg;
         if (state.instalments === 1) {
-          optTitle = 'Option 3: Full Care Plan — Upfront';
+          optTitle = 'Full Care Plan — Upfront';
         } else {
-          optTitle = `Option 3: Full Care Plan — ${state.instalments}× Instalments`;
+          optTitle = `Full Care Plan — ${state.instalments}× Instalments`;
           optSub = `${state.instalments} equal payments of ${gbp(p.totalPkg / state.instalments)}. PAYG is always available.`;
         }
         if (p.totalSaving > 0) optSaveText = `You Save ${gbp(p.totalSaving)} vs. PAYG`;
@@ -2353,14 +3076,28 @@
       saveEl.textContent = optSaveText;
       saveEl.style.display = optSaveText ? 'block' : 'none';
 
-      // Evidence Box on Printout
+      // Evidence Box
       let printEv = `<strong>Clinical Evidence Note (${activePreset.evBadge}):</strong> ${activePreset.citation}`;
       if (state.presetId === 'lbp' && (state.counts.decompression > 0 || state.orthotics !== 'none')) {
         printEv += ` <em>(Note: Decompression/Orthotics are clinician-selected adjuncts outside NICE NG59, reviewed at PR1.)</em>`;
       }
       document.getElementById('p-ev-box').innerHTML = printEv;
 
-      // Bottom Half: Reception Booking Ticket
+      // High-Visibility Scheduling & Availability Reception Box
+      document.getElementById('fd-start-date').textContent = fmtUKFull(dates.start);
+      document.getElementById('fd-pr1-date').textContent = `Wk ${pr1} (w/c ${fmtUKShort(dates.pr1Date)})`;
+      document.getElementById('fd-pr2-date').textContent = `Wk ${pr2} (w/c ${fmtUKShort(dates.pr2Date)})`;
+      document.getElementById('fd-pref-days').textContent = state.prefDays.length ? state.prefDays.join(', ') : 'Any day';
+      document.getElementById('fd-pref-times').textContent = state.prefTimes.length ? state.prefTimes.join(', ') : 'Any time';
+
+      const blackoutEl = document.getElementById('fd-blackout-dates');
+      if (state.blockedDates.length === 0) {
+        blackoutEl.innerHTML = '<span style="color:var(--slate-500); font-style:italic;">None noted</span>';
+      } else {
+        blackoutEl.innerHTML = state.blockedDates.map(iso => `<span class="blackout-badge">${fmtUKWithDay(iso)}</span>`).join('');
+      }
+
+      // Scannable Reception Booking Checklist
       const modLines = [];
       if (state.selectedOption === 'starter') {
         modLines.push(`<li><span class="cb"></span><strong>6×</strong> ${p.starterPool === 'B' ? 'Specialist (30m/60m)' : 'Core (15m/30m)'} Starter Block</li>`);
@@ -2374,15 +3111,15 @@
         if (state.orthotics !== 'none') {
           modLines.push(`<li><span class="cb"></span>${p.orth.desc}</li>`);
         }
-        modLines.push(`<li>• Flag <strong>PR1</strong> in Wk ${pr1} &amp; <strong>PR2</strong> in Wk ${pr2} (standard sessions)</li>`);
+        modLines.push(`<li>• Flag <strong>PR1</strong> (Wk ${pr1}) &amp; <strong>PR2</strong> (Wk ${pr2}) as standard sessions</li>`);
       }
       document.getElementById('fd-mods').innerHTML = modLines.join('');
 
-      // Billing Summary
+      // Billing Pools & Payment Summary
       const billLines = [];
       if (state.selectedOption === 'starter') {
         billLines.push(`<li><strong>Agreed Option:</strong> 6-Session Starter Block</li>`);
-        billLines.push(`<li><strong>Pool ${p.starterPool} Rate:</strong> 6 @ £${p.starterRate} = <strong>${gbp(p.starterTotal)}</strong></li>`);
+        billLines.push(`<li><strong>Pool ${p.starterPool} Tier:</strong> 6 @ £${p.starterRate} = <strong>${gbp(p.starterTotal)}</strong></li>`);
         billLines.push(`<li><strong>Total Due:</strong> <strong>${gbp(p.starterTotal)}</strong></li>`);
       } else {
         const isPayg = state.selectedOption === 'payg';
@@ -2398,12 +3135,11 @@
         if (state.orthotics !== 'none') {
           billLines.push(`<li><strong>Pool C (Orthotics):</strong> ${p.orth.label} = <strong>${gbp(p.poolCPrice)}</strong></li>`);
         }
-        billLines.push(`<li style="border-top:1px solid var(--border); padding-top:4px; margin-top:2px;"><strong>Total Due:</strong> <strong>${gbp(optTotal)}${!isPayg && state.instalments > 1 ? ` (${state.instalments} × ${gbp(optTotal / state.instalments)})` : ''}</strong></li>`);
+        billLines.push(`<li style="border-top:1px solid var(--border); padding-top:3px; margin-top:2px;"><strong>Total Due:</strong> <strong>${gbp(optTotal)}${!isPayg && state.instalments > 1 ? ` (${state.instalments} × ${gbp(optTotal / state.instalments)})` : ''}</strong></li>`);
       }
       document.getElementById('fd-billing').innerHTML = billLines.join('');
 
-      document.getElementById('fd-orth-status').textContent = `Selected on plan: ${p.orth.label} (${p.orth.priceText})`;
-
+      document.getElementById('fd-orth-status').textContent = `Plan selection: ${p.orth.label} (${p.orth.priceText})`;
       document.getElementById('summary-modal').classList.add('open');
     }
 
