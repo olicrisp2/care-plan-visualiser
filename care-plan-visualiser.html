@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chiropractic Care-Plan Visualiser</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET (Zero External Dependencies — Works Offline)
+       ===================================================================== */
+    :root {
+      --bg-page: #f4f7fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --navy: #0f2942;
+      --navy-light: #1e3a5f;
+      --teal: #0d7a8a;
+      --teal-soft: #e6f5f7;
+      --teal-border: #a7dce3;
+
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fcd34d;
+
+      --coral: #dc4c3e;
+      --coral-soft: #fef2f2;
+      --coral-border: #fecaca;
+
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* =====================================================================
+       APP SHELL & HEADER
+       ===================================================================== */
+    .app-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    /* =====================================================================
+       MAIN 2-COLUMN LAYOUT (40% LEFT / 60% RIGHT ON IPAD LANDSCAPE+)
+       ===================================================================== */
+    .workspace {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+      display: grid;
+      grid-template-columns: 40% 60%;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .col-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .col-right {
+        position: static;
+      }
+    }
+
+    /* =====================================================================
+       CARDS & TYPOGRAPHY
+       ===================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* =====================================================================
+       PRESETS & DURATION PILLS
+       ===================================================================== */
+    .btn-reset {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 4px 9px;
+      border-radius: 7px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-reset:hover {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-muted);
+      color: var(--navy);
+      border: 1px solid transparent;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+    .preset-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    .duration-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .dur-btn {
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .dur-btn:hover {
+      background: #e2e8f0;
+    }
+    .dur-btn.active {
+      background: var(--teal);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =====================================================================
+       SMART PRICING-CLIFF NUDGE BANNERS
+       ===================================================================== */
+    .nudge-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nudge-stack:empty {
+      display: none;
+    }
+
+    .nudge-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      color: #78350f;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nudge-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .nudge-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 9px;
+      padding-left: 24px;
+    }
+
+    .nudge-btn-primary {
+      background: var(--amber);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: opacity 0.15s;
+    }
+    .nudge-btn-primary:hover { opacity: 0.92; }
+
+    .nudge-btn-secondary {
+      background: #fff;
+      color: #92400e;
+      border: 1px solid var(--amber-border);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    /* =====================================================================
+       POOL STEPPERS & BADGES
+       ===================================================================== */
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+    .tier-badge.tier-1 {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .tier-badge.tier-2 {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .modality-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modality-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--bg-muted);
+    }
+    .modality-row:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+    .modality-row:last-child {
+      padding-bottom: 2px;
+    }
+
+    .mod-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mod-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .mod-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .mod-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .step-btn:active {
+      transform: scale(0.94);
+    }
+    .step-minus {
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+    .step-minus:hover { background: #e2e8f0; }
+
+    .step-plus {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+    .step-plus:hover { background: #d5eef2; }
+
+    .step-val {
+      width: 28px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy);
+    }
+
+    /* Orthotics 4-way pill */
+    .orthotics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .orth-btn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .orth-btn:hover { background: var(--bg-muted); }
+    .orth-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .orth-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .orth-price {
+      display: block;
+      font-size: 11px;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       RIGHT COLUMN: ROAD TO RECOVERY SVG VISUALISER
+       ===================================================================== */
+    .visual-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .visual-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .visual-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .visits-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    /* Toggle Switch for Stop-Early Relapse Cycle */
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .switch {
+      position: relative;
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .switch.on {
+      background: var(--coral);
+    }
+    .switch.on::after {
+      transform: translateX(14px);
+    }
+
+    .svg-stage {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      padding: 6px 4px 2px;
+    }
+
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* =====================================================================
+       COMPACT WEEKLY TIMELINE STRIP
+       ===================================================================== */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 12px 0 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .week-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .week-cell {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .week-cell.milestone {
+      background: #f0fdf8;
+      border-color: var(--emerald-border);
+      box-shadow: inset 0 0 0 1px rgba(5, 150, 105, 0.12);
+    }
+
+    .week-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .week-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .pr-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 5px;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
+    .pr-tag.pr1 { background: var(--emerald); }
+    .pr-tag.pr2 { background: var(--teal); }
+
+    .pill-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .session-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px solid transparent;
+    }
+    .pill-adj   { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .pill-rehab { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+    .pill-dec   { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+    .pill-sw    { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .pill-stim  { background: #faf5ff; color: #7e22ce; border-color: #e9d5ff; }
+    .pill-m60   { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .pill-orth  { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+
+    .rest-label {
+      font-size: 10.5px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    /* =====================================================================
+       TRANSPARENT INVESTMENT CARD
+       ===================================================================== */
+    .pay-toggle {
+      display: inline-flex;
+      background: var(--bg-muted);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .pay-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .pay-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .price-box {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-box:hover { border-color: var(--border-strong); }
+    .price-box.selected-payg {
+      border-color: var(--navy);
+      background: var(--bg-subtle);
+    }
+    .price-box.selected-pkg {
+      border-color: var(--teal);
+      background: #f5fbfc;
+    }
+
+    .price-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .price-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .price-box.selected-pkg .price-kicker { color: var(--teal); }
+
+    .save-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .price-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .price-amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .price-strike {
+      font-size: 14px;
+      color: #94a3b8;
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal);
+      margin: 0 0 10px;
+      min-height: 17px;
+    }
+
+    .breakdown-list {
+      list-style: none;
+      margin: 0;
+      padding: 10px 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .breakdown-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .invest-footer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .gcc-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* =====================================================================
+       TOAST MESSAGE (Replaces alert())
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       FRONT-DESK SUMMARY & PRINT MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      overflow-y: auto;
+      padding: 20px 14px;
+      display: none;
+    }
+    .modal-backdrop.open {
+      display: block;
+    }
+
+    .modal-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-bar {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+    }
+    .btn-outline:hover { background: var(--bg-muted); }
+
+    .print-sheet {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sheet-header {
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .blank-line {
+      display: inline-block;
+      border-bottom: 1px solid #64748b;
+      min-width: 150px;
+    }
+
+    .agreed-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tear-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #94a3b8;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .tear-line::before, .tear-line::after {
+      content: "";
+      flex: 1;
+      border-top: 2px dashed #cbd5e1;
+    }
+
+    .ticket-box {
+      background: var(--bg-subtle);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .ticket-grid { grid-template-columns: 1fr; }
+    }
+
+    .ticket-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .ticket-panel h4 {
+      margin: 0 0 6px;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .ticket-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .checkbox-sq {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid #64748b;
+      border-radius: 3px;
+      margin-right: 7px;
+      vertical-align: -2px;
+    }
+
+    /* =====================================================================
+       A4 PRINT STYLES (Prints ONLY the Handoff Summary)
+       ===================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 9mm;
+      }
+      body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #app-shell, .no-print {
+        display: none !important;
+      }
+      .modal-backdrop {
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .modal-card {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      .print-sheet {
+        padding: 0 !important;
+        gap: 12px !important;
+      }
+      .ticket-box, .agreed-box {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====================================================================
+       MAIN APP SHELL
+       ==================================================================== -->
+  <div id="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17l6-6 4 4 8-8" />
+              <path d="M17 7h4v4" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Chiropractic Care-Plan Visualiser</h1>
+            <p class="brand-sub">In-Room Report of Findings &amp; Road to Recovery Planner</p>
+          </div>
+        </div>
+        <span class="privacy-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Zero-PHI • Stateless
+        </span>
+      </div>
+    </header>
+
+    <main class="workspace">
+
+      <!-- ================================================================
+           LEFT COLUMN (40%): CLINICIAN CONTROLS
+           ================================================================ -->
+      <section class="col-left" aria-label="Clinician Controls">
+
+        <!-- Presets & Duration -->
+        <div class="card">
+          <div class="card-header" style="margin-bottom: 10px;">
+            <p class="section-kicker">One-Tap Clinical Presets</p>
+            <button type="button" class="btn-reset" onclick="applyPreset('reset')">Reset</button>
+          </div>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" data-preset="chiro8" onclick="applyPreset('chiro8')">Chiro 8wk</button>
+            <button type="button" class="preset-btn" data-preset="shockwave6" onclick="applyPreset('shockwave6')">Shockwave 6wk</button>
+            <button type="button" class="preset-btn" data-preset="stimpod8" onclick="applyPreset('stimpod8')">Stimpod 8wk</button>
+            <button type="button" class="preset-btn" data-preset="combined" onclick="applyPreset('combined')">Combined Rehab</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card-header" style="margin-bottom: 8px;">
+            <p class="section-kicker">Plan Duration</p>
+            <span id="pr-preview-label" style="font-size:11.5px; font-weight:600; color:var(--teal);">PR1: Wk 4 • PR2: Wk 8</span>
+          </div>
+          <div class="duration-grid" id="duration-pills"></div>
+        </div>
+
+        <!-- Smart Pricing-Cliff Nudge Banners -->
+        <div id="nudge-container" class="nudge-stack"></div>
+
+        <!-- Pool A: Core -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Pool A — Core Modalities</h2>
+              <p class="card-subtitle">Mixable • £70 PAYG | £60 (6–15) | £50 (16+)</p>
+            </div>
+            <span id="pool-a-badge" class="tier-badge">0 sessions • £70/ea</span>
+          </div>
+          <div class="modality-list">
+            <div class="modality-row">
+              <div class="mod-info">
+                <span class="mod-dot" style="background:#2563eb;"></span>
+                <div>
+                  <p class="mod-name">Adjustments</p>
+                  <p class="mod-meta">15m appointment</p>
+                </div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn step-minus" aria-label="Decrease Adjustments" onclick="stepMod('adjustments', -1)">−</button>
+                <span id="val-adjustments" class="step-val">0</span>
+                <button type="button" class="step-btn step-plus" aria-label="Increase Adjustments" onclick="stepMod('adjustments', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="modality-row">
+              <div class="mod-info">
+                <span class="mod-dot" style="background:#0d9488;"></span>
+                <div>
+                  <p class="mod-name">Massage &amp; Sports Rehab</p>
+                  <p class="mod-meta">30m appointment</p>
+                </div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn step-minus" aria-label="Decrease 30m Rehab" onclick="stepMod('rehab30', -1)">−</button>
+                <span id="val-rehab30" class="step-val">0</span>
+                <button type="button" class="step-btn step-plus" aria-label="Increase 30m Rehab" onclick="stepMod('rehab30', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="modality-row">
+              <div class="mod-info">
+                <span class="mod-dot" style="background:#4f46e5;"></span>
+                <div>
+                  <p class="mod-name">Decompression</p>
+                  <p class="mod-meta">30m appointment</p>
+                </div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn step-minus" aria-label="Decrease Decompression" onclick="stepMod('decompression', -1)">−</button>
+                <span id="val-decompression" class="step-val">0</span>
+                <button type="button" class="step-btn step-plus" aria-label="Increase Decompression" onclick="stepMod('decompression', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pool B: Specialist -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Pool B — Specialist Modalities</h2>
+              <p class="card-subtitle">Mixable • £100 PAYG | £80 (6+ combined)</p>
+            </div>
+            <span id="pool-b-badge" class="tier-badge">0 sessions • £100/ea</span>
+          </div>
+          <div class="modality-list">
+            <div class="modality-row">
+              <div class="mod-info">
+                <span class="mod-dot" style="background:#d97706;"></span>
+                <div>
+                  <p class="mod-name">Shockwave Therapy</p>
+                  <p class="mod-meta">30m appointment</p>
+                </div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn step-minus" aria-label="Decrease Shockwave" onclick="stepMod('shockwave', -1)">−</button>
+                <span id="val-shockwave" class="step-val">0</span>
+                <button type="button" class="step-btn step-plus" aria-label="Increase Shockwave" onclick="stepMod('shockwave', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="modality-row">
+              <div class="mod-info">
+                <span class="mod-dot" style="background:#9333ea;"></span>
+                <div>
+                  <p class="mod-name">Stimpod</p>
+                  <p class="mod-meta">30m appointment</p>
+                </div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn step-minus" aria-label="Decrease Stimpod" onclick="stepMod('stimpod', -1)">−</button>
+                <span id="val-stimpod" class="step-val">0</span>
+                <button type="button" class="step-btn step-plus" aria-label="Increase Stimpod" onclick="stepMod('stimpod', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="modality-row">
+              <div class="mod-info">
+                <span class="mod-dot" style="background:#e11d48;"></span>
+                <div>
+                  <p class="mod-name">60m Sports Massage</p>
+                  <p class="mod-meta">60m appointment</p>
+                </div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn step-minus" aria-label="Decrease 60m Massage" onclick="stepMod('massage60', -1)">−</button>
+                <span id="val-massage60" class="step-val">0</span>
+                <button type="button" class="step-btn step-plus" aria-label="Increase 60m Massage" onclick="stepMod('massage60', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pool C: Orthotics -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Pool C — Orthotics Fitting</h2>
+              <p class="card-subtitle">30m fitting • £20 fee waived when purchasing pairs</p>
+            </div>
+            <span id="pool-c-badge" class="tier-badge">£0</span>
+          </div>
+          <div class="orthotics-grid" id="orthotics-pills"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           RIGHT COLUMN (60%): PATIENT-FACING VISUAL
+           ================================================================ -->
+      <section class="col-right" aria-label="Patient-Facing Care Plan Visual">
+
+        <!-- 1. ROAD TO RECOVERY SVG + 2. COMPACT WEEKLY TIMELINE STRIP -->
+        <div class="card">
+          <div class="visual-header">
+            <div>
+              <div class="visual-title-row">
+                <h2 id="visual-plan-title" class="visual-title">The Road to Recovery — 8-Week Plan</h2>
+                <span id="visual-visits-pill" class="visits-pill">16 Visits</span>
+              </div>
+              <p class="card-subtitle">Visualising how your structured care plan builds momentum from initial relief to lasting stability</p>
+            </div>
+
+            <div class="toggle-wrap" role="switch" aria-checked="true" tabindex="0" onclick="toggleRelapse()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRelapse();}">
+              <span class="toggle-label">Show Stop-Early Relapse Cycle</span>
+              <span id="relapse-switch" class="switch on"></span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Container -->
+          <div id="recovery-svg-host" class="svg-stage"></div>
+
+          <!-- Active Modality Legend -->
+          <div id="timeline-legend" class="legend-bar"></div>
+
+          <!-- Compact Weekly Timeline Strip -->
+          <div id="week-grid" class="week-grid"></div>
+        </div>
+
+        <!-- 3. TRANSPARENT INVESTMENT CARD -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" style="font-size:15.5px;">Transparent Investment Options</h2>
+              <p class="card-subtitle">Tap either option to include on the front-desk summary</p>
+            </div>
+            <div class="pay-toggle" role="group" aria-label="Payment flexibility">
+              <button type="button" class="pay-btn" data-pay="upfront" onclick="setPaymentMode('upfront')">Upfront</button>
+              <button type="button" class="pay-btn" data-pay="2" onclick="setPaymentMode('2')">2 Instalments</button>
+              <button type="button" class="pay-btn" data-pay="4" onclick="setPaymentMode('4')">4 Instalments</button>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <!-- PAYG Card -->
+            <div id="box-payg" class="price-box" onclick="setPlanChoice('payg')">
+              <div>
+                <div class="price-box-top">
+                  <span class="price-kicker">Pay-As-You-Go (PAYG)</span>
+                </div>
+                <div class="price-main">
+                  <span id="payg-total" class="price-amount">£0</span>
+                </div>
+                <p class="price-sub" style="color:var(--text-muted); font-weight:500;">Paid per individual visit</p>
+                <ul id="payg-list" class="breakdown-list"></ul>
+              </div>
+            </div>
+
+            <!-- Care Plan Package Card -->
+            <div id="box-pkg" class="price-box" onclick="setPlanChoice('package')">
+              <div>
+                <div class="price-box-top">
+                  <span class="price-kicker">Care Plan Package</span>
+                  <span id="save-badge" class="save-badge" style="display:none;">You Save £0</span>
+                </div>
+                <div class="price-main">
+                  <span id="pkg-total" class="price-amount">£0</span>
+                  <span id="pkg-strike" class="price-strike" style="display:none;">£0</span>
+                </div>
+                <p id="pkg-split-note" class="price-sub">Single upfront payment</p>
+                <ul id="pkg-list" class="breakdown-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="invest-footer">
+            <p class="gcc-note">PAYG is always available; packages are optional. PR1 &amp; PR2 are billed as standard sessions.</p>
+            <button type="button" class="btn-primary" onclick="openSummaryModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Generate Front-Desk Summary
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ====================================================================
+       4. FRONT-DESK SUMMARY & PRINT MODAL (A4 ZERO-PHI)
+       ==================================================================== -->
+  <div id="summary-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Front-Desk Summary">
+    <div class="modal-card">
+      <div class="modal-bar no-print">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <strong style="font-size:14px; color:var(--navy);">Front-Desk &amp; Patient Summary (A4)</strong>
+          <span class="privacy-pill" style="padding:2px 8px; font-size:11px;">Zero-PHI</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-outline" onclick="closeSummaryModal()">Back to Editor</button>
+          <button type="button" class="btn-primary" style="padding:8px 15px; font-size:13px;" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div class="print-sheet">
+        <!-- Zero-PHI Blank Header -->
+        <div class="sheet-header">
+          <div>
+            <p class="section-kicker" style="color:var(--teal);">Personalised Care-Plan Roadmap</p>
+            <h2 id="print-title" style="margin:2px 0 0; font-size:19px; color:var(--navy);">8-Week Chiropractic Care Plan</h2>
+          </div>
+          <div style="font-size:12.5px; font-weight:600; color:var(--text-secondary); display:flex; gap:16px; flex-wrap:wrap;">
+            <span>Patient Name: <span class="blank-line">&nbsp;</span></span>
+            <span>Date: <span class="blank-line" style="min-width:90px;">&nbsp;</span></span>
+          </div>
+        </div>
+
+        <!-- Road to Recovery SVG Copy -->
+        <div id="print-svg-host" class="svg-stage" style="padding:4px;"></div>
+
+        <!-- Compact Weekly Cadence -->
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <p class="section-kicker">Weekly Care Schedule</p>
+            <span id="print-pr-badge" style="font-size:11px; font-weight:700; color:var(--emerald);">PR1: Week 4 • PR2: Week 8</span>
+          </div>
+          <div id="print-week-grid" class="week-grid"></div>
+        </div>
+
+        <!-- Agreed Payment Option -->
+        <div class="agreed-box">
+          <div>
+            <p class="section-kicker">Agreed Payment Option</p>
+            <p id="print-pay-title" style="margin:2px 0 0; font-size:14px; font-weight:700; color:var(--navy);">Care Plan Package — Upfront</p>
+            <p id="print-pay-sub" style="margin:2px 0 0; font-size:11.5px; color:var(--text-muted);">PAYG is always available; packages are optional.</p>
+          </div>
+          <div style="text-align:right;">
+            <div id="print-pay-total" style="font-size:22px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums;">£800</div>
+            <div id="print-pay-save" style="font-size:11.5px; font-weight:700; color:var(--emerald);">You Save £320 vs. PAYG</div>
+          </div>
+        </div>
+
+        <!-- Tear Line -->
+        <div class="tear-line">✂ Reception Booking Ticket</div>
+
+        <!-- Reception Booking Ticket -->
+        <div class="ticket-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong style="font-size:13.5px; color:var(--navy); text-transform:uppercase; letter-spacing:0.04em;">Reception Booking Ticket</strong>
+              <p style="margin:0; font-size:11px; color:var(--text-muted);">Internal front-desk scheduling &amp; billing checklist</p>
+            </div>
+            <span id="ticket-visit-count" style="background:var(--navy); color:#fff; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:7px;">16 Visits</span>
+          </div>
+
+          <div class="ticket-grid">
+            <div class="ticket-panel">
+              <h4>1. Modalities to Book</h4>
+              <ul id="ticket-mods" class="ticket-list"></ul>
+            </div>
+            <div class="ticket-panel">
+              <h4>2. Cadence &amp; Review Flags</h4>
+              <ul id="ticket-cadence" class="ticket-list"></ul>
+            </div>
+          </div>
+
+          <div class="ticket-panel">
+            <h4>3. Billing Pool Breakdown</h4>
+            <div id="ticket-billing" style="display:grid; grid-template-columns:1fr 1fr; gap:6px 16px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       VANILLA JAVASCRIPT APPLICATION ENGINE
+       ==================================================================== -->
+  <script>
+    const DURATIONS = [4, 6, 8, 10, 12];
+
+    const MODALITIES = {
+      adjustments:   { key: 'adjustments',   name: 'Adjustments',            short: 'Adj',        dur: '15m', pool: 'A', payg: 70,  pill: 'pill-adj',   dot: '#2563eb' },
+      rehab30:       { key: 'rehab30',       name: 'Massage & Sports Rehab', short: 'Rehab 30m',  dur: '30m', pool: 'A', payg: 70,  pill: 'pill-rehab', dot: '#0d9488' },
+      decompression: { key: 'decompression', name: 'Decompression',          short: 'Decomp 30m', dur: '30m', pool: 'A', payg: 70,  pill: 'pill-dec',   dot: '#4f46e5' },
+      shockwave:     { key: 'shockwave',     name: 'Shockwave Therapy',      short: 'Shockwave',  dur: '30m', pool: 'B', payg: 100, pill: 'pill-sw',    dot: '#d97706' },
+      stimpod:       { key: 'stimpod',       name: 'Stimpod',                short: 'Stimpod',    dur: '30m', pool: 'B', payg: 100, pill: 'pill-stim',  dot: '#9333ea' },
+      massage60:     { key: 'massage60',     name: '60m Sports Massage',     short: 'Massage 60', dur: '60m', pool: 'B', payg: 100, pill: 'pill-m60',   dot: '#e11d48' }
+    };
+
+    const ORTHOTICS = [
+      { id: 'none',    label: 'None',    priceText: '£0',   price: 0,   ticket: null },
+      { id: 'fitting', label: 'Fitting', priceText: '£20',  price: 20,  ticket: '1× Orthotics Fitting Only (30m)' },
+      { id: 'pair1',   label: '1 Pair',  priceText: '£350', price: 350, ticket: '1× Orthotics Fitting + 1 Pair (30m) — £20 fee waived' },
+      { id: 'pair2',   label: '2 Pairs', priceText: '£500', price: 500, ticket: '1× Orthotics Fitting + 2 Pairs (30m) — £20 fee waived' }
+    ];
+
+    const state = {
+      activePreset: 'chiro8',
+      weeks: 8,
+      counts: { adjustments: 16, rehab30: 0, decompression: 0, shockwave: 0, stimpod: 0, massage60: 0 },
+      orthotics: 'none',
+      showRelapse: true,
+      paymentMode: 'upfront', // 'upfront' | '2' | '4'
+      planChoice: 'package'   // 'package' | 'payg'
+    };
+
+    function gbp(val) {
+      return Number.isInteger(val)
+        ? '£' + val.toLocaleString('en-GB')
+        : '£' + val.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // ----------------------------------------------------------------------
+    // PRICING ENGINE
+    // ----------------------------------------------------------------------
+    function calcPricing() {
+      const c = state.counts;
+      const poolACount = c.adjustments + c.rehab30 + c.decompression;
+      const poolARate = poolACount >= 16 ? 50 : (poolACount >= 6 ? 60 : 70);
+      const poolAPayg = poolACount * 70;
+      const poolAPkg = poolACount * poolARate;
+
+      const poolBCount = c.shockwave + c.stimpod + c.massage60;
+      const poolBRate = poolBCount >= 6 ? 80 : 100;
+      const poolBPayg = poolBCount * 100;
+      const poolBPkg = poolBCount * poolBRate;
+
+      const orth = ORTHOTICS.find(o => o.id === state.orthotics) || ORTHOTICS[0];
+      const poolCPrice = orth.price;
+      const totalVisits = poolACount + poolBCount + (state.orthotics !== 'none' ? 1 : 0);
+
+      const totalPayg = poolAPayg + poolBPayg + poolCPrice;
+      const totalPkg = poolAPkg + poolBPkg + poolCPrice;
+      const totalSaving = Math.max(0, totalPayg - totalPkg);
+
+      return {
+        poolACount, poolARate, poolAPayg, poolAPkg,
+        poolBCount, poolBRate, poolBPayg, poolBPkg,
+        orth, poolCPrice, totalVisits, totalPayg, totalPkg, totalSaving
+      };
+    }
+
+    // ----------------------------------------------------------------------
+    // WEEKLY SCHEDULE DISTRIBUTION
+    // ----------------------------------------------------------------------
+    function buildSchedule() {
+      const weeks = state.weeks;
+      const grid = Array.from({ length: weeks }, (_, i) => ({ week: i + 1, items: [] }));
+
+      if (state.orthotics !== 'none') {
+        grid[0].items.push({ short: 'Orthotics Fit', pill: 'pill-orth' });
+      }
+
+      Object.values(MODALITIES).forEach(m => {
+        const count = state.counts[m.key];
+        for (let i = 0; i < count; i++) {
+          const idx = Math.min(weeks - 1, Math.floor((i * weeks) / count));
+          grid[idx].items.push({ short: m.short, pill: m.pill });
+        }
+      });
+
+      return grid;
+    }
+
+    // ----------------------------------------------------------------------
+    // INTERACTIVE 'ROAD TO RECOVERY' SVG GENERATOR
+    // ----------------------------------------------------------------------
+    function generateRecoverySVG(idPrefix) {
+      const weeks = state.weeks;
+      const pr1Week = Math.floor(weeks / 2);
+      const pr2Week = weeks;
+
+      // SVG Coordinate System (viewBox 0 0 760 285)
+      const xStart = 112;   // Week 1 start
+      const xPlanEnd = 528; // Week N end
+      const xEnd = 735;     // Ongoing Wellness end
+
+      // Smooth ascending recovery curve y(t) for t in [0..1] across xStart..xEnd
+      // Maps t=0 (y=222, Relief) -> t=0.68 (y=92, PR2/Strengthening) -> t=1.0 (y=46, Wellness)
+      function curvePoint(t) {
+        const x = xStart + t * (xEnd - xStart);
+        // Smooth S-shaped clinical progression curve
+        const ease = 1 / (1 + Math.exp(-5.4 * (t - 0.42)));
+        const norm0 = 1 / (1 + Math.exp(-5.4 * (0 - 0.42)));
+        const norm1 = 1 / (1 + Math.exp(-5.4 * (1 - 0.42)));
+        const scaled = (ease - norm0) / (norm1 - norm0);
+        const y = 224 - scaled * 176;
+        return { x, y };
+      }
+
+      // Map a week number (1..weeks) to t along the plan span [0.02 .. 0.67]
+      const planTStart = 0.02;
+      const planTEnd = 0.67;
+      function weekToT(w) {
+        if (weeks <= 1) return planTEnd;
+        return planTStart + ((w - 1) / (weeks - 1)) * (planTEnd - planTStart);
+      }
+
+      // Build main recovery SVG path
+      const samples = 60;
+      let mainPath = '';
+      for (let i = 0; i <= samples; i++) {
+        const pt = curvePoint(i / samples);
+        mainPath += (i === 0 ? `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}` : ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
+      }
+
+      // Shaded Care Plan Region (Weeks 1..N)
+      const pStart = curvePoint(planTStart);
+      const pEnd = curvePoint(planTEnd);
+      let shadePath = `M ${pStart.x.toFixed(1)} 244`;
+      for (let i = 0; i <= 32; i++) {
+        const t = planTStart + (i / 32) * (planTEnd - planTStart);
+        const pt = curvePoint(t);
+        shadePath += ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
+      }
+      shadePath += ` L ${pEnd.x.toFixed(1)} 244 Z`;
+
+      // PR1 and PR2 points
+      const ptPR1 = curvePoint(weekToT(pr1Week));
+      const ptPR2 = curvePoint(weekToT(pr2Week));
+
+      // Relapse Wave branching downward from PR1 ("Stopping early when symptoms ease")
+      const rx0 = ptPR1.x;
+      const ry0 = ptPR1.y;
+      const relapsePath = `
+        M ${rx0.toFixed(1)} ${ry0.toFixed(1)}
+        C ${(rx0 + 28).toFixed(1)} ${(ry0 - 8).toFixed(1)}, ${(rx0 + 42).toFixed(1)} 228, ${(rx0 + 82).toFixed(1)} 226
+        C ${(rx0 + 118).toFixed(1)} 224, ${(rx0 + 128).toFixed(1)} 164, ${(rx0 + 166).toFixed(1)} 164
+        C ${(rx0 + 202).toFixed(1)} 164, ${(rx0 + 214).toFixed(1)} 226, ${(rx0 + 252).toFixed(1)} 226
+        C ${(rx0 + 288).toFixed(1)} 226, ${(rx0 + 300).toFixed(1)} 168, ${(rx0 + 338).toFixed(1)} 168
+        C ${(rx0 + 368).toFixed(1)} 168, ${(rx0 + 382).toFixed(1)} 214, 732 214
+      `;
+
+      // Session dots plotted evenly along the care plan segment
+      const pricing = calcPricing();
+      const dotCount = Math.min(pricing.totalVisits, 24);
+      let sessionDots = '';
+      if (dotCount > 0) {
+        for (let i = 0; i < dotCount; i++) {
+          const frac = dotCount === 1 ? 0.5 : i / (dotCount - 1);
+          const t = planTStart + frac * (planTEnd - planTStart);
+          const pt = curvePoint(t);
+          sessionDots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.6" fill="#ffffff" stroke="#0f2942" stroke-width="1.8" />`;
+        }
+      }
+
+      // X-axis week ticks
+      let xTicks = '';
+      for (let w = 1; w <= weeks; w++) {
+        // Show all ticks for <=8 weeks; show every 2nd + last for 10-12 weeks so labels stay crisp
+        const showLabel = weeks <= 8 || w === 1 || w === pr1Week || w === weeks || w % 2 === 0;
+        const pt = curvePoint(weekToT(w));
+        xTicks += `<line x1="${pt.x.toFixed(1)}" y1="244" x2="${pt.x.toFixed(1)}" y2="250" stroke="#cbd5e1" stroke-width="1.2" />`;
+        if (showLabel) {
+          const isKey = w === pr1Week || w === pr2Week;
+          xTicks += `<text x="${pt.x.toFixed(1)}" y="264" text-anchor="middle" font-size="10.5" font-weight="${isKey ? '700' : '500'}" fill="${isKey ? '#0f2942' : '#64748b'}">Wk ${w}</text>`;
+        }
+      }
+
+      return `
+        <svg viewBox="0 0 760 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Road to Recovery visual timeline">
+          <defs>
+            <!-- Left Vertical Phase Bar Gradient -->
+            <linearGradient id="${idPrefix}-phaseGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#dc4c3e" />
+              <stop offset="32%" stop-color="#f59e0b" />
+              <stop offset="62%" stop-color="#84cc16" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+
+            <!-- Curve Stroke Gradient -->
+            <linearGradient id="${idPrefix}-curveGrad" x1="0" y1="0.9" x2="1" y2="0.1">
+              <stop offset="0%" stop-color="#dc4c3e" />
+              <stop offset="32%" stop-color="#f59e0b" />
+              <stop offset="62%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+
+            <!-- Care Plan Shaded Area -->
+            <linearGradient id="${idPrefix}-planShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d7a8a" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#0d7a8a" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+
+          <!-- Subtle Horizontal Phase Guides -->
+          <line x1="104" y1="88" x2="740" y2="88" stroke="#f1f5f9" stroke-width="1" />
+          <line x1="104" y1="166" x2="740" y2="166" stroke="#f1f5f9" stroke-width="1" />
+          <line x1="104" y1="244" x2="740" y2="244" stroke="#cbd5e1" stroke-width="1.2" />
+
+          <!-- Left Vertical Phase Indicator Bar -->
+          <rect x="10" y="22" width="14" height="222" rx="7" fill="url(#${idPrefix}-phaseGrad)" />
+
+          <!-- Left Phase Labels -->
+          <text x="32" y="42" font-size="10.5" font-weight="700" fill="#059669">Correcting &amp;</text>
+          <text x="32" y="55" font-size="10.5" font-weight="700" fill="#059669">Wellness</text>
+
+          <text x="32" y="128" font-size="10.5" font-weight="700" fill="#b45309">Improving &amp;</text>
+          <text x="32" y="141" font-size="10.5" font-weight="700" fill="#b45309">Strengthening</text>
+
+          <text x="32" y="212" font-size="10.5" font-weight="700" fill="#dc4c3e">Relief &amp;</text>
+          <text x="32" y="225" font-size="10.5" font-weight="700" fill="#dc4c3e">Stabilising</text>
+
+          <!-- Highlighted Care Plan Span -->
+          <path d="${shadePath}" fill="url(#${idPrefix}-planShade)" />
+          <line x1="${pEnd.x.toFixed(1)}" y1="24" x2="${pEnd.x.toFixed(1)}" y2="244" stroke="#0d7a8a" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55" />
+
+          <!-- Top Span Label -->
+          <rect x="${((pStart.x + pEnd.x) / 2 - 86).toFixed(1)}" y="14" width="172" height="22" rx="11" fill="#e6f5f7" stroke="#a7dce3" />
+          <text x="${((pStart.x + pEnd.x) / 2).toFixed(1)}" y="28.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d7a8a">Your Care Plan: Weeks 1–${weeks}</text>
+
+          <!-- Ongoing Wellness Zone Label -->
+          <text x="642" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">Ongoing Wellness</text>
+          <text x="642" y="264" text-anchor="middle" font-size="10.5" font-weight="600" fill="#059669">Months / Wellness →</text>
+
+          <!-- Optional Stop-Early Relapse Wave -->
+          ${state.showRelapse ? `
+            <path d="${relapsePath}" fill="none" stroke="#dc4c3e" stroke-width="2.6" stroke-dasharray="6 5" opacity="0.72" stroke-linecap="round" />
+            <rect x="${Math.min(rx0 + 96, 475).toFixed(1)}" y="182" width="198" height="32" rx="8" fill="#fef2f2" stroke="#fecaca" />
+            <text x="${Math.min(rx0 + 195, 574).toFixed(1)}" y="195" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b91c1c">Stopping early when symptoms ease</text>
+            <text x="${Math.min(rx0 + 195, 574).toFixed(1)}" y="208" text-anchor="middle" font-size="9.5" font-weight="500" fill="#dc4c3e">→ Higher risk of flare-up / relapse</text>
+          ` : ''}
+
+          <!-- Primary Upward Recovery Curve -->
+          <path d="${mainPath}" fill="none" stroke="url(#${idPrefix}-curveGrad)" stroke-width="5.5" stroke-linecap="round" />
+
+          <!-- Session Markers Along Care Plan -->
+          ${sessionDots}
+
+          <!-- Phase Process Annotations (UK ASA/GCC-Friendly) -->
+          <text x="${(pStart.x + 14).toFixed(1)}" y="238" font-size="9.5" font-weight="600" fill="#9a3412">Initial Relief Phase</text>
+          <text x="${(ptPR2.x + 16).toFixed(1)}" y="${(ptPR2.y - 16).toFixed(1)}" font-size="9.8" font-weight="600" fill="#047857">Strengthening &amp; Stabilisation</text>
+
+          <!-- PR1 Milestone Marker & Callout -->
+          <circle cx="${ptPR1.x.toFixed(1)}" cy="${ptPR1.y.toFixed(1)}" r="7" fill="#059669" stroke="#ffffff" stroke-width="2.5" />
+          <g transform="translate(${(ptPR1.x - 86).toFixed(1)}, ${(ptPR1.y - 52).toFixed(1)})">
+            <rect x="0" y="0" width="166" height="36" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.4" />
+            <text x="83" y="14.5" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">PR1 (Week ${pr1Week} — Progress Review)</text>
+            <text x="83" y="28" text-anchor="middle" font-size="9.2" font-weight="500" fill="#475569">Re-assessment &amp; Decision Point</text>
+          </g>
+
+          <!-- PR2 Milestone Marker & Callout -->
+          <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="7" fill="#0d7a8a" stroke="#ffffff" stroke-width="2.5" />
+          <g transform="translate(${(ptPR2.x - 84).toFixed(1)}, ${(ptPR2.y - 50).toFixed(1)})">
+            <rect x="0" y="0" width="160" height="36" rx="8" fill="#ffffff" stroke="#0d7a8a" stroke-width="1.4" />
+            <text x="80" y="14.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0d7a8a">PR2 (Week ${pr2Week} — Final Review)</text>
+            <text x="80" y="28" text-anchor="middle" font-size="9.2" font-weight="500" fill="#475569">Outcome Check &amp; Next Steps</text>
+          </g>
+
+          <!-- X-Axis Ticks -->
+          ${xTicks}
+        </svg>
+      `;
+    }
+
+    // ----------------------------------------------------------------------
+    // MUTATION HANDLERS
+    // ----------------------------------------------------------------------
+    function applyPreset(id) {
+      state.activePreset = id === 'reset' ? null : id;
+      state.counts = { adjustments: 0, rehab30: 0, decompression: 0, shockwave: 0, stimpod: 0, massage60: 0 };
+      state.orthotics = 'none';
+
+      if (id === 'chiro8') {
+        state.weeks = 8;
+        state.counts.adjustments = 16;
+      } else if (id === 'shockwave6') {
+        state.weeks = 6;
+        state.counts.shockwave = 6;
+      } else if (id === 'stimpod8') {
+        state.weeks = 8;
+        state.counts.stimpod = 16;
+      } else if (id === 'combined') {
+        state.weeks = 8;
+        state.counts.adjustments = 10;
+        state.counts.rehab30 = 6;
+        state.counts.shockwave = 6;
+      }
+      render();
+    }
+
+    function setDuration(w) {
+      state.weeks = w;
+      state.activePreset = null;
+      render();
+    }
+
+    function stepMod(key, delta) {
+      state.counts[key] = Math.max(0, Math.min(40, state.counts[key] + delta));
+      state.activePreset = null;
+      render();
+    }
+
+    function setOrthotics(id) {
+      state.orthotics = id;
+      state.activePreset = null;
+      render();
+    }
+
+    function toggleRelapse() {
+      state.showRelapse = !state.showRelapse;
+      render();
+    }
+
+    function setPaymentMode(mode) {
+      state.paymentMode = mode;
+      render();
+    }
+
+    function setPlanChoice(choice) {
+      state.planChoice = choice;
+      render();
+    }
+
+    // ----------------------------------------------------------------------
+    // RENDER ENGINE
+    // ----------------------------------------------------------------------
+    function render() {
+      const p = calcPricing();
+      const pr1 = Math.floor(state.weeks / 2);
+      const pr2 = state.weeks;
+
+      // 1. Preset buttons
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === state.activePreset);
+      });
+
+      // 2. Duration pills
+      document.getElementById('pr-preview-label').textContent = `PR1: Wk ${pr1} • PR2: Wk ${pr2}`;
+      document.getElementById('duration-pills').innerHTML = DURATIONS.map(w => `
+        <button type="button" class="dur-btn ${state.weeks === w ? 'active' : ''}" onclick="setDuration(${w})">${w} wks</button>
+      `).join('');
+
+      // 3. Modality steppers & pool badges
+      Object.keys(MODALITIES).forEach(k => {
+        document.getElementById('val-' + k).textContent = state.counts[k];
+      });
+
+      const badgeA = document.getElementById('pool-a-badge');
+      badgeA.textContent = `${p.poolACount} session${p.poolACount === 1 ? '' : 's'} • £${p.poolARate}/ea`;
+      badgeA.className = 'tier-badge ' + (p.poolACount >= 16 ? 'tier-2' : (p.poolACount >= 6 ? 'tier-1' : ''));
+
+      const badgeB = document.getElementById('pool-b-badge');
+      badgeB.textContent = `${p.poolBCount} session${p.poolBCount === 1 ? '' : 's'} • £${p.poolBRate}/ea`;
+      badgeB.className = 'tier-badge ' + (p.poolBCount >= 6 ? 'tier-2' : '');
+
+      document.getElementById('pool-c-badge').textContent = gbp(p.poolCPrice);
+      document.getElementById('orthotics-pills').innerHTML = ORTHOTICS.map(o => `
+        <button type="button" class="orth-btn ${state.orthotics === o.id ? 'active' : ''}" onclick="setOrthotics('${o.id}')">
+          <span class="orth-label">${o.label}</span>
+          <span class="orth-price">${o.priceText}</span>
+        </button>
+      `).join('');
+
+      // 4. Smart Pricing-Cliff Nudge Banners
+      const nudges = [];
+      if (p.poolACount === 14 || p.poolACount === 15) {
+        const add = 16 - p.poolACount;
+        const drop = p.poolAPkg - 800;
+        nudges.push(`
+          <div class="nudge-banner">
+            <div class="nudge-top">
+              <span>⚡</span>
+              <div><strong>Pricing Cliff Alert (Pool A):</strong> Adding <strong>${add} more Core session${add > 1 ? 's' : ''}</strong> unlocks the £50 rate and <strong>drops the total by £${drop}</strong> (to £800).</div>
+            </div>
+            <div class="nudge-actions">
+              <button type="button" class="nudge-btn-primary" onclick="stepMod('adjustments', ${add})">+${add} Adjustment${add > 1 ? 's' : ''}</button>
+              <button type="button" class="nudge-btn-secondary" onclick="stepMod('rehab30', ${add})">+${add} Rehab (30m)</button>
+            </div>
+          </div>
+        `);
+      }
+      if (p.poolBCount === 5) {
+        const primaryB = state.counts.shockwave >= state.counts.stimpod && state.counts.shockwave >= state.counts.massage60
+          ? 'shockwave' : (state.counts.stimpod >= state.counts.massage60 ? 'stimpod' : 'massage60');
+        nudges.push(`
+          <div class="nudge-banner">
+            <div class="nudge-top">
+              <span>⚡</span>
+              <div><strong>Pricing Cliff Alert (Pool B):</strong> Adding <strong>1 more Specialist session</strong> unlocks the £80 rate and <strong>drops the total from £500 to £480</strong> (save £20).</div>
+            </div>
+            <div class="nudge-actions">
+              <button type="button" class="nudge-btn-primary" onclick="stepMod('${primaryB}', 1)">+1 ${MODALITIES[primaryB].short}</button>
+            </div>
+          </div>
+        `);
+      }
+      document.getElementById('nudge-container').innerHTML = nudges.join('');
+
+      // 5. Road to Recovery SVG & Relapse Switch
+      document.getElementById('visual-plan-title').textContent = `The Road to Recovery — ${state.weeks}-Week Plan`;
+      document.getElementById('visual-visits-pill').textContent = `${p.totalVisits} Visit${p.totalVisits === 1 ? '' : 's'}`;
+      const sw = document.getElementById('relapse-switch');
+      sw.classList.toggle('on', state.showRelapse);
+      sw.parentElement.setAttribute('aria-checked', String(state.showRelapse));
+      document.getElementById('recovery-svg-host').innerHTML = generateRecoverySVG('live');
+
+      // 6. Legend & Compact Weekly Timeline Strip
+      const legend = [];
+      Object.values(MODALITIES).forEach(m => {
+        if (state.counts[m.key] > 0) {
+          legend.push(`<span class="legend-item"><span class="mod-dot" style="background:${m.dot}; width:9px; height:9px;"></span>${state.counts[m.key]}× ${m.name}</span>`);
+        }
+      });
+      if (state.orthotics !== 'none') {
+        legend.push(`<span class="legend-item"><span class="mod-dot" style="background:#475569; width:9px; height:9px;"></span>Orthotics (${p.orth.label})</span>`);
+      }
+      document.getElementById('timeline-legend').innerHTML = legend.length
+        ? legend.join('')
+        : '<span style="color:#94a3b8; font-style:italic;">Select a preset or add sessions on the left to populate the timeline.</span>';
+
+      const schedule = buildSchedule();
+      document.getElementById('week-grid').innerHTML = renderWeekCellsHTML(schedule, pr1, pr2);
+
+      // 7. Transparent Investment Card
+      document.querySelectorAll('.pay-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pay === state.paymentMode);
+      });
+
+      document.getElementById('box-payg').className = 'price-box ' + (state.planChoice === 'payg' ? 'selected-payg' : '');
+      document.getElementById('box-pkg').className  = 'price-box ' + (state.planChoice === 'package' ? 'selected-pkg' : '');
+
+      document.getElementById('payg-total').textContent = gbp(p.totalPayg);
+      document.getElementById('pkg-total').textContent = gbp(p.totalPkg);
+
+      const saveBadge = document.getElementById('save-badge');
+      const strike = document.getElementById('pkg-strike');
+      if (p.totalSaving > 0) {
+        saveBadge.textContent = `You Save ${gbp(p.totalSaving)}`;
+        saveBadge.style.display = 'inline-block';
+        strike.textContent = gbp(p.totalPayg);
+        strike.style.display = 'inline';
+      } else {
+        saveBadge.style.display = 'none';
+        strike.style.display = 'none';
+      }
+
+      const splitNote = document.getElementById('pkg-split-note');
+      if (p.totalPkg === 0) {
+        splitNote.textContent = 'Add sessions to calculate';
+      } else if (state.paymentMode === 'upfront') {
+        splitNote.textContent = `Single upfront payment (${gbp(p.totalPkg)})`;
+      } else {
+        const n = Number(state.paymentMode);
+        splitNote.textContent = `${n} × ${gbp(p.totalPkg / n)} instalments`;
+      }
+
+      // Breakdown lists
+      const paygLines = [];
+      Object.values(MODALITIES).forEach(m => {
+        if (state.counts[m.key] > 0) {
+          paygLines.push(`<li><span>${state.counts[m.key]}× ${m.short} (£${m.payg})</span><strong>${gbp(state.counts[m.key] * m.payg)}</strong></li>`);
+        }
+      });
+      if (state.orthotics !== 'none') {
+        paygLines.push(`<li><span>Orthotics (${p.orth.label})</span><strong>${gbp(p.poolCPrice)}</strong></li>`);
+      }
+      document.getElementById('payg-list').innerHTML = paygLines.length ? paygLines.join('') : '<li style="color:#94a3b8;">No items selected</li>';
+
+      const pkgLines = [];
+      if (p.poolACount > 0) pkgLines.push(`<li><span>Pool A: ${p.poolACount} @ £${p.poolARate}</span><strong>${gbp(p.poolAPkg)}</strong></li>`);
+      if (p.poolBCount > 0) pkgLines.push(`<li><span>Pool B: ${p.poolBCount} @ £${p.poolBRate}</span><strong>${gbp(p.poolBPkg)}</strong></li>`);
+      if (state.orthotics !== 'none') pkgLines.push(`<li><span>Pool C: Orthotics (${p.orth.label})</span><strong>${gbp(p.poolCPrice)}</strong></li>`);
+      document.getElementById('pkg-list').innerHTML = pkgLines.length ? pkgLines.join('') : '<li style="color:#94a3b8;">No items selected</li>';
+    }
+
+    function renderWeekCellsHTML(schedule, pr1, pr2) {
+      return schedule.map(slot => {
+        const isPR1 = slot.week === pr1;
+        const isPR2 = slot.week === pr2;
+        const pills = slot.items.length
+          ? slot.items.map(it => `<div class="session-pill ${it.pill}">${it.short}</div>`).join('')
+          : `<div class="rest-label">Home care</div>`;
+        return `
+          <div class="week-cell ${isPR1 || isPR2 ? 'milestone' : ''}">
+            <div>
+              <div class="week-top">
+                <span class="week-num">Week ${slot.week}</span>
+                ${isPR1 ? '<span class="pr-tag pr1">PR1</span>' : ''}
+                ${isPR2 ? '<span class="pr-tag pr2">PR2</span>' : ''}
+              </div>
+              <div class="pill-stack">${pills}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ----------------------------------------------------------------------
+    // FRONT-DESK SUMMARY MODAL
+    // ----------------------------------------------------------------------
+    function openSummaryModal() {
+      const p = calcPricing();
+      if (p.totalVisits === 0) {
+        showToast('Please add at least one session or orthotics fitting first.');
+        return;
+      }
+
+      const pr1 = Math.floor(state.weeks / 2);
+      const pr2 = state.weeks;
+      const schedule = buildSchedule();
+      const isPayg = state.planChoice === 'payg';
+      const agreedTotal = isPayg ? p.totalPayg : p.totalPkg;
+
+      document.getElementById('print-title').textContent = `${state.weeks}-Week Chiropractic Care Plan`;
+      document.getElementById('print-svg-host').innerHTML = generateRecoverySVG('print');
+      document.getElementById('print-pr-badge').textContent = `PR1: Week ${pr1} • PR2: Week ${pr2}`;
+      document.getElementById('print-week-grid').innerHTML = renderWeekCellsHTML(schedule, pr1, pr2);
+
+      let payTitle = 'Care Plan Package — Upfront';
+      let paySub = 'PAYG is always available; packages are optional.';
+      if (isPayg) {
+        payTitle = 'Pay-As-You-Go (PAYG)';
+        paySub = 'Paid per individual appointment at reception.';
+      } else if (state.paymentMode !== 'upfront') {
+        const n = Number(state.paymentMode);
+        payTitle = `Care Plan Package — ${n} Instalments`;
+        paySub = `${n} equal payments of ${gbp(agreedTotal / n)}. PAYG is always available.`;
+      }
+
+      document.getElementById('print-pay-title').textContent = payTitle;
+      document.getElementById('print-pay-sub').textContent = paySub;
+      document.getElementById('print-pay-total').textContent = gbp(agreedTotal);
+
+      const saveEl = document.getElementById('print-pay-save');
+      if (!isPayg && p.totalSaving > 0) {
+        saveEl.textContent = `You Save ${gbp(p.totalSaving)} vs. PAYG`;
+        saveEl.style.display = 'block';
+      } else {
+        saveEl.style.display = 'none';
+      }
+
+      // Reception Ticket
+      document.getElementById('ticket-visit-count').textContent = `${p.totalVisits} Visit${p.totalVisits === 1 ? '' : 's'}`;
+      const modLines = [];
+      Object.values(MODALITIES).forEach(m => {
+        if (state.counts[m.key] > 0) {
+          modLines.push(`<li><span class="checkbox-sq"></span><strong>${state.counts[m.key]}×</strong> ${m.name} (${m.dur})</li>`);
+        }
+      });
+      if (p.orth.ticket) {
+        modLines.push(`<li><span class="checkbox-sq"></span>${p.orth.ticket}</li>`);
+      }
+      document.getElementById('ticket-mods').innerHTML = modLines.join('');
+
+      const cadLines = [
+        `<li>• <strong>Duration:</strong> Weeks 1–${state.weeks}</li>`,
+        `<li>• <strong>PR1 Review:</strong> Flag in <strong>Week ${pr1}</strong> (standard session)</li>`,
+        `<li>• <strong>PR2 Review:</strong> Flag in <strong>Week ${pr2}</strong> (standard session)</li>`
+      ];
+      if (state.orthotics !== 'none') cadLines.push(`<li>• <strong>Orthotics:</strong> Book 30m Fitting in <strong>Week 1</strong></li>`);
+      document.getElementById('ticket-cadence').innerHTML = cadLines.join('');
+
+      const billLines = [];
+      if (p.poolACount > 0) {
+        const r = isPayg ? 70 : p.poolARate;
+        billLines.push(`<div><strong>Pool A (Core):</strong> ${p.poolACount} @ £${r} = <strong>${gbp(p.poolACount * r)}</strong></div>`);
+      }
+      if (p.poolBCount > 0) {
+        const r = isPayg ? 100 : p.poolBRate;
+        billLines.push(`<div><strong>Pool B (Specialist):</strong> ${p.poolBCount} @ £${r} = <strong>${gbp(p.poolBCount * r)}</strong></div>`);
+      }
+      if (state.orthotics !== 'none') {
+        billLines.push(`<div><strong>Pool C (Orthotics):</strong> ${p.orth.label} = <strong>${gbp(p.poolCPrice)}</strong></div>`);
+      }
+      billLines.push(`<div><strong>Payment:</strong> ${payTitle}</div>`);
+      billLines.push(`<div style="grid-column:1/-1; border-top:1px solid var(--border); padding-top:6px; margin-top:2px; display:flex; justify-content:space-between; font-size:13px;"><strong>Total Due:</strong><strong>${gbp(agreedTotal)}${!isPayg && state.paymentMode !== 'upfront' ? ` (${state.paymentMode} × ${gbp(agreedTotal / Number(state.paymentMode))})` : ''}</strong></div>`);
+      document.getElementById('ticket-billing').innerHTML = billLines.join('');
+
+      document.getElementById('summary-modal').classList.add('open');
+    }
+
+    function closeSummaryModal() {
+      document.getElementById('summary-modal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeSummaryModal();
+    });
+
+    // Initial boot
+    render();
+  </script>
+</body>
+</html>
