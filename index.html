@@ -10,33 +10,33 @@
        Strict RAM-only state: no localStorage, sessionStorage, cookies, or CDNs.
        ========================================================================= */
     :root {
-      --bg-canvas: #eaece7;
+      --bg-canvas: #eef1ec;
       --bg-card: #ffffff;
-      --bg-subtle: #dfe4dd;
-      --bg-hover: #d0d8ce;
-      --border: #c2cbc0;
-      --border-strong: #92a091;
+      --bg-subtle: #e2e8e3;
+      --bg-hover: #d2dcd4;
+      --border: #c5d0c7;
+      --border-strong: #94a599;
 
-      /* Primary Clinical Accent — Deep Clinical Teal */
-      --teal: #0b4f4f;
-      --teal-hover: #073a3a;
-      --teal-tint: #dceeee;
-      --teal-border: #76b0b0;
+      /* Primary Clinical Trust — Deep Clinical Teal */
+      --teal: #0b5254;
+      --teal-hover: #073d3f;
+      --teal-tint: #dff2f1;
+      --teal-border: #6cb3b3;
 
-      /* Positive Milestones & Savings — Rich Forest Sage */
-      --sage: #1d593e;
-      --sage-dark: #133f2b;
-      --sage-tint: #dcf0e4;
-      --sage-border: #7ab393;
+      /* Recovery, Milestones & Savings — Vitality Emerald */
+      --sage: #047857;
+      --sage-dark: #065f46;
+      --sage-tint: #d1fae5;
+      --sage-border: #34d399;
 
-      /* Caution / Nudges / Boom-Bust / Blackouts — Crisp Warm Amber */
-      --amber: #9a3f06;
-      --terracotta: #b84a14;
-      --amber-dark: #6b2904;
-      --amber-tint: #fde7b3;
-      --amber-border: #d9953b;
+      /* Risk / Pain / Capacity Gap / Blackouts — Warm Clinical Coral-Amber */
+      --amber: #b45309;
+      --terracotta: #c2410c;
+      --amber-dark: #7c2d12;
+      --amber-tint: #fef3c7;
+      --amber-border: #f59e0b;
 
-      /* High-Contrast Typography Neutrals (WCAG AA+) */
+      /* High-Contrast Typography Neutrals (WCAG AAA) */
       --text-main: #0f172a;
       --text-muted: #293548;
       --text-soft: #475569;
@@ -1519,21 +1519,46 @@
     }
 
     .opt-card {
+      position: relative;
+      overflow: hidden;
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 15px 15px 14px;
       background: #ffffff;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.15s;
+      transition: all 0.16s ease;
+    }
+    .opt-card.opt-payg {
+      background: #f9faf9;
+    }
+    .opt-card.opt-recommended {
+      border-color: var(--teal-border);
+      background: linear-gradient(180deg, #f3fbf8 0%, #ffffff 42%);
+      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.10);
+      padding-top: 19px;
+    }
+    .opt-card.opt-recommended::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--sage) 100%);
     }
     .opt-card:hover { border-color: var(--border-strong); }
     .opt-card.selected {
       border-color: var(--teal);
       background: var(--teal-tint);
-      box-shadow: 0 0 0 1px var(--teal);
+      box-shadow: 0 0 0 1px var(--teal), 0 8px 20px rgba(11, 82, 84, 0.14);
+    }
+    .opt-card.opt-recommended.selected {
+      border-color: var(--sage);
+      background: linear-gradient(180deg, #e7f8f2 0%, #f4fbf8 100%);
+      box-shadow: 0 0 0 1px var(--sage), 0 10px 24px rgba(4, 120, 87, 0.17);
     }
     .opt-card.hidden-card { display: none; }
 
@@ -1544,6 +1569,12 @@
       gap: 6px;
       margin-bottom: 6px;
     }
+    .opt-kicker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
     .opt-kicker {
       font-size: 10.5px;
       font-weight: 800;
@@ -1552,10 +1583,25 @@
       color: var(--text-soft);
     }
     .opt-card.selected .opt-kicker { color: var(--teal); }
+    .opt-card.opt-recommended.selected .opt-kicker { color: var(--sage-dark); }
+
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--sage);
+      color: #ffffff;
+    }
 
     .opt-radio {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       border: 2px solid var(--border-strong);
       display: flex;
@@ -1567,6 +1613,10 @@
       border-color: var(--teal);
       background: var(--teal);
     }
+    .opt-card.opt-recommended.selected .opt-radio {
+      border-color: var(--sage);
+      background: var(--sage);
+    }
     .opt-card.selected .opt-radio::after {
       content: "";
       width: 6px;
@@ -1577,8 +1627,8 @@
 
     .opt-name {
       margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
       color: var(--text-main);
     }
     .opt-price-row {
@@ -1588,51 +1638,74 @@
       flex-wrap: wrap;
     }
     .opt-price {
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--text-main);
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
     }
+    .opt-card.opt-recommended .opt-price {
+      color: var(--teal-hover);
+    }
     .opt-strike {
       font-size: 13px;
-      color: var(--text-faint);
+      color: var(--text-soft);
       text-decoration: line-through;
       font-variant-numeric: tabular-nums;
     }
     .opt-weekly {
       margin: 3px 0 8px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--teal);
     }
     .save-pill {
-      display: inline-block;
-      margin-bottom: 8px;
-      padding: 3px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--sage-tint);
-      color: var(--sage);
-      border: 1px solid var(--sage-border);
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--sage);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(4, 120, 87, 0.24);
     }
     .opt-bullets {
       list-style: none;
       margin: 0;
-      padding: 8px 0 0;
+      padding: 9px 0 0;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 11.5px;
+      gap: 5px;
+      font-size: 11.8px;
       color: var(--text-muted);
+    }
+    .opt-card.opt-recommended .opt-bullets {
+      border-top-color: rgba(4, 120, 87, 0.24);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .opt-reassure {
+      margin: 11px 0 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--sage-tint);
+      border: 1px solid var(--sage-border);
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .inst-wrap {
       margin-top: 10px;
       padding-top: 9px;
-      border-top: 1px solid var(--teal-border);
+      border-top: 1px solid rgba(4, 120, 87, 0.28);
     }
     .inst-pills {
       display: grid;
@@ -1641,7 +1714,7 @@
       background: #ffffff;
       padding: 3px;
       border-radius: 9px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
     }
     .inst-btn {
       min-height: 34px;
@@ -1654,14 +1727,14 @@
       transition: all 0.15s;
     }
     .inst-btn.active {
-      background: var(--teal);
+      background: var(--sage);
       color: #ffffff;
     }
     .inst-detail {
       margin: 5px 0 0;
       font-size: 11.5px;
-      font-weight: 700;
-      color: var(--teal-hover);
+      font-weight: 800;
+      color: var(--sage-dark);
       text-align: center;
     }
 
@@ -2441,7 +2514,7 @@
 
           <div id="option-grid" class="option-grid" role="radiogroup" aria-label="Care plan payment options">
             <!-- Card 1: Pay-As-You-Go -->
-            <div id="opt-card-payg" class="opt-card" role="radio" aria-checked="false" tabindex="0" onclick="selectOption('payg')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOption('payg');}">
+            <div id="opt-card-payg" class="opt-card opt-payg" role="radio" aria-checked="false" tabindex="0" onclick="selectOption('payg')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOption('payg');}">
               <div>
                 <div class="opt-top">
                   <span class="opt-kicker">Pay-As-You-Go</span>
@@ -2482,11 +2555,14 @@
               </div>
             </div>
 
-            <!-- Card 3: Full Care Plan (Selected by default) -->
-            <div id="opt-card-full" class="opt-card selected" role="radio" aria-checked="true" tabindex="0" onclick="selectOption('full')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOption('full');}">
+            <!-- Card 3: Full Care Plan (Selected by default, Recommended Path Anchor) -->
+            <div id="opt-card-full" class="opt-card opt-recommended selected" role="radio" aria-checked="true" tabindex="0" onclick="selectOption('full')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOption('full');}">
               <div>
                 <div class="opt-top">
-                  <span class="opt-kicker">Structured Care Plan</span>
+                  <span class="opt-kicker-wrap">
+                    <span class="opt-kicker">Structured Care Plan</span>
+                    <span class="rec-badge">★ Recommended Path</span>
+                  </span>
                   <span class="opt-radio"></span>
                 </div>
                 <h3 class="opt-name">Full Care Plan</h3>
@@ -2497,9 +2573,9 @@
                 <p id="opt3-weekly" class="opt-weekly">£0 / week</p>
                 <span id="opt3-save" class="save-pill" style="display:none;">You save £0</span>
                 <ul class="opt-bullets">
-                  <li id="opt3-summary-bullet">• Full configured plan</li>
-                  <li>• Formal PR1 &amp; PR2 reviews (continue, taper, or pause)</li>
-                  <li>• Progress reports billed as standard sessions</li>
+                  <li id="opt3-summary-bullet">✓ Full configured plan</li>
+                  <li>✓ Protected by PR1 &amp; PR2 reviews — continue, taper, or pause</li>
+                  <li>✓ Progress reviews billed at standard session rate</li>
                 </ul>
               </div>
 
@@ -2514,6 +2590,14 @@
               </div>
             </div>
           </div>
+
+          <p class="opt-reassure">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+            Your care plan is always flexible — objective check-ins at PR1 &amp; PR2 ensure you only continue if you're progressing.
+          </p>
         </div>
 
       </section>
@@ -3246,7 +3330,7 @@
         phaseTintSVG = `
           <rect x="${xStart}" y="28" width="${(xP1 - xStart).toFixed(1)}" height="194" fill="#fde7b3" opacity="0.24" />
           <rect x="${xP1.toFixed(1)}" y="28" width="${(xP2 - xP1).toFixed(1)}" height="194" fill="#dceeee" opacity="0.30" />
-          <rect x="${xP2.toFixed(1)}" y="28" width="${(xEnd - xP2 + 4).toFixed(1)}" height="194" fill="#dcf0e4" opacity="0.30" />
+          <rect x="${xP2.toFixed(1)}" y="28" width="${(xEnd - xP2 + 4).toFixed(1)}" height="194" fill="#d1fae5" opacity="0.30" />
           <line x1="${xP1.toFixed(1)}" y1="28" x2="${xP1.toFixed(1)}" y2="222" stroke="#d9953b" stroke-width="1" opacity="0.50" />
           <line x1="${xP2.toFixed(1)}" y1="28" x2="${xP2.toFixed(1)}" y2="222" stroke="#76b0b0" stroke-width="1" opacity="0.50" />
         `;
@@ -3258,8 +3342,8 @@
           <rect x="${(xP1 + 1).toFixed(1)}" y="6" width="${p2W.toFixed(1)}" height="20" rx="6" fill="#dceeee" stroke="#76b0b0" stroke-width="1.1" />
           <text x="${(xP1 + 1 + p2W / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0b4f4f">${p2Label}</text>
 
-          <rect x="${(xP2 + 1).toFixed(1)}" y="6" width="${p3W.toFixed(1)}" height="20" rx="6" fill="#dcf0e4" stroke="#7ab393" stroke-width="1.1" />
-          <text x="${(xP2 + 1 + p3W / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#133f2b">${p3Label}</text>
+          <rect x="${(xP2 + 1).toFixed(1)}" y="6" width="${p3W.toFixed(1)}" height="20" rx="6" fill="#d1fae5" stroke="#34d399" stroke-width="1.1" />
+          <text x="${(xP2 + 1 + p3W / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#065f46">${p3Label}</text>
         `;
 
         // Smooth SOLID coral-amber Pain & Symptoms curve + shaded Capacity Gap lens (anchored to exact crossover -> Wk 12)
@@ -3304,16 +3388,16 @@
             <line x1="${xStart}" y1="16" x2="${xStart + 20}" y2="16" stroke="#0b4f4f" stroke-width="3.8" stroke-linecap="round" />
             <text x="${xStart + 26}" y="19.5" fill="#0b4f4f">Supervised Clinic Visits</text>
 
-            <line x1="${xStart + 162}" y1="16" x2="${xStart + 184}" y2="16" stroke="#1d593e" stroke-width="3.2" stroke-dasharray="5 4" stroke-linecap="round" />
-            <text x="${xStart + 190}" y="19.5" fill="#1d593e">Wellness Care &amp; Adaptation</text>
+            <line x1="${xStart + 162}" y1="16" x2="${xStart + 184}" y2="16" stroke="#047857" stroke-width="3.2" stroke-dasharray="5 4" stroke-linecap="round" />
+            <text x="${xStart + 190}" y="19.5" fill="#047857">Wellness Care &amp; Adaptation</text>
 
             ${overlay === 'boombust' ? `
               <line x1="${xStart + 356}" y1="16" x2="${xStart + 378}" y2="16" stroke="#c2410c" stroke-width="3" stroke-linecap="round" />
               <text x="${xStart + 384}" y="19.5" fill="#9a3f06">Stopping Early (Flare-Up Cycle)</text>
             ` : `
-              <circle cx="${xStart + 364}" cy="16" r="5" fill="#1d593e" />
+              <circle cx="${xStart + 364}" cy="16" r="5" fill="#047857" />
               <path d="M ${xStart + 361.5} 16 L ${xStart + 363.2} 17.8 L ${xStart + 366.8} 14.2" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="${xStart + 374}" y="19.5" fill="#1d593e">Long-Term Resilience Goal</text>
+              <text x="${xStart + 374}" y="19.5" fill="#047857">Long-Term Resilience Goal</text>
             `}
           </g>
         `;
@@ -3429,8 +3513,8 @@
         <text x="84" y="161" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">Mid</text>
         <text x="84" y="217" text-anchor="end" font-size="10.5" font-weight="800" fill="#0f172a">Low</text>
       ` : `
-        <text x="12" y="95" font-size="10" font-weight="800" fill="#1d593e">Resilience &amp;</text>
-        <text x="12" y="107" font-size="10" font-weight="800" fill="#1d593e">Wellness</text>
+        <text x="12" y="95" font-size="10" font-weight="800" fill="#047857">Resilience &amp;</text>
+        <text x="12" y="107" font-size="10" font-weight="800" fill="#047857">Wellness</text>
         <text x="12" y="155" font-size="10" font-weight="800" fill="#0b4f4f">Load</text>
         <text x="12" y="167" font-size="10" font-weight="800" fill="#0b4f4f">Tolerance</text>
         <text x="12" y="206" font-size="10" font-weight="800" fill="#9a3f06">Relief &amp;</text>
@@ -3516,7 +3600,7 @@
           ${capacityCurveSVG}
 
           <!-- Full Biological Adaptation Curve (Sage Dashed beyond PR2 into Wellness Care) -->
-          <path d="${bioCurveD}" fill="none" stroke="#1d593e" stroke-width="4" stroke-dasharray="6 5" opacity="0.78" stroke-linecap="round" />
+          <path d="${bioCurveD}" fill="none" stroke="#047857" stroke-width="4" stroke-dasharray="6 5" opacity="0.78" stroke-linecap="round" />
 
           <!-- Optional Boom-Bust Flare Curve (Solid Coral + Crisp Peak Tags) -->
           ${overlay === 'boombust' ? `
@@ -3545,21 +3629,21 @@
           ` : ''}
 
           <path d="${pinPath(ptPR2.x, ptPR2.y, pr2PinTopX)}" fill="none" stroke="#64748b" stroke-width="1.3" opacity="0.72" />
-          <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="6.5" fill="#1d593e" stroke="#ffffff" stroke-width="2.2" />
+          <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="6.5" fill="#047857" stroke="#ffffff" stroke-width="2.2" />
           <g transform="translate(${pr2BoxX.toFixed(1)}, 36)">
-            <rect x="0" y="0" width="${pr2W}" height="34" rx="8" fill="#ffffff" stroke="#1d593e" stroke-width="1.6" />
-            <text x="${pr2W / 2}" y="13.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#133f2b">${starterMode ? 'Starter Review • Wk 4' : `Plan Review (PR2) • Wk ${pr2}`}</text>
+            <rect x="0" y="0" width="${pr2W}" height="34" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6" />
+            <text x="${pr2W / 2}" y="13.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#065f46">${starterMode ? 'Starter Review • Wk 4' : `Plan Review (PR2) • Wk ${pr2}`}</text>
             <text x="${pr2W / 2}" y="25.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">${fmtDDMMM(dates.pr2Date)} • ${starterMode ? 'Continue, Taper or Pause' : 'Review &amp; Handover'}</text>
           </g>
 
           <!-- Target Resilience Goal Marker + Pill -->
           <line x1="${ptGoal.x.toFixed(1)}" y1="68" x2="${ptGoal.x.toFixed(1)}" y2="${(ptGoal.y - 9).toFixed(1)}" stroke="#64748b" stroke-width="1.3" opacity="0.7" />
           <g transform="translate(${goalX}, 38)">
-            <rect x="0" y="0" width="${goalW}" height="30" rx="8" fill="#dcf0e4" stroke="#1d593e" stroke-width="1.5" />
-            <text x="${goalW / 2}" y="13" text-anchor="middle" font-size="9" font-weight="800" fill="#133f2b">Target Goal</text>
-            <text x="${goalW / 2}" y="24" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d593e">Resilient ✓</text>
+            <rect x="0" y="0" width="${goalW}" height="30" rx="8" fill="#d1fae5" stroke="#047857" stroke-width="1.5" />
+            <text x="${goalW / 2}" y="13" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">Target Goal</text>
+            <text x="${goalW / 2}" y="24" text-anchor="middle" font-size="8.6" font-weight="800" fill="#047857">Resilient ✓</text>
           </g>
-          <circle cx="${ptGoal.x.toFixed(1)}" cy="${ptGoal.y.toFixed(1)}" r="7" fill="#1d593e" stroke="#ffffff" stroke-width="2" />
+          <circle cx="${ptGoal.x.toFixed(1)}" cy="${ptGoal.y.toFixed(1)}" r="7" fill="#047857" stroke="#ffffff" stroke-width="2" />
           <path d="M ${(ptGoal.x - 3).toFixed(1)} ${ptGoal.y.toFixed(1)} L ${(ptGoal.x - 0.8).toFixed(1)} ${(ptGoal.y + 2.4).toFixed(1)} L ${(ptGoal.x + 3.4).toFixed(1)} ${(ptGoal.y - 2.4).toFixed(1)}" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
 
           <!-- Consistent Linear Weeks X-Axis -->
@@ -3575,15 +3659,15 @@
             ${clinicBarText}
           </text>
 
-          <rect x="${(xStart + visClinicBarW + 6).toFixed(1)}" y="277" width="${Math.max(60, xEnd + 4 - (xStart + visClinicBarW) - 6).toFixed(1)}" height="24" rx="7" fill="#dcf0e4" stroke="#7ab393" stroke-width="1.2" />
-          <text x="${((xStart + visClinicBarW + 6 + xEnd + 4) / 2).toFixed(1)}" y="292.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#133f2b">
+          <rect x="${(xStart + visClinicBarW + 6).toFixed(1)}" y="277" width="${Math.max(60, xEnd + 4 - (xStart + visClinicBarW) - 6).toFixed(1)}" height="24" rx="7" fill="#d1fae5" stroke="#34d399" stroke-width="1.2" />
+          <text x="${((xStart + visClinicBarW + 6 + xEnd + 4) / 2).toFixed(1)}" y="292.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">
             Wellness Care →
           </text>
 
           <rect x="${xStart}" y="309" width="${spanW + 4}" height="28" rx="8" fill="#dfe4dd" stroke="#92a091" stroke-width="1.1" />
-          <rect x="${xStart}" y="309" width="12" height="28" rx="4" fill="#1d593e" />
+          <rect x="${xStart}" y="309" width="12" height="28" rx="4" fill="#047857" />
           <text x="${xStart + 22}" y="326.5" font-size="10.3" font-weight="800" fill="#0f172a">
-            ${escapeHTML(bioBarLead)}<tspan fill="#133f2b">${escapeHTML(DEFAULT_BIO_HORIZON.label)}</tspan>
+            ${escapeHTML(bioBarLead)}<tspan fill="#065f46">${escapeHTML(DEFAULT_BIO_HORIZON.label)}</tspan>
           </text>
         </svg>
       `;
@@ -4321,7 +4405,7 @@
         saveEl.style.display = 'none';
       }
 
-      document.getElementById('opt3-summary-bullet').textContent = `• All ${p.totalVisits} visit${p.totalVisits === 1 ? '' : 's'} over ${state.weeks} week${state.weeks === 1 ? '' : 's'}`;
+      document.getElementById('opt3-summary-bullet').textContent = `✓ All ${p.totalVisits} visit${p.totalVisits === 1 ? '' : 's'} over ${state.weeks} week${state.weeks === 1 ? '' : 's'}`;
 
       document.querySelectorAll('.inst-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.inst) === state.instalments);
