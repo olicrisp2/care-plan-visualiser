@@ -283,17 +283,46 @@
       gap: 16px;
     }
 
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      min-height: 34px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      transition: all 0.14s;
+    }
+    .cat-pill:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-tint);
+    }
+    .cat-pill.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #ffffff;
+    }
+
     .tab-bar {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .exp-tab {
-      min-height: 42px;
-      padding: 8px 14px;
-      border-radius: 11px;
-      font-size: 13px;
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-main);
       background: var(--bg-card);
@@ -317,7 +346,7 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
-      padding: 24px 26px 26px;
+      padding: 24px 26px 22px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -338,6 +367,17 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--teal);
+    }
+
+    .exp-cat-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--teal-tint);
+      color: var(--teal);
+      border: 1.5px solid var(--teal-border);
+      white-space: nowrap;
     }
 
     .exp-title {
@@ -411,11 +451,43 @@
       color: var(--teal);
     }
 
+    /* Clinical References Footer */
+    .exp-refs {
+      margin-top: 2px;
+      padding: 12px 15px;
+      border-radius: 11px;
+      background: #f4f6f3;
+      border: 1px solid var(--border);
+    }
+    .exp-refs-title {
+      margin: 0 0 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+    }
+    .exp-refs-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .exp-refs-list em {
+      font-style: italic;
+      color: var(--text-soft);
+    }
+
     @media (max-width: 720px) {
       .app-header { position: static; }
-      .exp-card { padding: 18px 16px 20px; }
+      .exp-card { padding: 18px 16px 18px; }
       .exp-title { font-size: 19px; }
       .exp-copy { font-size: 15px; }
+      .exp-tab { font-size: 12px; padding: 6px 10px; }
     }
   </style>
 </head>
@@ -442,7 +514,7 @@
           </div>
           <div>
             <h1 class="brand-title">60-Second Patient Explainers</h1>
-            <p class="brand-sub">Clear, non-nocebic visual guides for chairside consultations</p>
+            <p class="brand-sub">Clear, evidence-referenced visual guides for chairside consultations</p>
           </div>
         </div>
       </div>
@@ -475,7 +547,7 @@
           <line x1="12" y1="16" x2="12" y2="12"/>
           <line x1="12" y1="8" x2="12.01" y2="8"/>
         </svg>
-        60-Sec Explainers (5)
+        60-Sec Explainers (13)
       </a>
     </nav>
     <div class="drawer-foot">
@@ -484,15 +556,17 @@
   </aside>
 
   <main class="stage">
+    <div id="exp-cats" class="cat-bar" role="group" aria-label="Filter explainers by topic"></div>
     <div id="exp-tabs" class="tab-bar" role="tablist" aria-label="Select patient explainer"></div>
 
     <article class="exp-card" aria-live="polite">
       <div class="exp-header">
         <div>
-          <p id="exp-kicker" class="exp-kicker">Explainer 1 of 5</p>
+          <p id="exp-kicker" class="exp-kicker">Explainer 1 of 13</p>
           <h2 id="exp-title" class="exp-title"></h2>
           <p id="exp-subtitle" class="exp-subtitle"></p>
         </div>
+        <span id="exp-cat-tag" class="exp-cat-tag">Tissue Healing</span>
       </div>
 
       <div id="exp-svg-box" class="exp-svg-box"></div>
@@ -501,20 +575,33 @@
 
       <div class="exp-nav-row">
         <button type="button" class="btn-step" onclick="stepExplainer(-1)">← Previous</button>
-        <span id="exp-counter" style="font-size:13px; font-weight:700; color:var(--text-soft);">1 / 5</span>
+        <span id="exp-counter" style="font-size:13px; font-weight:700; color:var(--text-soft);">1 / 13</span>
         <button type="button" class="btn-step" onclick="stepExplainer(1)">Next →</button>
       </div>
+
+      <footer class="exp-refs" aria-label="Clinical References">
+        <p class="exp-refs-title">Clinical Evidence &amp; References</p>
+        <ol id="exp-refs-list" class="exp-refs-list"></ol>
+      </footer>
     </article>
   </main>
 
   <script>
+    const CATEGORIES = ['All', 'Tissue Healing', 'Pain & Nerves', 'Treatments & Rehab'];
+
     const EXPLAINERS = [
       {
-        tab: '1. Tendinitis vs. Tendinopathy',
+        category: 'Tissue Healing',
+        tab: '1. Tendinopathy',
         title: 'Tendinitis vs. Tendinopathy',
         subtitle: '"Treat the Donut, Not the Hole"',
         copy: 'Persistent tendon pain is not simple swelling that disappears with rest. Resting calms pain briefly, but makes the tendon weaker. Instead of trying to "erase" the irritated spot in the middle, we use shockwave and steady, progressive loading to strengthen the healthy surrounding tendon fibres ("the donut") so the whole tendon comfortably handles daily life and sport again.',
         takeaway: 'Key Takeaway: Tendons love gradual, guided load—not complete rest. Building up the healthy fibres takes 12–24 weeks, and your clinic plan gets that process moving safely.',
+        refs: [
+          'Cook JL, Purdam CR (2009). Is tendon pathology a continuum? A pathology model to explain the clinical presentation of load-induced tendinopathy. <em>Br J Sports Med</em>, 43(6):409–416.',
+          'Cook JL et al. (2016). Revisiting the continuum model of tendon pathology: what is its merit in clinical practice and research? <em>Br J Sports Med</em>, 50(19):1187–1191.',
+          'Docking SI, Cook J (2019). How do tendons adapt? Going beyond tissue responses to understand positive adaptation and pathology development. <em>J Musculoskelet Neuronal Interact</em>, 19(3):300–310.'
+        ],
         svg: `
           <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tendinitis versus Tendinopathy diagram">
             <rect x="14" y="14" width="330" height="207" rx="14" fill="#ffffff" stroke="#c2cbc0" stroke-width="1.5" />
@@ -542,11 +629,17 @@
         `
       },
       {
-        tab: '2. The Capacity Gap',
+        category: 'Tissue Healing',
+        tab: '2. Capacity Gap',
         title: 'Why Pain Drops Before Strength Returns',
         subtitle: '"The Capacity Gap"',
         copy: 'Pain almost always settles weeks before your muscles, joints, or tendons regain their full load tolerance. That gap between feeling better and being truly resilient is why people stop early at Week 3, jump straight back into normal life, and flare straight back up. Your care plan is designed to bridge that gap.',
         takeaway: 'Key Takeaway: Feeling better is a great milestone—not the finish line. Continuing guided rehab closes the Capacity Gap so everyday life stops triggering flare-ups.',
+        refs: [
+          'Cook JL, Docking SI (2015). "Rehabilitation will increase the \'capacity\' of your ... insert musculoskeletal tissue here...." Defining \'tissue capacity\'. <em>Br J Sports Med</em>, 49(23):1484–1485.',
+          'Gabbett TJ (2016). The training—injury prevention paradox: should athletes be training smarter and harder? <em>Br J Sports Med</em>, 50(5):273–280.',
+          'Dubois B, Esculier JF (2020). Soft-tissue injuries simply need PEACE and LOVE. <em>Br J Sports Med</em>, 54(2):72–73.'
+        ],
         svg: `
           <svg viewBox="0 0 720 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Capacity Gap dual-curve chart">
             <line x1="66" y1="26" x2="66" y2="196" stroke="#64748b" stroke-width="1.8" />
@@ -574,11 +667,17 @@
         `
       },
       {
+        category: 'Tissue Healing',
         tab: '3. Healing Waves',
         title: 'Acute Soft-Tissue Healing Phases',
         subtitle: '"Three Overlapping Waves"',
         copy: 'Tissues do not heal like a light switch—they adapt in three smooth, overlapping waves. First your body clears irritation, then it lays down fresh repair fibres, and finally it organises and toughens those fibres to handle real-world load. Early hands-on care calms the area; guided rehab teaches those new fibres to get strong.',
         takeaway: 'Key Takeaway: Each phase needs a slightly different approach—calming early on, moving in the middle, and progressive strengthening to finish the job.',
+        refs: [
+          'Dubois B, Esculier JF (2020). Soft-tissue injuries simply need PEACE and LOVE. <em>Br J Sports Med</em>, 54(2):72–73.',
+          'Järvinen TA et al. (2005). Muscle injuries: biology and treatment. <em>Am J Sports Med</em>, 33(5):745–764.',
+          'Hauser RA et al. (2013). Ligament injury and healing: a review of current clinical diagnostics and therapeutics. <em>Open Rehabil J</em>, 6:1–20.'
+        ],
         svg: `
           <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three overlapping soft tissue healing waves">
             <line x1="36" y1="186" x2="686" y2="186" stroke="#64748b" stroke-width="1.8" />
@@ -603,11 +702,176 @@
         `
       },
       {
-        tab: '4. Nerve Sensitivity Dial',
+        category: 'Tissue Healing',
+        tab: '4. Ligament Injuries',
+        title: 'Ligament Injuries (Sprains & Stability)',
+        subtitle: '"More Than a Rope — Built-In Joint Sensors"',
+        copy: 'Ligaments connect bone to bone and act as both strong seatbelts and position sensors (telling your brain where your joint is in space). Because ligaments have a quieter blood supply than muscle, new collagen takes 6–12+ weeks to align and toughen. Early controlled movement and balance training wake those sensors back up so the joint stops rolling or giving way.',
+        takeaway: 'Key Takeaway: A sprained ligament stops hurting well before its balance sensors and strength fully recover. Graded stability work is what prevents repeat sprains.',
+        refs: [
+          'Vuurberg G et al. (2018). Diagnosis, treatment and prevention of ankle sprains: update of an evidence-based clinical guideline. <em>Br J Sports Med</em>, 52(15):956.',
+          'Hauser RA et al. (2013). Ligament injury and healing: a review of current clinical diagnostics and therapeutics. <em>Open Rehabil J</em>, 6:1–20.',
+          'Kerkhoffs GM et al. (2002). Immobilisation and functional treatment for acute lateral ankle ligament injuries in adults. <em>Cochrane Database Syst Rev</em>, (3):CD003762.'
+        ],
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ligament sprain grades 1 to 3 and healing focus">
+            <rect x="14" y="16" width="218" height="198" rx="13" fill="#ffffff" stroke="#7ab393" stroke-width="1.8" />
+            <text x="123" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#1d593e">Grade 1 — Stretched</text>
+            <text x="123" y="56" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">Micro-strains • Stable joint</text>
+            <rect x="44" y="72" width="158" height="18" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3" />
+            <rect x="44" y="136" width="158" height="18" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3" />
+            <line x1="78" y1="90" x2="78" y2="136" stroke="#1d593e" stroke-width="5" />
+            <line x1="108" y1="90" x2="108" y2="136" stroke="#1d593e" stroke-width="5" />
+            <line x1="138" y1="90" x2="138" y2="136" stroke="#1d593e" stroke-width="5" />
+            <line x1="168" y1="90" x2="168" y2="136" stroke="#c2410c" stroke-width="3.5" stroke-dasharray="4 3" />
+            <text x="123" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#1d593e">Typical window: 2–4 wks</text>
+            <text x="123" y="192" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Early loading + balance drills</text>
+
+            <rect x="251" y="16" width="218" height="198" rx="13" fill="#ffffff" stroke="#d9953b" stroke-width="1.8" />
+            <text x="360" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3f06">Grade 2 — Partial Tear</text>
+            <text x="360" y="56" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">Some torn fibres • Tender</text>
+            <rect x="281" y="72" width="158" height="18" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3" />
+            <rect x="281" y="136" width="158" height="18" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3" />
+            <line x1="315" y1="90" x2="315" y2="136" stroke="#0b4f4f" stroke-width="5" />
+            <line x1="345" y1="90" x2="345" y2="136" stroke="#0b4f4f" stroke-width="5" />
+            <line x1="375" y1="90" x2="375" y2="108" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="375" y1="118" x2="375" y2="136" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="405" y1="90" x2="405" y2="106" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="405" y1="120" x2="405" y2="136" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <text x="360" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3f06">Typical window: 6–12 wks</text>
+            <text x="360" y="192" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Protected motion → proprioception</text>
+
+            <rect x="488" y="16" width="218" height="198" rx="13" fill="#ffffff" stroke="#b84a14" stroke-width="1.8" />
+            <text x="597" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#6b2904">Grade 3 — Full Rupture</text>
+            <text x="597" y="56" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">Complete tear • Laxity</text>
+            <rect x="518" y="72" width="158" height="18" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3" />
+            <rect x="518" y="136" width="158" height="18" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3" />
+            <line x1="552" y1="90" x2="552" y2="106" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="552" y1="120" x2="552" y2="136" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="582" y1="90" x2="582" y2="105" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="582" y1="121" x2="582" y2="136" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="612" y1="90" x2="612" y2="106" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="612" y1="120" x2="612" y2="136" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="642" y1="90" x2="642" y2="105" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="642" y1="121" x2="642" y2="136" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <text x="597" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#6b2904">Typical window: 12+ wks</text>
+            <text x="597" y="192" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Structured rehab / ortho review</text>
+          </svg>
+        `
+      },
+      {
+        category: 'Tissue Healing',
+        tab: '5. Muscle Tears',
+        title: 'Muscle Tears (Strains) & Fibre Remodelling',
+        subtitle: '"Aligning New Fibres With Guided Load"',
+        copy: 'Muscles have a rich blood supply, so swelling and day-to-day walking pain often settle within 1–2 weeks. However, fresh repair fibres initially lay down like a tangled patch—returning to sprinting or heavy lifting too early is the #1 cause of re-tears. Progressive lengthening ("eccentric") exercises line those new fibres up smoothly so the muscle stretches and fires with confidence.',
+        takeaway: 'Key Takeaway: Pain-free walking does not mean sprint-ready. Guided lengthening and strength work align the new muscle fibres and dramatically cut re-injury risk.',
+        refs: [
+          'Järvinen TA et al. (2005). Muscle injuries: biology and treatment. <em>Am J Sports Med</em>, 33(5):745–764.',
+          'Askling CM et al. (2013). Acute hamstring injuries in Swedish elite football: a prospective randomised controlled clinical trial comparing two rehabilitation protocols. <em>Br J Sports Med</em>, 47(15):953–959.',
+          'Hickey JT et al. (2022). Criteria for progressing rehabilitation and determining return-to-play clearance following hamstring strain injury: a systematic review. <em>Sports Med</em>, 52(6):1375–1398.'
+        ],
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Muscle tear repair from early scar patch to aligned strong fibres">
+            <rect x="14" y="16" width="212" height="198" rx="13" fill="#ffffff" stroke="#d9953b" stroke-width="1.8" />
+            <text x="120" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6b2904">1. Acute Tear (Wk 1)</text>
+            <text x="120" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Overstretched / torn fibres</text>
+            <line x1="34" y1="88" x2="206" y2="88" stroke="#0b4f4f" stroke-width="4" stroke-linecap="round" />
+            <line x1="34" y1="106" x2="96" y2="106" stroke="#c2410c" stroke-width="4" stroke-linecap="round" />
+            <line x1="142" y1="106" x2="206" y2="106" stroke="#c2410c" stroke-width="4" stroke-linecap="round" />
+            <circle cx="119" cy="114" r="18" fill="#fde7b3" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="3 3" />
+            <line x1="34" y1="124" x2="98" y2="124" stroke="#c2410c" stroke-width="4" stroke-linecap="round" />
+            <line x1="140" y1="124" x2="206" y2="124" stroke="#c2410c" stroke-width="4" stroke-linecap="round" />
+            <line x1="34" y1="142" x2="206" y2="142" stroke="#0b4f4f" stroke-width="4" stroke-linecap="round" />
+            <text x="120" y="176" text-anchor="middle" font-size="10.8" font-weight="800" fill="#9a3f06">Calm &amp; gentle motion</text>
+            <text x="120" y="192" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Avoid aggressive stretching early</text>
+
+            <path d="M 232 115 L 248 115" stroke="#0b4f4f" stroke-width="2.8" stroke-linecap="round" />
+            <polyline points="243 110 249 115 243 120" fill="none" stroke="#0b4f4f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="254" y="16" width="212" height="198" rx="13" fill="#ffffff" stroke="#76b0b0" stroke-width="1.8" />
+            <text x="360" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b4f4f">2. Early Patch (Wks 2–3)</text>
+            <text x="360" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Feels better — patch still messy</text>
+            <line x1="274" y1="88" x2="446" y2="88" stroke="#0b4f4f" stroke-width="4" stroke-linecap="round" />
+            <line x1="274" y1="106" x2="334" y2="106" stroke="#0b4f4f" stroke-width="4" stroke-linecap="round" />
+            <line x1="386" y1="106" x2="446" y2="106" stroke="#0b4f4f" stroke-width="4" stroke-linecap="round" />
+            <line x1="274" y1="124" x2="334" y2="124" stroke="#0b4f4f" stroke-width="4" stroke-linecap="round" />
+            <line x1="386" y1="124" x2="446" y2="124" stroke="#0b4f4f" stroke-width="4" stroke-linecap="round" />
+            <path d="M 336 104 L 358 124 M 342 126 L 368 102 M 356 105 L 382 124 M 364 125 L 384 106" stroke="#d9953b" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="274" y1="142" x2="446" y2="142" stroke="#0b4f4f" stroke-width="4" stroke-linecap="round" />
+            <text x="360" y="176" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0b4f4f">High re-tear risk if rushed</text>
+            <text x="360" y="192" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Start graded loading + rehab</text>
+
+            <path d="M 472 115 L 488 115" stroke="#1d593e" stroke-width="2.8" stroke-linecap="round" />
+            <polyline points="483 110 489 115 483 120" fill="none" stroke="#1d593e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="494" y="16" width="212" height="198" rx="13" fill="#ffffff" stroke="#7ab393" stroke-width="1.8" />
+            <text x="600" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d593e">3. Remodelled (Wks 4–8+)</text>
+            <text x="600" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Parallel, strong &amp; elastic fibres</text>
+            <line x1="514" y1="88" x2="686" y2="88" stroke="#1d593e" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="514" y1="106" x2="686" y2="106" stroke="#1d593e" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="514" y1="124" x2="686" y2="124" stroke="#1d593e" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="514" y1="142" x2="686" y2="142" stroke="#1d593e" stroke-width="4.2" stroke-linecap="round" />
+            <text x="600" y="176" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1d593e">Ready for speed &amp; power</text>
+            <text x="600" y="192" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Eccentric loading aligns fibres</text>
+          </svg>
+        `
+      },
+      {
+        category: 'Pain & Nerves',
+        tab: '6. Muscle "Adhesions"',
+        title: 'Muscle "Adhesions", Knots & Tissue Glide',
+        subtitle: '"Protective Guarding & Sticky Glide — Not Permanent Glue"',
+        copy: 'When a muscle feels "knotted", tight, or "stuck down", people often worry their fibres are permanently glued together. Outside of major tears or surgery, most tightness comes from localised protective muscle guarding, sensitive trigger points, and thickened fascial fluid that reduces smooth slide-and-glide between tissue layers. Hands-on soft-tissue work calms the guarding and restores glide; active strength work keeps the muscle relaxed long-term.',
+        takeaway: 'Key Takeaway: Your muscles are not permanently scarred or broken—they are guarding and stiff. Manual therapy opens a comfortable window of smooth glide, and movement teaches them to stay loose.',
+        refs: [
+          'Shah JP et al. (2015). Myofascial trigger points then and now: a historical and scientific perspective. <em>PM R</em>, 7(7):746–761.',
+          'Stecco A et al. (2013). Fascial components of the myofascial pain syndrome. <em>Curr Pain Headache Rep</em>, 17(8):352.',
+          'Quintner JL, Bove GM, Cohen ML (2015). A critical evaluation of the trigger point phenomenon. <em>Rheumatology</em>, 54(3):392–399.'
+        ],
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarded sticky tissue glide versus smooth sliding muscle layers">
+            <rect x="14" y="14" width="330" height="207" rx="14" fill="#ffffff" stroke="#d9953b" stroke-width="1.8" />
+            <text x="179" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#6b2904">Stiff &amp; Guarded ("Knotted" Feel)</text>
+            <text x="179" y="55" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Protective tension + reduced layer glide</text>
+            <path d="M 46 86 Q 112 86, 179 98 T 312 86" fill="none" stroke="#9a3f06" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 46 114 Q 112 114, 179 112 T 312 114" fill="none" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 46 142 Q 112 142, 179 128 T 312 142" fill="none" stroke="#9a3f06" stroke-width="4.5" stroke-linecap="round" />
+            <ellipse cx="179" cy="113" rx="36" ry="20" fill="#fde7b3" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 3" opacity="0.94" />
+            <text x="179" y="116.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6b2904">Guarded Spot</text>
+            <text x="179" y="183" text-anchor="middle" font-size="11.2" font-weight="800" fill="#9a3f06">Feels tight, tender &amp; restricted</text>
+            <text x="179" y="199" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Often responds to overload, fatigue or stress</text>
+
+            <path d="M 350 118 L 368 118" stroke="#0b4f4f" stroke-width="3.2" stroke-linecap="round" />
+            <polyline points="362 112 369 118 362 124" fill="none" stroke="#0b4f4f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="376" y="14" width="330" height="207" rx="14" fill="#ffffff" stroke="#7ab393" stroke-width="1.8" />
+            <text x="541" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#1d593e">Smooth Slide &amp; Glide</text>
+            <text x="541" y="55" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">After hands-on release + active movement</text>
+            <line x1="408" y1="88" x2="674" y2="88" stroke="#0b4f4f" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="408" y1="114" x2="674" y2="114" stroke="#1d593e" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="408" y1="140" x2="674" y2="140" stroke="#0b4f4f" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 480 101 L 516 101" stroke="#1d593e" stroke-width="2" />
+            <polyline points="511 97 517 101 511 105" fill="none" stroke="#1d593e" stroke-width="2" />
+            <path d="M 602 127 L 566 127" stroke="#1d593e" stroke-width="2" />
+            <polyline points="571 123 565 127 571 131" fill="none" stroke="#1d593e" stroke-width="2" />
+            <text x="541" y="183" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1d593e">Calm tone + easy movement</text>
+            <text x="541" y="199" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Strength work locks in lasting relief</text>
+          </svg>
+        `
+      },
+      {
+        category: 'Pain & Nerves',
+        tab: '7. Nerve Sensitivity',
         title: 'Chronic Pain & Nerve Sensitivity',
         subtitle: '"The Volume Dial"',
         copy: 'When pain hangs around for months, your nervous system acts like an overprotective car alarm—going off when a leaf lands on the bonnet. Your pain is 100% real, but it is a signal of sensitivity rather than constant new tissue harm. Hands-on care and steady, graded movement help turn that volume dial back down.',
         takeaway: 'Key Takeaway: Hurt does not always equal harm. By gently exposing your body to safe movement and hands-on care, we retrain the alarm system to feel calm again.',
+        refs: [
+          'Moseley GL, Butler DS (2015). Fifteen years of explaining pain: the past, present, and future. <em>J Pain</em>, 16(9):807–813.',
+          'Woolf CJ (2011). Central sensitization: implications for the diagnosis and treatment of pain. <em>Pain</em>, 152(3 Suppl):S2–S15.',
+          'NICE Guideline NG193 (2021). Chronic pain (primary and secondary) in over 16s: assessment of all chronic pain and management of chronic primary pain.'
+        ],
         svg: `
           <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overprotective alarm dial versus calmed sensitivity dial">
             <rect x="14" y="14" width="330" height="207" rx="14" fill="#ffffff" stroke="#d9953b" stroke-width="1.8" />
@@ -638,11 +902,17 @@
         `
       },
       {
-        tab: '5. Neuropathy & Stimpod',
+        category: 'Pain & Nerves',
+        tab: '8. Neuropathy & Stimpod',
         title: 'Peripheral Neuropathy & Stimpod',
         subtitle: '"Clearing Noisy Signals"',
         copy: 'With peripheral neuropathy, nerve signals travelling between your feet or hands and your brain can become noisy or muffled—like poor radio reception—causing tingling, burning, or numbness. Stimpod delivers gentle, non-invasive electrical pulses aimed at calming irritated nerve pathways and supporting clearer signalling. Because nerves adapt gradually, we check your sensation and symptoms objectively at Week 4 (PR1) to confirm you are responding.',
         takeaway: 'Key Takeaway: We treat Stimpod as a structured, monitored trial—never guesswork. Your Week 4 (PR1) review measures real symptom and sensation changes so we decide together whether to continue.',
+        refs: [
+          'NICE Clinical Guideline CG173 (2013, updated 2020). Neuropathic pain in adults: pharmacological management in non-specialist settings.',
+          'Goroszeniuk T, Pang D (2014). Peripheral neuromodulation: a review. <em>Curr Pain Headache Rep</em>, 18(5):412.',
+          'Johnson MI et al. (2022). Efficacy and safety of transcutaneous electrical nerve stimulation (TENS) for acute and chronic pain in adults: a systematic review and meta-analysis. <em>BMJ Open</em>, 12(2):e051073.'
+        ],
         svg: `
           <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peripheral neuropathy noisy signals versus clearer signals with PR1 review">
             <rect x="16" y="16" width="688" height="84" rx="12" fill="#ffffff" stroke="#d9953b" stroke-width="1.8" />
@@ -665,30 +935,294 @@
             <text x="360" y="201.5" text-anchor="middle" font-size="11" font-weight="800" fill="#0b4f4f">Week 4 (PR1) Objective Sensation &amp; Symptom Check</text>
           </svg>
         `
+      },
+      {
+        category: 'Pain & Nerves',
+        tab: '9. Scans ≠ Pain',
+        title: 'Why Scans (MRI / X-Ray) Do Not Equal Pain',
+        subtitle: '"Normal Wrinkles Inside the Body"',
+        copy: 'Words like "degeneration", "disc bulge", or "wear and tear" on a scan report sound alarming—but large studies of completely pain-free people show these changes are extremely common as we age, just like grey hair or laugh lines. A scan shows a snapshot of structure, not pain. We always treat you—your movement, strength, and goals—rather than chasing normal age-related findings on a picture.',
+        takeaway: 'Key Takeaway: Having disc bulges or joint changes on an MRI is often completely normal and does not stop you from living an active, pain-free life.',
+        refs: [
+          'Brinjikji W et al. (2015). Systematic literature review of imaging features of spinal degeneration in asymptomatic populations. <em>AJNR Am J Neuroradiol</em>, 36(4):811–816.',
+          'Culvenor AG et al. (2019). Prevalence of knee osteoarthritis features on magnetic resonance imaging in asymptomatic uninjured adults: a systematic review and meta-analysis. <em>Br J Sports Med</em>, 53(20):1268–1278.',
+          'NICE Guideline NG59 (2016, updated 2020). Low back pain and sciatica in over 16s: assessment and management (Section 1.1.4).'
+        ],
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Disc bulge prevalence in completely pain-free adults by age">
+            <text x="360" y="28" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">Disc Bulges Found on MRI in Adults With ZERO Back Pain</text>
+            <text x="360" y="45" text-anchor="middle" font-size="11.2" font-weight="600" fill="#475569">Data from Brinjikji et al. (2015) — 3,110 pain-free volunteers</text>
+
+            <line x1="72" y1="184" x2="660" y2="184" stroke="#64748b" stroke-width="1.8" />
+
+            <rect x="104" y="145" width="76" height="39" rx="7" fill="#dceeee" stroke="#0b4f4f" stroke-width="1.8" />
+            <text x="142" y="138" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b4f4f">30%</text>
+            <text x="142" y="203" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">Age 20</text>
+
+            <rect x="236" y="119" width="76" height="65" rx="7" fill="#dceeee" stroke="#0b4f4f" stroke-width="1.8" />
+            <text x="274" y="112" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b4f4f">50%</text>
+            <text x="274" y="203" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">Age 40</text>
+
+            <rect x="368" y="94" width="76" height="90" rx="7" fill="#dcf0e4" stroke="#1d593e" stroke-width="1.8" />
+            <text x="406" y="87" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d593e">69%</text>
+            <text x="406" y="203" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">Age 60</text>
+
+            <rect x="500" y="74" width="76" height="110" rx="7" fill="#dcf0e4" stroke="#1d593e" stroke-width="1.8" />
+            <text x="538" y="67" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d593e">84%</text>
+            <text x="538" y="203" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">Age 80</text>
+
+            <text x="360" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#1d593e">Normal age-related changes are common even when you feel 100% fine</text>
+          </svg>
+        `
+      },
+      {
+        category: 'Treatments & Rehab',
+        tab: '10. Discs & Decompression',
+        title: 'Disc Bulges & Spinal Decompression',
+        subtitle: '"Tough Cushions, Not Slipped Discs"',
+        copy: 'Spinal discs are tightly bonded shock-absorbing cushions—they cannot literally "slip out of place". Sometimes a disc bulges and irritates a nearby nerve root, triggering back or leg pain. The encouraging news is that your immune system naturally shrinks and resorbs most disc herniations over time. Gentle decompression and graded movement create breathing room, calm nerve irritation, and keep the spine well-nourished while your body heals.',
+        takeaway: 'Key Takeaway: Discs are resilient and have strong natural healing capacity—over two-thirds of disc herniations shrink on their own with conservative care and smart movement.',
+        refs: [
+          'Chiu CC et al. (2015). The probability of spontaneous regression of lumbar herniated disc: a systematic review. <em>Clin Rehabil</em>, 29(2):184–195.',
+          'Zhong M et al. (2017). Incidence of spontaneous resorption of lumbar disc herniation: a meta-analysis. <em>Pain Physician</em>, 20(1):E45–E52.',
+          'NICE Guideline NG59 (2016, updated 2020). Low back pain and sciatica in over 16s: assessment and management.'
+        ],
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Compressed irritated disc versus decompressed calming disc">
+            <rect x="14" y="14" width="330" height="207" rx="14" fill="#ffffff" stroke="#d9953b" stroke-width="1.8" />
+            <text x="179" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#6b2904">Irritated Disc &amp; Nerve Pressure</text>
+            <rect x="94" y="64" width="140" height="28" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6" />
+            <text x="164" y="82" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">Vertebra</text>
+            <path d="M 102 96 L 226 96 C 242 96, 256 105, 256 112 C 256 119, 242 128, 226 128 L 102 128 C 94 128, 94 96, 102 96 Z" fill="#fde7b3" stroke="#c2410c" stroke-width="2.2" />
+            <text x="164" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#6b2904">Compressed Disc</text>
+            <rect x="94" y="132" width="140" height="28" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6" />
+            <text x="164" y="150" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">Vertebra</text>
+            <path d="M 264 60 L 264 166" stroke="#c2410c" stroke-width="4" stroke-linecap="round" />
+            <text x="295" y="115" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">Irritated</text>
+            <text x="295" y="127" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">Nerve</text>
+            <text x="179" y="186" text-anchor="middle" font-size="11.2" font-weight="800" fill="#9a3f06">Pressure + chemical irritation</text>
+            <text x="179" y="202" text-anchor="middle" font-size="10.4" font-weight="600" fill="#475569">triggers protective back or leg pain</text>
+
+            <path d="M 350 118 L 368 118" stroke="#0b4f4f" stroke-width="3.2" stroke-linecap="round" />
+            <polyline points="362 112 369 118 362 124" fill="none" stroke="#0b4f4f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="376" y="14" width="330" height="207" rx="14" fill="#ffffff" stroke="#7ab393" stroke-width="1.8" />
+            <text x="541" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#1d593e">Decompressed &amp; Settling</text>
+            <rect x="456" y="58" width="140" height="28" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6" />
+            <text x="526" y="76" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">Vertebra</text>
+            <rect x="462" y="94" width="128" height="36" rx="14" fill="#dceeee" stroke="#0b4f4f" stroke-width="2.2" />
+            <text x="526" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#0b4f4f">Hydrated Cushion</text>
+            <rect x="456" y="138" width="140" height="28" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6" />
+            <text x="526" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">Vertebra</text>
+            <path d="M 622 60 L 622 166" stroke="#1d593e" stroke-width="4" stroke-linecap="round" />
+            <text x="656" y="115" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d593e">Calm</text>
+            <text x="656" y="127" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d593e">Nerve</text>
+            <text x="541" y="186" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1d593e">Gentle unloading + natural resorption</text>
+            <text x="541" y="202" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">creates space to move &amp; rebuild strength</text>
+          </svg>
+        `
+      },
+      {
+        category: 'Treatments & Rehab',
+        tab: '11. Adjustments',
+        title: 'What Chiropractic Adjustments Actually Do',
+        subtitle: '"Resetting Movement, Not Putting Bones Back In"',
+        copy: 'Your spine is strong and well-supported—bones do not pop "out of place". When a joint gets stiff and guarded, a quick, gentle adjustment creates a brief pressure drop inside the joint fluid (producing the harmless gas-bubble "click"). More importantly, that crisp movement sends a calming signal to your nervous system that dials down muscle guarding, eases pain, and unlocks freer motion so your rehab exercises work better.',
+        takeaway: 'Key Takeaway: An adjustment is a neurological and mobility reset—opening a comfortable window of movement that we then reinforce with guided rehab.',
+        refs: [
+          'Bialosky JE et al. (2018). Unraveling the mechanisms of manual therapy: modeling an approach. <em>J Orthop Sports Phys Ther</em>, 48(1):8–18.',
+          'Kawchuk GN et al. (2015). Real-time visualization of joint cavitation. <em>PLoS ONE</em>, 10(4):e0119470.',
+          'Rubinstein SM et al. (2019). Benefits and harms of spinal manipulative therapy for the treatment of chronic low back pain: systematic review and meta-analysis of RCTs. <em>BMJ</em>, 364:l689.'
+        ],
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-step mechanism of a chiropractic adjustment">
+            <rect x="16" y="22" width="208" height="190" rx="14" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.8" />
+            <circle cx="120" cy="64" r="24" fill="#dceeee" stroke="#0b4f4f" stroke-width="2.2" />
+            <text x="120" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#0b4f4f">1</text>
+            <text x="120" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Gentle Joint Glide</text>
+            <text x="120" y="133" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Quick, controlled motion</text>
+            <text x="120" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">in a stiff, guarded joint</text>
+            <text x="120" y="176" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0b4f4f">("Click" = harmless gas bubble)</text>
+
+            <path d="M 230 116 L 248 116" stroke="#0b4f4f" stroke-width="3" stroke-linecap="round" />
+            <polyline points="243 111 249 116 243 121" fill="none" stroke="#0b4f4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="256" y="22" width="208" height="190" rx="14" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.8" />
+            <circle cx="360" cy="64" r="24" fill="#dceeee" stroke="#0b4f4f" stroke-width="2.2" />
+            <text x="360" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#0b4f4f">2</text>
+            <text x="360" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Nervous System Calm</text>
+            <text x="360" y="133" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Joint sensors signal safety</text>
+            <text x="360" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">to the spinal cord &amp; brain</text>
+            <text x="360" y="176" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0b4f4f">Pain &amp; guarding dial down</text>
+
+            <path d="M 470 116 L 488 116" stroke="#1d593e" stroke-width="3" stroke-linecap="round" />
+            <polyline points="483 111 489 116 483 121" fill="none" stroke="#1d593e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="496" y="22" width="208" height="190" rx="14" fill="#dcf0e4" stroke="#1d593e" stroke-width="1.8" />
+            <circle cx="600" cy="64" r="24" fill="#ffffff" stroke="#1d593e" stroke-width="2.2" />
+            <text x="600" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#1d593e">3</text>
+            <text x="600" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#133f2b">Window to Rebuild</text>
+            <text x="600" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#1d593e">Freer range of motion lets</text>
+            <text x="600" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#1d593e">you load &amp; strengthen safely</text>
+            <text x="600" y="176" text-anchor="middle" font-size="10.2" font-weight="800" fill="#133f2b">Lasting change comes from rehab</text>
+          </svg>
+        `
+      },
+      {
+        category: 'Treatments & Rehab',
+        tab: '12. Shockwave (rESWT)',
+        title: 'How Shockwave Therapy (rESWT) Works',
+        subtitle: '"Waking Up Stalled Tissue Repair"',
+        copy: 'Stubborn tendon or plantar fascia pain can sometimes get stuck in a low-grade "stalled" state where normal healing slows right down. Radial Shockwave sends gentle, rapid acoustic pressure waves into the target tissue. These pulses do not break anything down—instead, they trigger a biological wake-up call ("mechanotransduction") that boosts local blood flow, calms pain-carrying nerves, and restarts fresh collagen repair alongside your loading programme.',
+        takeaway: 'Key Takeaway: Shockwave jump-starts sluggish healing and eases pain—pairing it with progressive loading exercises delivers the strongest long-term results.',
+        refs: [
+          'd\'Agostino MC et al. (2015). Shock wave as biological therapeutic tool: from mechanical stimulation to recovery and healing, through mechanotransduction. <em>Int J Surg</em>, 24(Pt B):147–153.',
+          'Simplicio CL et al. (2020). Extracorporeal shock wave therapy mechanisms in musculoskeletal regenerative medicine. <em>J Clin Orthop Trauma</em>, 11(Suppl 3):S309–S318.',
+          'NICE Interventional Procedures Guidance IPG311 &amp; IPG571 (2009 / 2016). Extracorporeal shockwave therapy for refractory plantar fasciitis &amp; Achilles tendinopathy.'
+        ],
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shockwave acoustic pulses stimulating mechanotransduction and collagen repair">
+            <rect x="16" y="18" width="218" height="198" rx="14" fill="#ffffff" stroke="#b84a14" stroke-width="1.8" />
+            <text x="125" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6b2904">1. Acoustic Pulses</text>
+            <rect x="85" y="56" width="80" height="22" rx="6" fill="#0b4f4f" />
+            <text x="125" y="70.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Handpiece</text>
+            <path d="M 96 92 Q 125 106, 154 92" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" />
+            <path d="M 80 110 Q 125 130, 170 110" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" opacity="0.82" />
+            <path d="M 64 128 Q 125 154, 186 128" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" opacity="0.62" />
+            <text x="125" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3f06">Targeted sound waves</text>
+            <text x="125" y="192" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Non-invasive • 3–6 weekly visits</text>
+
+            <path d="M 240 116 L 256 116" stroke="#0b4f4f" stroke-width="3" stroke-linecap="round" />
+            <polyline points="251 111 257 116 251 121" fill="none" stroke="#0b4f4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="262" y="18" width="206" height="198" rx="14" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.8" />
+            <text x="365" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b4f4f">2. Cellular Wake-Up</text>
+            <circle cx="365" cy="108" r="43" fill="#dceeee" stroke="#0b4f4f" stroke-width="2.4" />
+            <text x="365" y="103" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0b4f4f">Blood Flow ↑</text>
+            <text x="365" y="118" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0b4f4f">Pain Signals ↓</text>
+            <text x="365" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#0b4f4f">Mechanotransduction</text>
+            <text x="365" y="192" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Signals cells to restart repair</text>
+
+            <path d="M 474 116 L 490 116" stroke="#1d593e" stroke-width="3" stroke-linecap="round" />
+            <polyline points="485 111 491 116 485 121" fill="none" stroke="#1d593e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="496" y="18" width="208" height="198" rx="14" fill="#dcf0e4" stroke="#1d593e" stroke-width="1.8" />
+            <text x="600" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#133f2b">3. + Guided Loading</text>
+            <line x1="532" y1="86" x2="668" y2="86" stroke="#1d593e" stroke-width="5" stroke-linecap="round" />
+            <line x1="532" y1="106" x2="668" y2="106" stroke="#1d593e" stroke-width="5" stroke-linecap="round" />
+            <line x1="532" y1="126" x2="668" y2="126" stroke="#1d593e" stroke-width="5" stroke-linecap="round" />
+            <text x="600" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#133f2b">Stronger Collagen</text>
+            <text x="600" y="192" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1d593e">Progresses over 6–12 weeks</text>
+          </svg>
+        `
+      },
+      {
+        category: 'Treatments & Rehab',
+        tab: '13. Traffic-Light Rule',
+        title: 'The Traffic-Light Pain Rule for Home Rehab',
+        subtitle: '"Knowing How Much Soreness Is Safe"',
+        copy: 'One of the biggest worries during rehab is: "Should I stop if I feel any discomfort?" Research shows that mild, manageable discomfort (up to 3–4 out of 10) during exercises is completely safe—provided it settles back to your normal baseline within 24 hours. Use this simple traffic-light guide to pace your home exercises and daily activity with confidence.',
+        takeaway: 'Key Takeaway: Safe rehab does not have to be 0/10 pain—mild soreness that settles by the next morning means your tissues are adapting positively.',
+        refs: [
+          'Silbernagel KG et al. (2007). Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. <em>Am J Sports Med</em>, 35(6):897–906.',
+          'Smith BE et al. (2017). Should exercises be painful in the management of chronic musculoskeletal pain? A systematic review and meta-analysis. <em>Br J Sports Med</em>, 51(23):1679–1687.'
+        ],
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traffic light pain monitoring model 0-3 green, 4-5 amber, 6-10 red">
+            <rect x="16" y="18" width="218" height="196" rx="14" fill="#dcf0e4" stroke="#1d593e" stroke-width="2" />
+            <circle cx="125" cy="64" r="24" fill="#1d593e" />
+            <text x="125" y="69.5" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">0–3</text>
+            <text x="125" y="112" text-anchor="middle" font-size="13.5" font-weight="800" fill="#133f2b">GREEN — Safe Zone</text>
+            <text x="125" y="134" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1d593e">Mild, comfortable effort</text>
+            <text x="125" y="152" text-anchor="middle" font-size="10.8" font-weight="600" fill="#293548">Keep going &amp; progress load</text>
+            <text x="125" y="168" text-anchor="middle" font-size="10.8" font-weight="600" fill="#293548">as planned</text>
+            <text x="125" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#133f2b">✓ Good adaptation stimulus</text>
+
+            <rect x="251" y="18" width="218" height="196" rx="14" fill="#fef3d8" stroke="#d9953b" stroke-width="2" />
+            <circle cx="360" cy="64" r="24" fill="#b45309" />
+            <text x="360" y="69.5" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">4–5</text>
+            <text x="360" y="112" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6b2904">AMBER — Monitor 24h</text>
+            <text x="360" y="134" text-anchor="middle" font-size="11.2" font-weight="700" fill="#9a3f06">Acceptable IF it settles</text>
+            <text x="360" y="152" text-anchor="middle" font-size="10.8" font-weight="600" fill="#293548">back to baseline within</text>
+            <text x="360" y="168" text-anchor="middle" font-size="10.8" font-weight="600" fill="#293548">24 hours (no morning spike)</text>
+            <text x="360" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6b2904">Hold steady — don't jump up</text>
+
+            <rect x="486" y="18" width="218" height="196" rx="14" fill="#feece8" stroke="#c2410c" stroke-width="2" />
+            <circle cx="595" cy="64" r="24" fill="#c2410c" />
+            <text x="595" y="69.5" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">6–10</text>
+            <text x="595" y="112" text-anchor="middle" font-size="13.5" font-weight="800" fill="#7c2d12">RED — Dial Back</text>
+            <text x="595" y="134" text-anchor="middle" font-size="11.2" font-weight="700" fill="#9a3412">Too much, too soon</text>
+            <text x="595" y="152" text-anchor="middle" font-size="10.8" font-weight="600" fill="#293548">Reduce weight, reps, or</text>
+            <text x="595" y="168" text-anchor="middle" font-size="10.8" font-weight="600" fill="#293548">range — don't push through</text>
+            <text x="595" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7c2d12">Adjust load, don't quit rehab</text>
+          </svg>
+        `
       }
     ];
 
+    let activeCategory = 'All';
     let activeIdx = 0;
+
+    function getFilteredIndices() {
+      if (activeCategory === 'All') return EXPLAINERS.map((_, i) => i);
+      return EXPLAINERS.reduce((acc, item, i) => {
+        if (item.category === activeCategory) acc.push(i);
+        return acc;
+      }, []);
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      const visible = getFilteredIndices();
+      if (!visible.includes(activeIdx) && visible.length > 0) {
+        activeIdx = visible[0];
+      }
+      renderExplainers();
+    }
 
     function selectExplainer(idx) {
       activeIdx = (idx + EXPLAINERS.length) % EXPLAINERS.length;
-      const exp = EXPLAINERS[activeIdx];
+      renderExplainers();
+    }
 
-      document.getElementById('exp-tabs').innerHTML = EXPLAINERS.map((item, i) => `
-        <button type="button" role="tab" aria-selected="${i === activeIdx}" class="exp-tab ${i === activeIdx ? 'active' : ''}" onclick="selectExplainer(${i})">${item.tab}</button>
+    function stepExplainer(delta) {
+      const visible = getFilteredIndices();
+      const pos = visible.indexOf(activeIdx);
+      const nextPos = (pos + delta + visible.length) % visible.length;
+      activeIdx = visible[nextPos];
+      renderExplainers();
+    }
+
+    function renderExplainers() {
+      const visible = getFilteredIndices();
+      const exp = EXPLAINERS[activeIdx];
+      const posInVisible = Math.max(0, visible.indexOf(activeIdx));
+
+      document.getElementById('exp-cats').innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'All' ? EXPLAINERS.length : EXPLAINERS.filter(e => e.category === cat).length;
+        return `
+          <button type="button" class="cat-pill ${cat === activeCategory ? 'active' : ''}" aria-pressed="${cat === activeCategory}" onclick="selectCategory('${cat}')">${cat} (${count})</button>
+        `;
+      }).join('');
+
+      document.getElementById('exp-tabs').innerHTML = visible.map(i => `
+        <button type="button" role="tab" aria-selected="${i === activeIdx}" class="exp-tab ${i === activeIdx ? 'active' : ''}" onclick="selectExplainer(${i})">${EXPLAINERS[i].tab}</button>
       `).join('');
 
       document.getElementById('exp-kicker').textContent = `Explainer ${activeIdx + 1} of ${EXPLAINERS.length}`;
+      document.getElementById('exp-cat-tag').textContent = exp.category;
       document.getElementById('exp-title').textContent = exp.title;
       document.getElementById('exp-subtitle').textContent = exp.subtitle;
       document.getElementById('exp-svg-box').innerHTML = exp.svg;
       document.getElementById('exp-copy').textContent = exp.copy;
       document.getElementById('exp-takeaway').textContent = exp.takeaway;
-      document.getElementById('exp-counter').textContent = `${activeIdx + 1} / ${EXPLAINERS.length}`;
-    }
+      document.getElementById('exp-counter').textContent = activeCategory === 'All'
+        ? `${activeIdx + 1} / ${EXPLAINERS.length}`
+        : `${posInVisible + 1} / ${visible.length} (${activeCategory})`;
 
-    function stepExplainer(delta) {
-      selectExplainer(activeIdx + delta);
+      document.getElementById('exp-refs-list').innerHTML = (exp.refs || [])
+        .map(r => `<li>${r}</li>`)
+        .join('');
     }
 
     function openDrawer() {
@@ -709,7 +1243,7 @@
       if (e.key === 'ArrowLeft') stepExplainer(-1);
     });
 
-    selectExplainer(0);
+    renderExplainers();
   </script>
 </body>
 </html>
