@@ -428,7 +428,11 @@
 
     body.patient-view .col-left,
     body.patient-view .ephemeral-badge,
-    body.patient-view .btn-clear {
+    body.patient-view .btn-clear,
+    body.patient-view .sched-toolbar,
+    body.patient-view .sched-edit-bar,
+    body.patient-view .pill-act-group,
+    body.patient-view .week-add-btn {
       display: none !important;
     }
     body.patient-view .workspace {
@@ -1131,7 +1135,132 @@
       flex-wrap: wrap;
     }
 
-    /* Weekly Schedule Grid */
+    /* Weekly Schedule Grid & Flexible Cadence Controls */
+    .sched-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .cadence-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .cadence-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: transparent;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .cadence-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .cadence-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(11, 79, 79, 0.28);
+    }
+    .sched-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sched-custom-badge {
+      display: none;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--amber-tint);
+      color: var(--amber-dark);
+      border: 1.5px solid var(--amber-border);
+    }
+    .sched-custom-badge.show { display: inline-flex; }
+    .btn-edit-weeks {
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #ffffff;
+      color: var(--teal);
+      border: 1.5px solid var(--teal-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s;
+    }
+    .btn-edit-weeks:hover { background: var(--teal-tint); }
+    .btn-edit-weeks.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .sched-edit-bar {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--teal-tint);
+      border: 1.5px solid var(--teal-border);
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sched-edit-bar.open { display: flex; }
+    .sched-edit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+    .quick-mod-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .quick-mod-btn {
+      min-height: 30px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s;
+    }
+    .quick-mod-btn:hover { border-color: var(--teal); }
+    .quick-mod-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
     .legend-strip {
       display: flex;
       flex-wrap: wrap;
@@ -1152,20 +1281,39 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
+    .week-grid.editing {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 1020px) {
+      .week-grid.editing { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 620px) {
       .week-grid { grid-template-columns: repeat(2, 1fr); }
+      .week-grid.editing { grid-template-columns: 1fr; }
     }
 
     .week-card {
       background: var(--bg-canvas);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 10px;
       padding: 8px;
       min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
     }
     .week-card.is-pr {
       background: var(--sage-tint);
       border-color: var(--sage-border);
+    }
+    .week-grid.editing .week-card {
+      background: #ffffff;
+      border-color: var(--border-strong);
+    }
+    .week-grid.editing .week-card.is-pr {
+      background: var(--sage-tint);
+      border-color: var(--sage);
     }
 
     .week-top {
@@ -1173,15 +1321,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .week-label {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-main);
     }
     .week-date {
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-soft);
     }
     .pr-chip {
@@ -1203,23 +1351,84 @@
     .sess-pill {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 5px;
       font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 6px;
+      font-weight: 700;
+      padding: 3px 6px;
       border-radius: 6px;
       background: #ffffff;
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      white-space: nowrap;
+      color: var(--text-main);
+      min-width: 0;
+    }
+    .sess-pill-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .sess-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
+    }
+    .pill-act-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .pill-act-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: all 0.12s;
+    }
+    .pill-act-btn:hover:not(:disabled) {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .pill-act-btn.del:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #ffffff;
+    }
+    .pill-act-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .week-add-btn {
+      width: 100%;
+      min-height: 28px;
+      margin-top: 3px;
+      padding: 3px 6px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal);
+      background: var(--teal-tint);
+      border: 1px dashed var(--teal-border);
+      transition: all 0.12s;
+    }
+    .week-add-btn:hover {
+      background: var(--teal);
+      color: #ffffff;
+      border-style: solid;
     }
     .avoid-pill {
       font-size: 10px;
@@ -1235,7 +1444,7 @@
     }
     .rest-txt {
       font-size: 10.5px;
-      color: var(--text-faint);
+      color: var(--text-soft);
       font-style: italic;
     }
 
@@ -1729,7 +1938,7 @@
           <line x1="12" y1="16" x2="12" y2="12"/>
           <line x1="12" y1="8" x2="12.01" y2="8"/>
         </svg>
-        60-Sec Explainers (5)
+        60-Sec Explainers (13)
       </a>
 
       <p class="drawer-section-label" style="margin-top:14px;">Quick Actions</p>
@@ -2127,6 +2336,33 @@
               <p id="schedule-dates-sub" class="card-sub">Week-commencing dates with PR1 &amp; PR2 review milestones</p>
             </div>
           </div>
+
+          <div class="sched-toolbar" aria-label="Appointment cadence controls">
+            <div class="cadence-group" role="radiogroup" aria-label="Appointment spacing pattern">
+              <button type="button" class="cadence-btn active" data-cadence="even" role="radio" aria-checked="true" onclick="setScheduleMode('even')">Even Spread</button>
+              <button type="button" class="cadence-btn" data-cadence="taper" role="radio" aria-checked="false" onclick="setScheduleMode('taper')">Front-Loaded Taper</button>
+              <button type="button" class="cadence-btn" data-cadence="weekly-fortnightly" role="radio" aria-checked="false" onclick="setScheduleMode('weekly-fortnightly')">Weekly → Fortnightly</button>
+            </div>
+
+            <div class="sched-actions">
+              <span id="sched-custom-badge" class="sched-custom-badge">Customised</span>
+              <button type="button" id="sched-edit-btn" class="btn-edit-weeks" aria-pressed="false" onclick="toggleScheduleEdit()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"/>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+                <span id="sched-edit-label">Edit Weeks</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sched-edit-bar" class="sched-edit-bar">
+            <div class="sched-edit-top">
+              <span>Tap <strong>← / →</strong> to move visits between weeks, <strong>×</strong> to remove, or choose a modality below &amp; tap <strong>+ Add</strong> on any week:</span>
+            </div>
+            <div id="quick-mod-row" class="quick-mod-row"></div>
+          </div>
+
           <div id="legend-strip" class="legend-strip"></div>
           <div id="week-grid" class="week-grid"></div>
         </div>
@@ -2466,6 +2702,10 @@
       prefDays: [],
       prefTimes: [],
       blockedDates: [],
+      scheduleMode: 'even',       // 'even' | 'taper' | 'weekly-fortnightly' | 'custom'
+      customWeeks: null,          // null when preset-driven, else Array<Array<modKey>>
+      scheduleEditOpen: false,
+      quickAddMod: 'adjustments',
       roadmapOverlay: 'standard', // 'standard' | 'capacity' | 'boombust'
       roadmapModalOpen: false,
       roadmapZoomed: false,
@@ -2638,32 +2878,210 @@
       };
     }
 
+    function computePatternWeeks(mode, weeks, counts) {
+      const result = Array.from({ length: weeks }, () => []);
+
+      if (mode === 'even') {
+        Object.values(MODALITIES).forEach(m => {
+          const count = counts[m.key];
+          for (let i = 0; i < count; i++) {
+            const idx = Math.min(weeks - 1, Math.floor((i * weeks) / count));
+            result[idx].push(m.key);
+          }
+        });
+        return result;
+      }
+
+      // Build an evenly interleaved list of modality keys so mixed plans stay clinically balanced
+      const tagged = [];
+      Object.values(MODALITIES).forEach((m, mIdx) => {
+        const c = counts[m.key];
+        for (let i = 0; i < c; i++) {
+          tagged.push({ key: m.key, pos: (i + 0.5) / c + mIdx * 0.0001 });
+        }
+      });
+      tagged.sort((a, b) => a.pos - b.pos);
+      const flatMods = tagged.map(t => t.key);
+      const total = flatMods.length;
+      if (total === 0) return result;
+
+      const quotas = Array(weeks).fill(0);
+
+      if (mode === 'taper') {
+        // Smooth front-loaded clinical taper (heavier early, lighter late) via largest-remainder
+        const weights = Array.from({ length: weeks }, (_, w) =>
+          2.6 - 1.8 * (weeks > 1 ? w / (weeks - 1) : 0)
+        );
+        const wSum = weights.reduce((a, b) => a + b, 0);
+        const raw = weights.map(wt => (total * wt) / wSum);
+        let used = 0;
+        const remainders = raw.map((val, idx) => {
+          const fl = Math.floor(val);
+          quotas[idx] = fl;
+          used += fl;
+          return { idx, rem: val - fl };
+        });
+        remainders.sort((a, b) => (b.rem - a.rem) || (a.idx - b.idx));
+        for (let i = 0; i < total - used; i++) {
+          quotas[remainders[i].idx] += 1;
+        }
+      } else if (mode === 'weekly-fortnightly') {
+        // Exact clinical pattern: 1x/wk first, then 1x fortnightly for remainder
+        // e.g. 12 wks & 10 visits -> Wks 1-8 weekly (8) + Wks 10, 12 fortnightly (2)
+        // e.g. 8 wks & 6 visits -> Wks 1-4 weekly (4) + Wks 6, 8 fortnightly (2)
+        if (total <= Math.ceil(weeks / 2)) {
+          let placed = 0;
+          for (let w = 0; w < weeks && placed < total; w += 2) {
+            quotas[w] = 1;
+            placed++;
+          }
+        } else if (total <= weeks) {
+          let weeklyCount = total;
+          for (let k = 0; k <= weeks; k++) {
+            if (k + Math.floor((weeks - k) / 2) === total) {
+              weeklyCount = k;
+              break;
+            }
+          }
+          for (let w = 0; w < weeklyCount; w++) quotas[w] = 1;
+          let remaining = total - weeklyCount;
+          for (let w = weeklyCount + 1; w < weeks && remaining > 0; w += 2) {
+            quotas[w] = 1;
+            remaining--;
+          }
+          for (let w = weeklyCount; w < weeks && remaining > 0; w++) {
+            if (quotas[w] === 0) {
+              quotas[w] = 1;
+              remaining--;
+            }
+          }
+        } else {
+          // More visits than weeks: base 1x/wk throughout + front-load extras into earlier weeks
+          for (let w = 0; w < weeks; w++) quotas[w] = 1;
+          let extra = total - weeks;
+          const frontCap = Math.max(1, Math.min(weeks, Math.ceil(weeks * 0.75)));
+          let idx = 0;
+          while (extra > 0) {
+            quotas[idx % frontCap] += 1;
+            extra--;
+            idx++;
+          }
+        }
+      }
+
+      let cursor = 0;
+      for (let w = 0; w < weeks; w++) {
+        for (let k = 0; k < quotas[w] && cursor < total; k++) {
+          result[w].push(flatMods[cursor++]);
+        }
+      }
+      return result;
+    }
+
+    function getScheduledModalityWeeks() {
+      if (
+        state.scheduleMode === 'custom' &&
+        Array.isArray(state.customWeeks) &&
+        state.customWeeks.length === state.weeks
+      ) {
+        return state.customWeeks;
+      }
+      return computePatternWeeks(state.scheduleMode, state.weeks, state.counts);
+    }
+
+    function formatWeekRanges(weekNums) {
+      if (!weekNums.length) return '';
+      const ranges = [];
+      let start = weekNums[0];
+      let prev = weekNums[0];
+      for (let i = 1; i < weekNums.length; i++) {
+        if (weekNums[i] === prev + 1) {
+          prev = weekNums[i];
+        } else {
+          ranges.push(start === prev ? `${start}` : `${start}–${prev}`);
+          start = prev = weekNums[i];
+        }
+      }
+      ranges.push(start === prev ? `${start}` : `${start}–${prev}`);
+      return ranges.join(', ');
+    }
+
+    function formatModalityCadence(modKey, modWeeks, totalWeeks) {
+      const countsPerWk = modWeeks.map(arr => arr.filter(k => k === modKey).length);
+      const total = countsPerWk.reduce((a, b) => a + b, 0);
+      if (total === 0) return '—';
+
+      const nonZeroWeeks = [];
+      countsPerWk.forEach((c, idx) => {
+        if (c > 0) nonZeroWeeks.push({ wk: idx + 1, c });
+      });
+
+      const allSameCount = nonZeroWeeks.length === totalWeeks && nonZeroWeeks.every(x => x.c === nonZeroWeeks[0].c);
+      if (allSameCount) {
+        return `${nonZeroWeeks[0].c}× weekly (Wks 1–${totalWeeks})`;
+      }
+
+      // Group contiguous runs by frequency for concise Front Desk reception instructions
+      const segs = [];
+      let i = 0;
+      while (i < totalWeeks) {
+        const c = countsPerWk[i];
+        if (c === 0) { i++; continue; }
+        let j = i;
+        while (j + 1 < totalWeeks && countsPerWk[j + 1] === c) j++;
+        const len = j - i + 1;
+        if (len >= 2) {
+          segs.push(`Wks ${i + 1}–${j + 1} (${c}×/wk)`);
+          i = j + 1;
+        } else {
+          // Check for fortnightly sequence of same count (e.g., Wks 10, 12)
+          const fort = [i + 1];
+          let k = i;
+          while (k + 2 < totalWeeks && countsPerWk[k + 1] === 0 && countsPerWk[k + 2] === c) {
+            k += 2;
+            fort.push(k + 1);
+          }
+          if (fort.length >= 2) {
+            segs.push(`Wks ${fort.join(', ')} (fortnightly${c > 1 ? ` ${c}×` : ''})`);
+            i = k + 1;
+          } else {
+            segs.push(`Wk ${i + 1}${c > 1 ? ` (${c}×)` : ''}`);
+            i++;
+          }
+        }
+      }
+
+      const compact = segs.join(' → ');
+      if (compact.length <= 44) return compact;
+      return `Wks ${formatWeekRanges(nonZeroWeeks.map(x => x.wk))}`;
+    }
+
     function buildSchedule() {
       const { start } = getPlanDates();
       const weeks = state.weeks;
+      const modWeeks = getScheduledModalityWeeks();
       const slots = Array.from({ length: weeks }, (_, i) => {
         const wStart = addDays(start, i * 7);
         const wEnd = addDays(start, i * 7 + 6);
         const wStartISO = toISODate(wStart);
         const wEndISO = toISODate(wEnd);
+        const items = [];
+        if (i === 0 && state.orthotics !== 'none') {
+          items.push({ key: 'orthotics', short: 'Orthotics Fit (30m)', color: '#475569', fixed: true });
+        }
+        (modWeeks[i] || []).forEach((modKey, modIdx) => {
+          const m = MODALITIES[modKey];
+          if (m) {
+            items.push({ key: m.key, short: m.short, color: m.color, modIdx, fixed: false });
+          }
+        });
         return {
           week: i + 1,
+          weekIdx: i,
           startDate: wStart,
-          items: [],
+          items,
           blocked: state.blockedDates.filter(iso => iso >= wStartISO && iso <= wEndISO)
         };
-      });
-
-      if (state.orthotics !== 'none') {
-        slots[0].items.push({ short: 'Orthotics Fit (30m)', color: '#475569' });
-      }
-
-      Object.values(MODALITIES).forEach(m => {
-        const count = state.counts[m.key];
-        for (let i = 0; i < count; i++) {
-          const idx = Math.min(weeks - 1, Math.floor((i * weeks) / count));
-          slots[idx].items.push({ short: m.short, color: m.color });
-        }
       });
 
       return slots;
@@ -2823,13 +3241,36 @@
       const ptPR2 = ptAt(weekFrac(pr2));
       const ptGoal = ptAt(1);
 
-      // Session dots along supervised curve
-      const dotCount = Math.min(totalVisits, 20);
+      // Session dots along supervised curve (reflects actual per-week cadence & custom schedule)
       let dots = '';
-      for (let i = 0; i < dotCount; i++) {
-        const f = dotCount === 1 ? clinicFrac * 0.5 : (i / (dotCount - 1)) * clinicFrac;
-        const pt = ptAt(f);
-        dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.3" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.9" />`;
+      if (starterMode) {
+        const dotCount = 6;
+        for (let i = 0; i < dotCount; i++) {
+          const f = (i / (dotCount - 1)) * clinicFrac;
+          const pt = ptAt(f);
+          dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.3" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.9" />`;
+        }
+      } else {
+        const modWeeks = getScheduledModalityWeeks();
+        const dotFracs = [];
+        for (let w = 0; w < weeks; w++) {
+          const wkVisits = (modWeeks[w] ? modWeeks[w].length : 0) + (w === 0 && state.orthotics !== 'none' ? 1 : 0);
+          if (wkVisits <= 0) continue;
+          const capInWk = Math.min(wkVisits, 3);
+          for (let j = 0; j < capInWk; j++) {
+            const subOffset = capInWk === 1 ? 0.5 : (j + 0.5) / capInWk;
+            const f = Math.min(clinicFrac, ((w + subOffset) / weeks) * clinicFrac);
+            dotFracs.push(f);
+          }
+        }
+        // Downsample gently only if > 24 dots so markers stay crisp
+        const stride = dotFracs.length > 24 ? dotFracs.length / 24 : 1;
+        const maxDots = Math.min(dotFracs.length, 24);
+        for (let i = 0; i < maxDots; i++) {
+          const f = dotFracs[Math.min(dotFracs.length - 1, Math.floor(i * stride))];
+          const pt = ptAt(f);
+          dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.3" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.9" />`;
+        }
       }
 
       // Optional Boom-Bust Flare Pattern — clean SOLID warm coral wave (guaranteed below main curve)
@@ -3120,7 +3561,7 @@
         btn.setAttribute('aria-pressed', String(state.patientView));
       }
       if (lbl) lbl.textContent = state.patientView ? 'Clinician View' : 'Patient View';
-      syncPatientPersonalisation();
+      render();
     }
 
     function onPlanDateChange(val) {
@@ -3180,13 +3621,109 @@
       clearPatientDetails(true);
     });
 
+    function ensureCustomWeeks() {
+      if (state.scheduleMode !== 'custom' || !Array.isArray(state.customWeeks) || state.customWeeks.length !== state.weeks) {
+        state.customWeeks = getScheduledModalityWeeks().map(arr => [...arr]);
+        state.scheduleMode = 'custom';
+      }
+    }
+
+    function setScheduleMode(mode) {
+      state.scheduleMode = mode;
+      state.customWeeks = null;
+      render();
+    }
+
+    function toggleScheduleEdit() {
+      state.scheduleEditOpen = !state.scheduleEditOpen;
+      render();
+    }
+
+    function setQuickAddMod(key) {
+      if (!MODALITIES[key]) return;
+      state.quickAddMod = key;
+      render();
+    }
+
+    function moveSessionWeek(fromIdx, modIdx, delta) {
+      ensureCustomWeeks();
+      const toIdx = fromIdx + delta;
+      if (toIdx < 0 || toIdx >= state.weeks) return;
+      const fromArr = state.customWeeks[fromIdx];
+      if (!fromArr || modIdx < 0 || modIdx >= fromArr.length) return;
+      const [modKey] = fromArr.splice(modIdx, 1);
+      state.customWeeks[toIdx].push(modKey);
+      render();
+    }
+
+    function removeSessionFromWeek(weekIdx, modIdx) {
+      ensureCustomWeeks();
+      const arr = state.customWeeks[weekIdx];
+      if (!arr || modIdx < 0 || modIdx >= arr.length) return;
+      const [modKey] = arr.splice(modIdx, 1);
+      if (state.counts[modKey] > 0) state.counts[modKey] -= 1;
+      render();
+    }
+
+    function addSessionToWeek(weekIdx, modKey) {
+      const k = modKey || state.quickAddMod;
+      if (!MODALITIES[k] || weekIdx < 0 || weekIdx >= state.weeks) return;
+      if (state.counts[k] >= 48) return;
+      ensureCustomWeeks();
+      state.customWeeks[weekIdx].push(k);
+      state.counts[k] += 1;
+      render();
+    }
+
     function stepWeeks(delta) {
-      state.weeks = Math.max(1, Math.min(24, state.weeks + delta));
+      const nextWeeks = Math.max(1, Math.min(24, state.weeks + delta));
+      if (nextWeeks === state.weeks) return;
+      if (state.scheduleMode === 'custom' && Array.isArray(state.customWeeks)) {
+        if (nextWeeks > state.weeks) {
+          while (state.customWeeks.length < nextWeeks) state.customWeeks.push([]);
+        } else {
+          // Move sessions from trimmed trailing weeks into the new final week so counts stay exact
+          const overflow = [];
+          while (state.customWeeks.length > nextWeeks) {
+            overflow.push(...state.customWeeks.pop());
+          }
+          if (overflow.length) {
+            state.customWeeks[nextWeeks - 1].push(...overflow);
+          }
+        }
+      }
+      state.weeks = nextWeeks;
       render();
     }
 
     function stepMod(key, delta) {
-      state.counts[key] = Math.max(0, Math.min(48, state.counts[key] + delta));
+      const prev = state.counts[key];
+      const next = Math.max(0, Math.min(48, prev + delta));
+      if (next === prev) return;
+      state.counts[key] = next;
+      if (state.scheduleMode === 'custom' && Array.isArray(state.customWeeks) && state.customWeeks.length === state.weeks) {
+        const diff = next - prev;
+        if (diff > 0) {
+          for (let i = 0; i < diff; i++) {
+            // Add to the least-populated week (earliest on tie)
+            let bestW = 0;
+            for (let w = 1; w < state.weeks; w++) {
+              if (state.customWeeks[w].length < state.customWeeks[bestW].length) bestW = w;
+            }
+            state.customWeeks[bestW].push(key);
+          }
+        } else {
+          let toRemove = -diff;
+          for (let w = state.weeks - 1; w >= 0 && toRemove > 0; w--) {
+            let idx = state.customWeeks[w].lastIndexOf(key);
+            while (idx >= 0 && toRemove > 0) {
+              state.customWeeks[w].splice(idx, 1);
+              toRemove--;
+              idx = state.customWeeks[w].lastIndexOf(key);
+            }
+          }
+        }
+      }
       render();
     }
 
@@ -3431,8 +3968,43 @@
       `;
       syncRoadmapModal();
 
-      // Weekly Schedule Grid
-      document.getElementById('schedule-dates-sub').textContent = `${fmtDDMMYYYY(dates.start)} to ${fmtDDMMYYYY(dates.end)} • PR1 (Wk ${pr1}) & PR2 (Wk ${pr2})`;
+      // Weekly Schedule Grid & Flexible Cadence Controls
+      const modeLabels = {
+        'even': 'Even spread',
+        'taper': 'Front-loaded taper',
+        'weekly-fortnightly': 'Weekly → Fortnightly',
+        'custom': 'Custom per-week schedule'
+      };
+      document.getElementById('schedule-dates-sub').textContent = `${fmtDDMMYYYY(dates.start)} to ${fmtDDMMYYYY(dates.end)} • ${modeLabels[state.scheduleMode] || 'Custom'} • PR1 (Wk ${pr1}) & PR2 (Wk ${pr2})`;
+
+      document.querySelectorAll('.cadence-btn').forEach(btn => {
+        const isActive = btn.dataset.cadence === state.scheduleMode;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-checked', String(isActive));
+      });
+      document.getElementById('sched-custom-badge').classList.toggle('show', state.scheduleMode === 'custom');
+
+      const editBtn = document.getElementById('sched-edit-btn');
+      const editLbl = document.getElementById('sched-edit-label');
+      const editBar = document.getElementById('sched-edit-bar');
+      const weekGridEl = document.getElementById('week-grid');
+      const isEditing = state.scheduleEditOpen && !state.patientView;
+      if (editBtn) {
+        editBtn.classList.toggle('active', isEditing);
+        editBtn.setAttribute('aria-pressed', String(isEditing));
+      }
+      if (editLbl) editLbl.textContent = isEditing ? 'Done Editing' : 'Edit Weeks';
+      if (editBar) editBar.classList.toggle('open', isEditing);
+      if (weekGridEl) weekGridEl.classList.toggle('editing', isEditing);
+
+      if (isEditing) {
+        document.getElementById('quick-mod-row').innerHTML = Object.values(MODALITIES).map(m => `
+          <button type="button" class="quick-mod-btn ${state.quickAddMod === m.key ? 'active' : ''}" onclick="setQuickAddMod('${m.key}')">
+            <span class="sess-dot" style="background:${state.quickAddMod === m.key ? '#ffffff' : m.color};"></span>
+            ${m.short}
+          </button>
+        `).join('');
+      }
 
       const legendItems = [];
       Object.values(MODALITIES).forEach(m => {
@@ -3445,26 +4017,49 @@
       }
       document.getElementById('legend-strip').innerHTML = legendItems.length
         ? legendItems.join('')
-        : '<span style="color:var(--text-faint); font-style:italic;">Add sessions on the left to populate the weekly schedule.</span>';
+        : '<span style="color:var(--text-faint); font-style:italic;">Add sessions on the left or tap Edit Weeks to populate the schedule.</span>';
 
       const schedule = buildSchedule();
-      document.getElementById('week-grid').innerHTML = schedule.map(slot => {
+      const quickModMeta = MODALITIES[state.quickAddMod] || MODALITIES.adjustments;
+      weekGridEl.innerHTML = schedule.map(slot => {
         const isPR1 = slot.week === pr1;
         const isPR2 = slot.week === pr2;
         const pills = slot.items.length
-          ? slot.items.map(it => `<div class="sess-pill"><span class="sess-dot" style="background:${it.color};"></span>${it.short}</div>`).join('')
+          ? slot.items.map(it => {
+              if (isEditing && !it.fixed) {
+                const canLeft = slot.weekIdx > 0;
+                const canRight = slot.weekIdx < state.weeks - 1;
+                return `
+                  <div class="sess-pill editable">
+                    <span class="sess-pill-main"><span class="sess-dot" style="background:${it.color};"></span>${it.short}</span>
+                    <span class="pill-act-group">
+                      <button type="button" class="pill-act-btn" title="Move to Week ${slot.week - 1}" aria-label="Move ${it.short} earlier" ${canLeft ? '' : 'disabled'} onclick="moveSessionWeek(${slot.weekIdx}, ${it.modIdx}, -1)">←</button>
+                      <button type="button" class="pill-act-btn" title="Move to Week ${slot.week + 1}" aria-label="Move ${it.short} later" ${canRight ? '' : 'disabled'} onclick="moveSessionWeek(${slot.weekIdx}, ${it.modIdx}, 1)">→</button>
+                      <button type="button" class="pill-act-btn del" title="Remove session" aria-label="Remove ${it.short}" onclick="removeSessionFromWeek(${slot.weekIdx}, ${it.modIdx})">×</button>
+                    </span>
+                  </div>
+                `;
+              }
+              return `<div class="sess-pill"><span class="sess-pill-main"><span class="sess-dot" style="background:${it.color};"></span>${it.short}</span></div>`;
+            }).join('')
           : '<div class="rest-txt">Wellness / Home Care</div>';
         const avoidHTML = slot.blocked.length
           ? `<div class="avoid-pill">Avoid: ${slot.blocked.map(iso => fmtDDMMM(parseISO(iso))).join(', ')}</div>`
           : '';
+        const addBtnHTML = isEditing
+          ? `<button type="button" class="week-add-btn" onclick="addSessionToWeek(${slot.weekIdx})">+ Add ${quickModMeta.short}</button>`
+          : '';
         return `
           <div class="week-card ${isPR1 || isPR2 ? 'is-pr' : ''}">
-            <div class="week-top">
-              <span class="week-label">Wk ${slot.week} <span class="week-date">• ${fmtDDMMM(slot.startDate)}</span></span>
-              ${isPR1 && !isPR2 ? '<span class="pr-chip pr1">PR1</span>' : ''}
-              ${isPR2 ? '<span class="pr-chip pr2">PR2</span>' : ''}
+            <div>
+              <div class="week-top">
+                <span class="week-label">Wk ${slot.week} <span class="week-date">• ${fmtDDMMM(slot.startDate)}</span></span>
+                ${isPR1 && !isPR2 ? '<span class="pr-chip pr1">PR1</span>' : ''}
+                ${isPR2 ? '<span class="pr-chip pr2">PR2</span>' : ''}
+              </div>
+              <div class="pill-list">${pills}${avoidHTML}</div>
             </div>
-            <div class="pill-list">${pills}${avoidHTML}</div>
+            ${addBtnHTML}
           </div>
         `;
       }).join('');
@@ -3563,11 +4158,11 @@
           </tr>
         `);
       } else {
+        const modWeeks = getScheduledModalityWeeks();
         Object.values(MODALITIES).forEach(m => {
           const cnt = state.counts[m.key];
           if (cnt > 0) {
-            const perWk = cnt / state.weeks;
-            const cad = perWk >= 1.75 ? '2× weekly' : (perWk >= 0.85 ? '1× weekly' : `~${cnt} across ${state.weeks} wks`);
+            const cad = formatModalityCadence(m.key, modWeeks, state.weeks);
             rows.push(`
               <tr>
                 <td><strong>${m.name}</strong></td>
