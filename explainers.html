@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>60-Second Patient Visual Explainers — Care-Plan Visualiser</title>
+  <style>
+    /* =========================================================================
+       HIGH-CONTRAST WARM-CLINICAL DESIGN TOKENS (100% Inline, Zero Dependencies)
+       ========================================================================= */
+    :root {
+      --bg-canvas: #eaece7;
+      --bg-card: #ffffff;
+      --bg-subtle: #dfe4dd;
+      --bg-hover: #d1d9cf;
+      --border: #c2cbc0;
+      --border-strong: #93a192;
+
+      --teal: #0b4f4f;
+      --teal-hover: #073a3a;
+      --teal-tint: #dceeee;
+      --teal-border: #76b0b0;
+
+      --sage: #1d593e;
+      --sage-dark: #133f2b;
+      --sage-tint: #dcf0e4;
+      --sage-border: #7ab393;
+
+      --amber: #9a3f06;
+      --terracotta: #b84a14;
+      --amber-dark: #6b2904;
+      --amber-tint: #fde7b3;
+      --amber-border: #d9953b;
+
+      --text-main: #0f172a;
+      --text-muted: #293548;
+      --text-soft: #475569;
+      --text-faint: #64748b;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 5px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.11);
+      --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* =========================================================================
+       HEADER & SIDE MENU DRAWER
+       ========================================================================= */
+    .app-header {
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .btn-menu {
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .btn-menu:hover {
+      background: var(--teal-tint);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--sage) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .btn-back {
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s;
+    }
+    .btn-back:hover { background: var(--teal-hover); }
+
+    /* Slide-Out Side Menu Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 295px;
+      max-width: 86vw;
+      z-index: 75;
+      background: var(--bg-card);
+      border-right: 2px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition: transform 0.22s ease, visibility 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .side-drawer.open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .drawer-head {
+      padding: 15px 16px;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-nav {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .drawer-section-label {
+      margin: 6px 8px 2px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+    }
+
+    .drawer-link {
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+    .drawer-link:hover {
+      background: var(--teal-tint);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .drawer-link.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .drawer-foot {
+      padding: 12px 16px;
+      border-top: 1.5px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sage-dark);
+      background: var(--sage-tint);
+    }
+
+    /* =========================================================================
+       MAIN EXPLAINERS STAGE
+       ========================================================================= */
+    .stage {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exp-tab {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s;
+    }
+    .exp-tab:hover {
+      background: var(--teal-tint);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .exp-tab.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .exp-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exp-kicker {
+      margin: 0 0 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+    }
+
+    .exp-title {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .exp-subtitle {
+      margin: 4px 0 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .exp-svg-box {
+      background: #f8faf8;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .exp-svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .exp-copy {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .exp-takeaway {
+      background: var(--sage-tint);
+      border: 2px solid var(--sage-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: var(--sage-dark);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .exp-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .btn-step {
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .btn-step:hover {
+      background: var(--teal-tint);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    @media (max-width: 720px) {
+      .app-header { position: static; }
+      .exp-card { padding: 18px 16px 20px; }
+      .exp-title { font-size: 19px; }
+      .exp-copy { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="header-left">
+        <button type="button" class="btn-menu" aria-label="Open navigation menu" aria-controls="side-drawer" aria-expanded="false" id="menu-open-btn" onclick="openDrawer()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          Menu
+        </button>
+
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">60-Second Patient Explainers</h1>
+            <p class="brand-sub">Clear, non-nocebic visual guides for chairside consultations</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="index.html" class="btn-back">
+        ← Back to Care Plan
+      </a>
+    </div>
+  </header>
+
+  <!-- Slide-Out Side Menu -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="side-drawer" class="side-drawer" aria-label="Navigation Menu">
+    <div class="drawer-head">
+      <strong style="font-size:15px; color:var(--text-main);">Clinic Tools</strong>
+      <button type="button" class="btn-menu" style="min-height:36px; padding:5px 11px;" aria-label="Close menu" onclick="closeDrawer()">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <p class="drawer-section-label">Pages</p>
+      <a href="index.html" class="drawer-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l6-6 4 4 8-8"/>
+          <path d="M17 7h4v4"/>
+        </svg>
+        Care-Plan Visualiser
+      </a>
+      <a href="explainers.html" class="drawer-link active" aria-current="page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        60-Sec Explainers (5)
+      </a>
+    </nav>
+    <div class="drawer-foot">
+      100% Zero-Storage • Offline-Ready Clinic Tool
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div id="exp-tabs" class="tab-bar" role="tablist" aria-label="Select patient explainer"></div>
+
+    <article class="exp-card" aria-live="polite">
+      <div class="exp-header">
+        <div>
+          <p id="exp-kicker" class="exp-kicker">Explainer 1 of 5</p>
+          <h2 id="exp-title" class="exp-title"></h2>
+          <p id="exp-subtitle" class="exp-subtitle"></p>
+        </div>
+      </div>
+
+      <div id="exp-svg-box" class="exp-svg-box"></div>
+      <p id="exp-copy" class="exp-copy"></p>
+      <div id="exp-takeaway" class="exp-takeaway"></div>
+
+      <div class="exp-nav-row">
+        <button type="button" class="btn-step" onclick="stepExplainer(-1)">← Previous</button>
+        <span id="exp-counter" style="font-size:13px; font-weight:700; color:var(--text-soft);">1 / 5</span>
+        <button type="button" class="btn-step" onclick="stepExplainer(1)">Next →</button>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const EXPLAINERS = [
+      {
+        tab: '1. Tendinitis vs. Tendinopathy',
+        title: 'Tendinitis vs. Tendinopathy',
+        subtitle: '"Treat the Donut, Not the Hole"',
+        copy: 'Persistent tendon pain is not simple swelling that disappears with rest. Resting calms pain briefly, but makes the tendon weaker. Instead of trying to "erase" the irritated spot in the middle, we use shockwave and steady, progressive loading to strengthen the healthy surrounding tendon fibres ("the donut") so the whole tendon comfortably handles daily life and sport again.',
+        takeaway: 'Key Takeaway: Tendons love gradual, guided load—not complete rest. Building up the healthy fibres takes 12–24 weeks, and your clinic plan gets that process moving safely.',
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tendinitis versus Tendinopathy diagram">
+            <rect x="14" y="14" width="330" height="207" rx="14" fill="#ffffff" stroke="#c2cbc0" stroke-width="1.5" />
+            <text x="179" y="39" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">1. Reactive Tendon ("Tendinitis")</text>
+            <text x="179" y="56" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Short-term overload — temporarily puffy &amp; sensitive</text>
+            <circle cx="179" cy="126" r="46" fill="#fde7b3" stroke="#b84a14" stroke-width="2.6" stroke-dasharray="5 4" />
+            <circle cx="179" cy="126" r="32" fill="#dceeee" stroke="#0b4f4f" stroke-width="2.6" />
+            <text x="179" y="123" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0b4f4f">Healthy</text>
+            <text x="179" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0b4f4f">Tendon</text>
+            <text x="179" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3f06">Settles well with smart load pacing</text>
+            <text x="179" y="206" text-anchor="middle" font-size="10.8" font-weight="600" fill="#475569">&amp; gentle progressive return to activity</text>
+
+            <rect x="376" y="14" width="330" height="207" rx="14" fill="#ffffff" stroke="#7ab393" stroke-width="1.8" />
+            <text x="541" y="39" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d593e">2. Persistent Tendinopathy</text>
+            <text x="541" y="56" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Cross-section: "Treat the Donut, Not the Hole"</text>
+            <circle cx="498" cy="126" r="46" fill="#dcf0e4" stroke="#1d593e" stroke-width="4.5" />
+            <circle cx="498" cy="126" r="15" fill="#fde7b3" stroke="#b84a14" stroke-width="2" />
+            <text x="498" y="129.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6b2904">Core</text>
+            <line x1="538" y1="101" x2="566" y2="87" stroke="#1d593e" stroke-width="1.8" />
+            <text x="571" y="85" font-size="10.5" font-weight="800" fill="#1d593e">Strong, adaptable</text>
+            <text x="571" y="98" font-size="10.5" font-weight="800" fill="#1d593e">fibres ("Donut")</text>
+            <text x="541" y="191" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d593e">Shockwave + Progressive Loading</text>
+            <text x="541" y="206" text-anchor="middle" font-size="10.8" font-weight="600" fill="#334155">thickens &amp; strengthens the healthy ring</text>
+          </svg>
+        `
+      },
+      {
+        tab: '2. The Capacity Gap',
+        title: 'Why Pain Drops Before Strength Returns',
+        subtitle: '"The Capacity Gap"',
+        copy: 'Pain almost always settles weeks before your muscles, joints, or tendons regain their full load tolerance. That gap between feeling better and being truly resilient is why people stop early at Week 3, jump straight back into normal life, and flare straight back up. Your care plan is designed to bridge that gap.',
+        takeaway: 'Key Takeaway: Feeling better is a great milestone—not the finish line. Continuing guided rehab closes the Capacity Gap so everyday life stops triggering flare-ups.',
+        svg: `
+          <svg viewBox="0 0 720 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Capacity Gap dual-curve chart">
+            <line x1="66" y1="26" x2="66" y2="196" stroke="#64748b" stroke-width="1.8" />
+            <line x1="66" y1="196" x2="684" y2="196" stroke="#64748b" stroke-width="1.8" />
+            <text x="20" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155" transform="rotate(-90 20 114)">Level</text>
+
+            <path d="M 235 164 C 300 148, 370 128, 480 94 L 480 184 C 390 184, 300 178, 235 164 Z" fill="#fde7b3" opacity="0.88" />
+
+            <path d="M 74 44 C 135 50, 175 148, 250 166 C 340 184, 510 186, 670 186" fill="none" stroke="#c2410c" stroke-width="4.2" stroke-linecap="round" />
+            <text x="150" y="54" font-size="12" font-weight="800" fill="#9a3f06">Pain &amp; Symptoms (drops early)</text>
+
+            <path d="M 74 182 C 160 176, 260 162, 370 128 C 480 94, 570 58, 670 46" fill="none" stroke="#0b4f4f" stroke-width="4.2" stroke-linecap="round" />
+            <text x="526" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#0b4f4f">Tissue Strength &amp; Capacity (builds steadily)</text>
+
+            <rect x="336" y="136" width="218" height="36" rx="8" fill="#ffffff" stroke="#d9953b" stroke-width="1.6" />
+            <text x="445" y="151" text-anchor="middle" font-size="11" font-weight="800" fill="#6b2904">The Flare-Up Trap</text>
+            <text x="445" y="164" text-anchor="middle" font-size="9.8" font-weight="700" fill="#9a3f06">(Feeling better ≠ Fully resilient yet)</text>
+
+            <text x="74" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">Start</text>
+            <text x="196" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">Week 2–4</text>
+            <text x="370" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">Week 6–8</text>
+            <text x="545" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d593e">Week 12+</text>
+            <text x="665" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d593e">Week 16</text>
+          </svg>
+        `
+      },
+      {
+        tab: '3. Healing Waves',
+        title: 'Acute Soft-Tissue Healing Phases',
+        subtitle: '"Three Overlapping Waves"',
+        copy: 'Tissues do not heal like a light switch—they adapt in three smooth, overlapping waves. First your body clears irritation, then it lays down fresh repair fibres, and finally it organises and toughens those fibres to handle real-world load. Early hands-on care calms the area; guided rehab teaches those new fibres to get strong.',
+        takeaway: 'Key Takeaway: Each phase needs a slightly different approach—calming early on, moving in the middle, and progressive strengthening to finish the job.',
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three overlapping soft tissue healing waves">
+            <line x1="36" y1="186" x2="686" y2="186" stroke="#64748b" stroke-width="1.8" />
+
+            <path d="M 42 186 C 65 76, 130 56, 195 130 C 225 164, 245 182, 275 186 Z" fill="#fde7b3" stroke="#b84a14" stroke-width="2.8" opacity="0.92" />
+            <text x="128" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6b2904">Wave 1: Protect &amp; Calm</text>
+            <text x="128" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3f06">Days 1–14</text>
+
+            <path d="M 155 186 C 215 110, 290 52, 375 80 C 440 102, 470 160, 520 186 Z" fill="#dceeee" stroke="#0b4f4f" stroke-width="2.8" opacity="0.88" />
+            <text x="342" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b4f4f">Wave 2: Rebuild &amp; Move</text>
+            <text x="342" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#0b4f4f">Weeks 2–6</text>
+
+            <path d="M 340 186 C 415 140, 495 58, 600 66 C 645 70, 670 86, 684 102 L 684 186 Z" fill="#dcf0e4" stroke="#1d593e" stroke-width="2.8" opacity="0.88" />
+            <text x="572" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d593e">Wave 3: Strengthen &amp; Bulletproof</text>
+            <text x="572" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#1d593e">Weeks 6–12+</text>
+
+            <text x="48" y="208" font-size="11.5" font-weight="800" fill="#334155">Day 1</text>
+            <text x="205" y="208" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">Week 2</text>
+            <text x="385" y="208" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">Week 6</text>
+            <text x="645" y="208" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d593e">Week 12+</text>
+          </svg>
+        `
+      },
+      {
+        tab: '4. Nerve Sensitivity Dial',
+        title: 'Chronic Pain & Nerve Sensitivity',
+        subtitle: '"The Volume Dial"',
+        copy: 'When pain hangs around for months, your nervous system acts like an overprotective car alarm—going off when a leaf lands on the bonnet. Your pain is 100% real, but it is a signal of sensitivity rather than constant new tissue harm. Hands-on care and steady, graded movement help turn that volume dial back down.',
+        takeaway: 'Key Takeaway: Hurt does not always equal harm. By gently exposing your body to safe movement and hands-on care, we retrain the alarm system to feel calm again.',
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overprotective alarm dial versus calmed sensitivity dial">
+            <rect x="14" y="14" width="330" height="207" rx="14" fill="#ffffff" stroke="#d9953b" stroke-width="1.8" />
+            <text x="179" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6b2904">Overprotective Alarm (Dial Turned Up)</text>
+            <path d="M 99 156 A 80 80 0 0 1 259 156" fill="none" stroke="#d1d9cf" stroke-width="16" stroke-linecap="round" />
+            <path d="M 99 156 A 80 80 0 0 1 248 116" fill="none" stroke="#c2410c" stroke-width="16" stroke-linecap="round" />
+            <line x1="179" y1="156" x2="235" y2="112" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+            <circle cx="179" cy="156" r="8" fill="#0f172a" />
+            <text x="92" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">1</text>
+            <text x="266" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3f06">10</text>
+            <text x="179" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#293548">Everyday movement sets off a loud warning</text>
+            <text x="179" y="211" text-anchor="middle" font-size="10.8" font-weight="600" fill="#475569">even when joints &amp; muscles are structurally safe</text>
+
+            <path d="M 350 118 L 368 118" stroke="#0b4f4f" stroke-width="3.2" stroke-linecap="round" />
+            <polyline points="362 112 369 118 362 124" fill="none" stroke="#0b4f4f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="376" y="14" width="330" height="207" rx="14" fill="#ffffff" stroke="#7ab393" stroke-width="1.8" />
+            <text x="541" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d593e">Calmed Dial (After Graded Care)</text>
+            <path d="M 461 156 A 80 80 0 0 1 621 156" fill="none" stroke="#d1d9cf" stroke-width="16" stroke-linecap="round" />
+            <path d="M 461 156 A 80 80 0 0 1 486 98" fill="none" stroke="#1d593e" stroke-width="16" stroke-linecap="round" />
+            <line x1="541" y1="156" x2="492" y2="112" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+            <circle cx="541" cy="156" r="8" fill="#0f172a" />
+            <text x="454" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#1d593e">1</text>
+            <text x="628" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">10</text>
+            <text x="541" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d593e">Hands-on care + steady rehab</text>
+            <text x="541" y="211" text-anchor="middle" font-size="10.8" font-weight="600" fill="#334155">dial sensitivity down &amp; restore confidence</text>
+          </svg>
+        `
+      },
+      {
+        tab: '5. Neuropathy & Stimpod',
+        title: 'Peripheral Neuropathy & Stimpod',
+        subtitle: '"Clearing Noisy Signals"',
+        copy: 'With peripheral neuropathy, nerve signals travelling between your feet or hands and your brain can become noisy or muffled—like poor radio reception—causing tingling, burning, or numbness. Stimpod delivers gentle, non-invasive electrical pulses aimed at calming irritated nerve pathways and supporting clearer signalling. Because nerves adapt gradually, we check your sensation and symptoms objectively at Week 4 (PR1) to confirm you are responding.',
+        takeaway: 'Key Takeaway: We treat Stimpod as a structured, monitored trial—never guesswork. Your Week 4 (PR1) review measures real symptom and sensation changes so we decide together whether to continue.',
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peripheral neuropathy noisy signals versus clearer signals with PR1 review">
+            <rect x="16" y="16" width="688" height="84" rx="12" fill="#ffffff" stroke="#d9953b" stroke-width="1.8" />
+            <text x="34" y="38" font-size="12.5" font-weight="800" fill="#6b2904">Before: Noisy / Misfiring Nerve Signals (Tingling, Burning, Numbness)</text>
+            <circle cx="48" cy="68" r="11" fill="#fde7b3" stroke="#b84a14" stroke-width="2" />
+            <text x="48" y="71.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#6b2904">Foot</text>
+            <path d="M 66 68 L 96 52 L 118 82 L 146 48 L 170 84 L 198 54 L 222 80 L 254 50 L 280 82 L 312 52 L 340 80 L 372 54 L 404 82 L 438 50 L 470 80 L 502 54 L 534 78 L 566 56 L 602 74 L 642 68" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" />
+            <rect x="646" y="54" width="44" height="28" rx="7" fill="#fde7b3" stroke="#b84a14" />
+            <text x="668" y="71.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6b2904">Brain</text>
+
+            <rect x="16" y="114" width="688" height="106" rx="12" fill="#ffffff" stroke="#7ab393" stroke-width="1.8" />
+            <text x="34" y="136" font-size="12.5" font-weight="800" fill="#1d593e">Goal with Stimpod: Calmer, Clearer Signal Pathways</text>
+            <circle cx="48" cy="172" r="11" fill="#dcf0e4" stroke="#1d593e" stroke-width="2" />
+            <text x="48" y="175.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d593e">Foot</text>
+            <path d="M 66 172 Q 110 156, 154 172 T 242 172 T 330 172 T 418 172 T 506 172 T 594 172 L 642 172" fill="none" stroke="#0b4f4f" stroke-width="3.4" stroke-linecap="round" />
+            <rect x="646" y="158" width="44" height="28" rx="7" fill="#dcf0e4" stroke="#1d593e" />
+            <text x="668" y="175.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d593e">Brain</text>
+
+            <rect x="214" y="185" width="292" height="26" rx="13" fill="#dceeee" stroke="#0b4f4f" stroke-width="1.5" />
+            <text x="360" y="201.5" text-anchor="middle" font-size="11" font-weight="800" fill="#0b4f4f">Week 4 (PR1) Objective Sensation &amp; Symptom Check</text>
+          </svg>
+        `
+      }
+    ];
+
+    let activeIdx = 0;
+
+    function selectExplainer(idx) {
+      activeIdx = (idx + EXPLAINERS.length) % EXPLAINERS.length;
+      const exp = EXPLAINERS[activeIdx];
+
+      document.getElementById('exp-tabs').innerHTML = EXPLAINERS.map((item, i) => `
+        <button type="button" role="tab" aria-selected="${i === activeIdx}" class="exp-tab ${i === activeIdx ? 'active' : ''}" onclick="selectExplainer(${i})">${item.tab}</button>
+      `).join('');
+
+      document.getElementById('exp-kicker').textContent = `Explainer ${activeIdx + 1} of ${EXPLAINERS.length}`;
+      document.getElementById('exp-title').textContent = exp.title;
+      document.getElementById('exp-subtitle').textContent = exp.subtitle;
+      document.getElementById('exp-svg-box').innerHTML = exp.svg;
+      document.getElementById('exp-copy').textContent = exp.copy;
+      document.getElementById('exp-takeaway').textContent = exp.takeaway;
+      document.getElementById('exp-counter').textContent = `${activeIdx + 1} / ${EXPLAINERS.length}`;
+    }
+
+    function stepExplainer(delta) {
+      selectExplainer(activeIdx + delta);
+    }
+
+    function openDrawer() {
+      document.getElementById('drawer-backdrop').classList.add('open');
+      document.getElementById('side-drawer').classList.add('open');
+      document.getElementById('menu-open-btn').setAttribute('aria-expanded', 'true');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').classList.remove('open');
+      document.getElementById('side-drawer').classList.remove('open');
+      document.getElementById('menu-open-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+      if (e.key === 'ArrowRight') stepExplainer(1);
+      if (e.key === 'ArrowLeft') stepExplainer(-1);
+    });
+
+    selectExplainer(0);
+  </script>
+</body>
+</html>
