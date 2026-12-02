@@ -171,6 +171,18 @@
     }
     .btn-explainers:hover { background: #d4e9e9; }
 
+    .btn-present {
+      background: var(--sage-tint);
+      color: var(--sage-dark);
+      border: 1px solid var(--sage-border);
+    }
+    .btn-present:hover { background: #d7ebdf; }
+    .btn-present.active {
+      background: var(--sage);
+      color: #ffffff;
+      border-color: var(--sage);
+    }
+
     .btn-clear {
       background: var(--amber-tint);
       color: var(--amber-dark);
@@ -281,6 +293,75 @@
       .app-header { position: static; }
       .workspace { grid-template-columns: 1fr; }
       .col-right { position: static; }
+    }
+
+    /* =========================================================================
+       PATIENT VIEW (1-TAP PRESENTATION MODE — FULL-WIDTH, CALM, CLUTTER-FREE)
+       ========================================================================= */
+    .patient-banner {
+      display: none;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--sage) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-md);
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .patient-banner-kicker {
+      margin: 0 0 2px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+    .patient-banner-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .patient-banner-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      opacity: 0.92;
+    }
+    .patient-banner-btn {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .patient-banner-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    body.patient-view .col-left,
+    body.patient-view .ephemeral-badge,
+    body.patient-view .btn-clear {
+      display: none !important;
+    }
+    body.patient-view .workspace {
+      max-width: 1060px;
+      grid-template-columns: 1fr;
+    }
+    body.patient-view .col-right {
+      position: static;
+    }
+    body.patient-view .patient-banner {
+      display: flex;
+    }
+    body.patient-view .card {
+      padding: 18px 20px;
     }
 
     /* =========================================================================
@@ -1748,7 +1829,11 @@
       }
       .print-sheet {
         padding: 0 !important;
-        gap: 9px !important;
+        gap: 8px !important;
+      }
+      .print-sheet .svg-frame svg {
+        max-height: 82mm;
+        width: 100%;
       }
       .p-box, .p-table, .svg-frame {
         break-inside: avoid;
@@ -1783,6 +1868,14 @@
         </div>
 
         <div class="header-actions">
+          <button type="button" id="patient-view-btn" class="btn-header btn-present" aria-pressed="false" onclick="togglePatientView()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span id="patient-view-label">Patient View</span>
+          </button>
+
           <button type="button" class="btn-header btn-explainers" onclick="openExplainerModal(0)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <circle cx="12" cy="12" r="10"/>
@@ -2100,6 +2193,16 @@
            RIGHT COLUMN (58%): PATIENT-FACING VISUAL
            =================================================================== -->
       <section class="col-right" aria-label="Patient-Facing Visual">
+
+        <!-- Welcoming Banner (visible only in 1-Tap Patient View) -->
+        <div class="patient-banner" aria-live="polite">
+          <div>
+            <p class="patient-banner-kicker">Your Personalised Care Plan</p>
+            <h2 id="patient-banner-title" class="patient-banner-title">Guided Recovery Plan</h2>
+            <p id="patient-banner-sub" class="patient-banner-sub"></p>
+          </div>
+          <button type="button" class="patient-banner-btn" onclick="togglePatientView()">← Return to Clinician View</button>
+        </div>
 
         <!-- 1. Biologically Honest Dual-Layer Guided Recovery Roadmap -->
         <div class="card">
@@ -2775,6 +2878,7 @@
       roadmapOverlay: 'standard', // 'standard' | 'capacity' | 'boombust'
       roadmapModalOpen: false,
       roadmapZoomed: false,
+      patientView: false,
       showStarter: false,
       selectedOption: 'full', // 'payg' | 'starter' | 'full'
       instalments: 1,         // 1 | 2 | 4
@@ -2880,6 +2984,49 @@
       return isPresetModified() ? `${pr.label} (Customised)` : pr.label;
     }
 
+    function getPatientFirstName() {
+      const trimmed = state.patientName.trim();
+      if (!trimmed) return '';
+      return trimmed.split(/\s+/)[0];
+    }
+
+    function toPossessive(name) {
+      return /s$/i.test(name) ? `${name}'` : `${name}'s`;
+    }
+
+    function getRoadmapHeadingText() {
+      const first = getPatientFirstName();
+      const wkStr = `${state.weeks}-Week`;
+      return first
+        ? `${toPossessive(first)} ${wkStr} Recovery Roadmap`
+        : `Guided Recovery Roadmap — ${state.weeks} Week${state.weeks === 1 ? '' : 's'}`;
+    }
+
+    function syncPatientPersonalisation() {
+      const heading = getRoadmapHeadingText();
+      const first = getPatientFirstName();
+      const dates = getPlanDates();
+      const p = calcPricing();
+
+      const visualHeading = document.getElementById('visual-heading');
+      if (visualHeading) visualHeading.textContent = heading;
+
+      const rmTitle = document.getElementById('rm-modal-title');
+      if (rmTitle) rmTitle.textContent = heading;
+
+      const bannerTitle = document.getElementById('patient-banner-title');
+      if (bannerTitle) {
+        bannerTitle.textContent = first
+          ? `${toPossessive(first)} Personalised Care Plan`
+          : 'Your Personalised Care Plan';
+      }
+
+      const bannerSub = document.getElementById('patient-banner-sub');
+      if (bannerSub) {
+        bannerSub.textContent = `${getPlanHeadingLabel()} • ${state.weeks} week${state.weeks === 1 ? '' : 's'} (${p.totalVisits} visit${p.totalVisits === 1 ? '' : 's'}) • ${fmtDDMMYYYY(dates.start)} – ${fmtDDMMYYYY(dates.end)}`;
+      }
+    }
+
     // -------------------------------------------------------------------------
     // DATE WINDOW & WEEKLY SCHEDULE DISTRIBUTION
     // -------------------------------------------------------------------------
@@ -2931,7 +3078,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // DUAL-LAYER BIOLOGICAL GUIDED RECOVERY ROADMAP SVG
+    // DUAL-LAYER BIOLOGICAL GUIDED RECOVERY ROADMAP SVG (ZERO-OVERLAP SWIMLANES)
     // -------------------------------------------------------------------------
     function generateDualLayerSVG(prefix, opts = {}) {
       const preset = getActivePreset();
@@ -2947,20 +3094,21 @@
       // Ensure biological horizon visually extends beyond the supervised clinic plan
       const bioTotalWeeks = Math.max(preset.bioWeeks, Math.round(weeks * 1.45));
       const xStart = 96;
-      const xEnd = 736;
+      const xEnd = 732;
       const spanW = xEnd - xStart;
 
       const clinicFrac = Math.min(0.72, Math.max(0.38, weeks / bioTotalWeeks));
       const xClinicEnd = xStart + clinicFrac * spanW;
       const clinicBarW = xClinicEnd - xStart;
 
+      // Curve Plot Band C lives strictly within y = 98 .. 214 (never enters Milestone Lane y <= 70)
       function ptAt(frac) {
         const x = xStart + frac * spanW;
         const s = 1 / (1 + Math.exp(-4.6 * (frac - 0.42)));
         const s0 = 1 / (1 + Math.exp(-4.6 * (0 - 0.42)));
         const s1 = 1 / (1 + Math.exp(-4.6 * (1 - 0.42)));
         const norm = (s - s0) / (s1 - s0);
-        const y = 194 - norm * 124;
+        const y = 212 - norm * 114;
         return { x, y };
       }
 
@@ -2970,7 +3118,7 @@
         const r0 = 1 / (1 + Math.exp(9.2 * (0 - 0.19)));
         const r1 = 1 / (1 + Math.exp(9.2 * (1 - 0.19)));
         const norm = (raw - r1) / (r0 - r1);
-        const y = 194 - norm * 116;
+        const y = 214 - norm * 112;
         return { x, y };
       }
 
@@ -2979,7 +3127,7 @@
         return ((w - 1) / (weeks - 1)) * clinicFrac;
       }
 
-      // Full biological adaptation curve (dashed/sage beyond PR2)
+      // Full biological adaptation curve (dashed sage beyond PR2)
       let bioCurveD = '';
       for (let i = 0; i <= 60; i++) {
         const pt = ptAt(i / 60);
@@ -2994,40 +3142,41 @@
       }
 
       // Shaded supervised clinic window
-      let shadeD = `M ${xStart} 210`;
+      let shadeD = `M ${xStart} 222`;
       for (let i = 0; i <= 24; i++) {
         const pt = ptAt((i / 24) * clinicFrac);
         shadeD += ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
       }
-      shadeD += ` L ${xClinicEnd.toFixed(1)} 210 Z`;
+      shadeD += ` L ${xClinicEnd.toFixed(1)} 222 Z`;
 
-      // Capacity Gap & Healing Phases overlay geometry
-      let capacityBandsSVG = '';
+      // Band A: Top Strip (Healing Phases in capacity mode; clean journey legend otherwise)
+      let topStripSVG = '';
+      let phaseTintSVG = '';
       let capacityCurveSVG = '';
-      let capacityCalloutSVG = '';
+
       if (overlay === 'capacity') {
         const p1EndFrac = Math.max(0.20, Math.min(0.26, 2.5 / bioTotalWeeks));
         const p2EndFrac = Math.max(p1EndFrac + 0.27, Math.min(0.56, 6.5 / bioTotalWeeks));
         const xP1 = xStart + p1EndFrac * spanW;
         const xP2 = xStart + p2EndFrac * spanW;
 
-        capacityBandsSVG = `
-          <!-- 3 Healing Phase Vertical Tint Bands -->
-          <rect x="${xStart}" y="28" width="${(xP1 - xStart).toFixed(1)}" height="182" fill="#fef3c7" opacity="0.28" />
-          <rect x="${xP1.toFixed(1)}" y="28" width="${(xP2 - xP1).toFixed(1)}" height="182" fill="#e6f2f2" opacity="0.34" />
-          <rect x="${xP2.toFixed(1)}" y="28" width="${(xEnd - xP2).toFixed(1)}" height="182" fill="#eaf4ee" opacity="0.34" />
-          <line x1="${xP1.toFixed(1)}" y1="28" x2="${xP1.toFixed(1)}" y2="210" stroke="#ecc88e" stroke-width="1" stroke-dasharray="3 3" />
-          <line x1="${xP2.toFixed(1)}" y1="28" x2="${xP2.toFixed(1)}" y2="210" stroke="#b6d6d6" stroke-width="1" stroke-dasharray="3 3" />
+        phaseTintSVG = `
+          <rect x="${xStart}" y="28" width="${(xP1 - xStart).toFixed(1)}" height="194" fill="#fef3c7" opacity="0.24" />
+          <rect x="${xP1.toFixed(1)}" y="28" width="${(xP2 - xP1).toFixed(1)}" height="194" fill="#e6f2f2" opacity="0.30" />
+          <rect x="${xP2.toFixed(1)}" y="28" width="${(xEnd - xP2 + 4).toFixed(1)}" height="194" fill="#eaf4ee" opacity="0.30" />
+          <line x1="${xP1.toFixed(1)}" y1="28" x2="${xP1.toFixed(1)}" y2="222" stroke="#ecc88e" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="${xP2.toFixed(1)}" y1="28" x2="${xP2.toFixed(1)}" y2="222" stroke="#b6d6d6" stroke-width="1" stroke-dasharray="3 3" />
+        `;
 
-          <!-- Top Healing Phase Header Strip -->
+        topStripSVG = `
           <rect x="${xStart}" y="6" width="${(xP1 - xStart - 3).toFixed(1)}" height="20" rx="6" fill="#fef3c7" stroke="#ecc88e" stroke-width="1" />
           <text x="${((xStart + xP1 - 3) / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#853d07">1. Calm &amp; Settle</text>
 
           <rect x="${(xP1 + 1).toFixed(1)}" y="6" width="${(xP2 - xP1 - 4).toFixed(1)}" height="20" rx="6" fill="#e6f2f2" stroke="#b6d6d6" stroke-width="1" />
           <text x="${((xP1 + xP2 - 2) / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f5c5c">2. Rebuild &amp; Move</text>
 
-          <rect x="${(xP2 + 1).toFixed(1)}" y="6" width="${(xEnd - xP2 - 1).toFixed(1)}" height="20" rx="6" fill="#eaf4ee" stroke="#b8d8c6" stroke-width="1" />
-          <text x="${((xP2 + xEnd) / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#2d6a4f">3. Strengthen &amp; Bulletproof</text>
+          <rect x="${(xP2 + 1).toFixed(1)}" y="6" width="${(xEnd - xP2 + 3).toFixed(1)}" height="20" rx="6" fill="#eaf4ee" stroke="#b8d8c6" stroke-width="1" />
+          <text x="${((xP2 + xEnd + 4) / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#2d6a4f">3. Strengthen &amp; Bulletproof</text>
         `;
 
         // Dropping Pain & Irritation curve + shaded Capacity Gap lens
@@ -3053,24 +3202,34 @@
         gapD += ' Z';
 
         capacityCurveSVG = `
-          <path d="${gapD}" fill="#fef3c7" opacity="0.62" />
-          <path d="${painD}" fill="none" stroke="#c26d2d" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" />
+          <path d="${gapD}" fill="#fef3c7" opacity="0.68" />
+          <path d="${painD}" fill="none" stroke="#c26d2d" stroke-width="2.8" stroke-dasharray="6 4" stroke-linecap="round" />
         `;
+      } else {
+        topStripSVG = `
+          <g font-size="9.4" font-weight="700" fill="#475569">
+            <line x1="${xStart}" y1="16" x2="${xStart + 20}" y2="16" stroke="#0f5c5c" stroke-width="3.6" stroke-linecap="round" />
+            <text x="${xStart + 26}" y="19.5" fill="#0f5c5c">Supervised Clinic Visits</text>
 
-        capacityCalloutSVG = `
-          <!-- Pain Curve Label -->
-          <rect x="102" y="42" width="112" height="20" rx="6" fill="#fffbeb" stroke="#ecc88e" stroke-width="1.1" />
-          <text x="158" y="55" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">Pain &amp; Irritation ↓</text>
+            <line x1="${xStart + 162}" y1="16" x2="${xStart + 184}" y2="16" stroke="#2d6a4f" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round" />
+            <text x="${xStart + 190}" y="19.5" fill="#2d6a4f">Ongoing Tissue Adaptation</text>
 
-          <!-- Capacity Gap Callout (rendered above curves) -->
-          <rect x="386" y="146" width="212" height="34" rx="8" fill="#ffffff" stroke="#ecc88e" stroke-width="1.4" />
-          <text x="492" y="160" text-anchor="middle" font-size="9.5" font-weight="800" fill="#853d07">The Capacity Gap</text>
-          <text x="492" y="173" text-anchor="middle" font-size="8.8" font-weight="600" fill="#b45309">Feeling better ≠ fully resilient yet</text>
+            ${overlay === 'boombust' ? `
+              <line x1="${xStart + 348}" y1="16" x2="${xStart + 370}" y2="16" stroke="#c26d2d" stroke-width="2.6" stroke-dasharray="5 3" stroke-linecap="round" />
+              <text x="${xStart + 376}" y="19.5" fill="#b45309">Symptom-Only Flare Pattern</text>
+            ` : `
+              <circle cx="${xStart + 356}" cy="16" r="5" fill="#2d6a4f" />
+              <path d="M ${xStart + 353.5} 16 L ${xStart + 355.2} 17.8 L ${xStart + 358.8} 14.2" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="${xStart + 366}" y="19.5" fill="#2d6a4f">Long-Term Resilience Goal</text>
+            `}
+          </g>
         `;
       }
 
+      const ptStart = ptAt(0);
       const ptPR1 = ptAt(weekFrac(pr1));
       const ptPR2 = ptAt(weekFrac(pr2));
+      const ptGoal = ptAt(1);
 
       // Session dots along supervised curve
       const dotCount = Math.min(totalVisits, 20);
@@ -3081,24 +3240,70 @@
         dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.2" fill="#ffffff" stroke="#0f5c5c" stroke-width="1.8" />`;
       }
 
-      // Optional Boom-Bust Flare Pattern (Warm Amber / Terracotta)
+      // Optional Boom-Bust Flare Pattern (stays strictly inside Band C: y = 158 .. 214)
       const bx = ptPR1.x;
       const by = ptPR1.y;
       const boomBustD = `
         M ${bx.toFixed(1)} ${by.toFixed(1)}
-        C ${(bx + 26).toFixed(1)} ${(by - 4).toFixed(1)}, ${(bx + 42).toFixed(1)} 198, ${(bx + 80).toFixed(1)} 196
-        C ${(bx + 114).toFixed(1)} 194, ${(bx + 128).toFixed(1)} 144, ${(bx + 166).toFixed(1)} 144
-        C ${(bx + 204).toFixed(1)} 144, ${(bx + 216).toFixed(1)} 196, ${(bx + 254).toFixed(1)} 196
-        C ${(bx + 288).toFixed(1)} 196, ${(bx + 304).toFixed(1)} 148, ${(bx + 340).toFixed(1)} 148
-        C ${(bx + 372).toFixed(1)} 148, ${(bx + 392).toFixed(1)} 190, 730 190
+        C ${(bx + 26).toFixed(1)} ${(by - 2).toFixed(1)}, ${(bx + 42).toFixed(1)} 214, ${(bx + 80).toFixed(1)} 212
+        C ${(bx + 114).toFixed(1)} 210, ${(bx + 128).toFixed(1)} 160, ${(bx + 166).toFixed(1)} 160
+        C ${(bx + 204).toFixed(1)} 160, ${(bx + 216).toFixed(1)} 212, ${(bx + 254).toFixed(1)} 212
+        C ${(bx + 288).toFixed(1)} 212, ${(bx + 304).toFixed(1)} 164, ${(bx + 340).toFixed(1)} 164
+        C ${(bx + 372).toFixed(1)} 164, ${(bx + 392).toFixed(1)} 206, 728 206
       `;
 
-      // Callout positioning (kept cleanly below top phase strip and inside viewBox)
-      const pr1MinX = overlay === 'capacity' ? 220 : 98;
-      const pr1BoxX = Math.max(pr1MinX, Math.min(ptPR1.x - 100, 345));
-      const pr1BoxY = Math.max(32, ptPR1.y - 54);
-      const pr2BoxX = Math.max(pr1 !== pr2 ? pr1BoxX + 206 : 98, Math.min(ptPR2.x - 102, 530));
-      const pr2BoxY = Math.max(32, ptPR2.y - 52);
+      // Band B: Collision-Free Milestone Cards (all live strictly in y = 36 .. 70)
+      const pr1W = 152;
+      const pr2W = 164;
+      const goalX = 640;
+      const goalW = 96;
+
+      let pr1BoxX = Math.max(xStart, Math.min(ptPR1.x - pr1W / 2, 304));
+      let pr2BoxX = Math.max(xStart, Math.min(ptPR2.x - pr2W / 2, goalX - pr2W - 10));
+
+      if (pr1 !== pr2 && pr2BoxX < pr1BoxX + pr1W + 10) {
+        const needed = (pr1BoxX + pr1W + 10) - pr2BoxX;
+        const shiftLeft = Math.min(needed / 2, pr1BoxX - xStart);
+        pr1BoxX -= shiftLeft;
+        pr2BoxX = pr1BoxX + pr1W + 10;
+      }
+
+      const pr1PinTopX = Math.max(pr1BoxX + 16, Math.min(pr1BoxX + pr1W - 16, ptPR1.x));
+      const pr2PinTopX = Math.max(pr2BoxX + 16, Math.min(pr2BoxX + pr2W - 16, ptPR2.x));
+
+      function pinPath(dotX, dotY, topX) {
+        const startY = dotY - 8;
+        const topY = 70;
+        if (Math.abs(dotX - topX) < 3) {
+          return `M ${dotX.toFixed(1)} ${startY.toFixed(1)} L ${dotX.toFixed(1)} ${topY}`;
+        }
+        const midY = 82;
+        return `M ${dotX.toFixed(1)} ${startY.toFixed(1)} L ${dotX.toFixed(1)} ${midY} L ${topX.toFixed(1)} ${topY}`;
+      }
+
+      // Band D: Overlay Context Strip (lives cleanly below baseline y = 222)
+      let contextStripSVG = '';
+      if (overlay === 'capacity') {
+        contextStripSVG = `
+          <rect x="${xStart}" y="230" width="${spanW + 4}" height="22" rx="6" fill="#fffbeb" stroke="#ecc88e" stroke-width="1" />
+          <line x1="${xStart + 10}" y1="241" x2="${xStart + 28}" y2="241" stroke="#c26d2d" stroke-width="2.5" stroke-dasharray="5 3" stroke-linecap="round" />
+          <text x="${xStart + 34}" y="244.2" font-size="9.2" font-weight="700" fill="#853d07">Pain &amp; Irritation drops early</text>
+          <rect x="${xStart + 178}" y="236" width="11" height="10" rx="2" fill="#fef3c7" stroke="#c26d2d" stroke-width="1" />
+          <text x="${xStart + 195}" y="244.2" font-size="9.2" font-weight="700" fill="#853d07">Shaded Capacity Gap: <tspan font-weight="600" fill="#b45309">feeling better ≠ fully resilient yet — guided load closes the gap</tspan></text>
+        `;
+      } else if (overlay === 'boombust') {
+        contextStripSVG = `
+          <rect x="${xStart}" y="230" width="${spanW + 4}" height="22" rx="6" fill="#fffbeb" stroke="#ecc88e" stroke-width="1" />
+          <line x1="${xStart + 10}" y1="241" x2="${xStart + 28}" y2="241" stroke="#c26d2d" stroke-width="2.5" stroke-dasharray="5 3" stroke-linecap="round" />
+          <text x="${xStart + 35}" y="244.2" font-size="9.3" font-weight="800" fill="#853d07">Symptom-Only Care (Boom–Bust): <tspan font-weight="600" fill="#b45309">stopping as soon as pain drops often leaves tissue under-loaded and invites flare-ups</tspan></text>
+        `;
+      } else {
+        contextStripSVG = `
+          <rect x="${xStart}" y="230" width="${spanW + 4}" height="22" rx="6" fill="#f7f8f5" stroke="#e2e5df" stroke-width="1" />
+          <circle cx="${xStart + 15}" cy="241" r="4" fill="#0f5c5c" stroke="#e6f2f2" stroke-width="2" />
+          <text x="${xStart + 25}" y="244.2" font-size="9.2" font-weight="700" fill="#1e293b">Start: <tspan font-weight="600" fill="#475569">${fmtDDMMM(dates.start)} — hands-on relief + graded movement builds load tolerance steadily past your clinic visits</tspan></text>
+        `;
+      }
 
       // Compact bar label so 1-week & short plans never overflow the teal pill
       let clinicBarText = '';
@@ -3122,93 +3327,100 @@
         : `Typical Biological Adaptation Window: `;
 
       return `
-        <svg viewBox="0 0 760 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-Layer Guided Recovery Roadmap">
+        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-Layer Guided Recovery Roadmap">
           <defs>
             <linearGradient id="${prefix}-shade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0f5c5c" stop-opacity="0.16" />
+              <stop offset="0%" stop-color="#0f5c5c" stop-opacity="0.15" />
               <stop offset="100%" stop-color="#0f5c5c" stop-opacity="0.02" />
             </linearGradient>
           </defs>
 
-          ${capacityBandsSVG}
+          <!-- Band A & Background Phase Tints -->
+          ${phaseTintSVG}
+          ${topStripSVG}
 
-          <!-- Subtle Y-Axis Guides -->
-          <line x1="94" y1="76" x2="740" y2="76" stroke="#eff2ed" stroke-width="1" />
-          <line x1="94" y1="142" x2="740" y2="142" stroke="#eff2ed" stroke-width="1" />
-          <line x1="94" y1="210" x2="740" y2="210" stroke="#cdd3ca" stroke-width="1.2" />
+          <!-- Band C: Subtle Y-Axis Guides -->
+          <line x1="94" y1="98" x2="738" y2="98" stroke="#eff2ed" stroke-width="1" />
+          <line x1="94" y1="158" x2="738" y2="158" stroke="#eff2ed" stroke-width="1" />
+          <line x1="94" y1="222" x2="738" y2="222" stroke="#cdd3ca" stroke-width="1.2" />
 
           <!-- Left Axis Labels -->
-          <text x="12" y="72" font-size="10" font-weight="700" fill="#2d6a4f">Resilience &amp;</text>
-          <text x="12" y="84" font-size="10" font-weight="700" fill="#2d6a4f">Self-Manage</text>
-          <text x="12" y="140" font-size="10" font-weight="700" fill="#0f5c5c">Load</text>
-          <text x="12" y="152" font-size="10" font-weight="700" fill="#0f5c5c">Tolerance</text>
-          <text x="12" y="198" font-size="10" font-weight="700" fill="#b45309">Relief &amp;</text>
-          <text x="12" y="210" font-size="10" font-weight="700" fill="#b45309">Calming</text>
+          <text x="12" y="95" font-size="10" font-weight="700" fill="#2d6a4f">Resilience &amp;</text>
+          <text x="12" y="107" font-size="10" font-weight="700" fill="#2d6a4f">Self-Manage</text>
+          <text x="12" y="155" font-size="10" font-weight="700" fill="#0f5c5c">Load</text>
+          <text x="12" y="167" font-size="10" font-weight="700" fill="#0f5c5c">Tolerance</text>
+          <text x="12" y="206" font-size="10" font-weight="700" fill="#b45309">Relief &amp;</text>
+          <text x="12" y="218" font-size="10" font-weight="700" fill="#b45309">Calming</text>
 
           <!-- Shaded Supervised Clinic Plan Area -->
           <path d="${shadeD}" fill="url(#${prefix}-shade)" />
-          <line x1="${xClinicEnd.toFixed(1)}" y1="28" x2="${xClinicEnd.toFixed(1)}" y2="210" stroke="#0f5c5c" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.55" />
+          <line x1="${xClinicEnd.toFixed(1)}" y1="74" x2="${xClinicEnd.toFixed(1)}" y2="222" stroke="#0f5c5c" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45" />
 
           <!-- Capacity Gap Shaded Lens & Dropping Pain Curve -->
           ${capacityCurveSVG}
 
           <!-- Full Biological Adaptation Curve (Sage Dashed beyond PR2) -->
-          <path d="${bioCurveD}" fill="none" stroke="#2d6a4f" stroke-width="4" stroke-dasharray="6 5" opacity="0.65" stroke-linecap="round" />
+          <path d="${bioCurveD}" fill="none" stroke="#2d6a4f" stroke-width="4" stroke-dasharray="6 5" opacity="0.68" stroke-linecap="round" />
 
           <!-- Optional Boom-Bust Flare Curve -->
           ${overlay === 'boombust' ? `
-            <path d="${boomBustD}" fill="none" stroke="#c26d2d" stroke-width="2.6" stroke-dasharray="6 4" opacity="0.92" stroke-linecap="round" />
+            <path d="${boomBustD}" fill="none" stroke="#c26d2d" stroke-width="2.8" stroke-dasharray="6 4" opacity="0.95" stroke-linecap="round" />
           ` : ''}
 
           <!-- Supervised Clinic Plan Curve (Solid Deep Teal) -->
           <path d="${clinicCurveD}" fill="none" stroke="#0f5c5c" stroke-width="5.2" stroke-linecap="round" />
           ${dots}
 
-          <!-- Overlay Callouts rendered ON TOP of curves -->
-          ${capacityCalloutSVG}
-          ${overlay === 'boombust' ? `
-            <rect x="${Math.min(bx + 76, 488).toFixed(1)}" y="156" width="236" height="35" rx="8" fill="#fffbeb" stroke="#ecc88e" stroke-width="1.4" />
-            <text x="${Math.min(bx + 194, 606).toFixed(1)}" y="170" text-anchor="middle" font-size="9.5" font-weight="800" fill="#853d07">Symptom-Only Care (Boom–Bust Pattern)</text>
-            <text x="${Math.min(bx + 194, 606).toFixed(1)}" y="183" text-anchor="middle" font-size="8.8" font-weight="600" fill="#b45309">Stopping early as pain drops can invite flare-ups</text>
-          ` : ''}
+          <!-- Start Halo Marker -->
+          <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="7.5" fill="#0f5c5c" opacity="0.18" />
+          <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="4.2" fill="#0f5c5c" stroke="#ffffff" stroke-width="1.8" />
 
-          <!-- PR1 Badge (Midpoint Symptom & Load Check) -->
+          <!-- Band B: Slim Pin Connectors & Collision-Free Milestone Cards -->
           ${pr1 !== pr2 ? `
+            <path d="${pinPath(ptPR1.x, ptPR1.y, pr1PinTopX)}" fill="none" stroke="#c26d2d" stroke-width="1.5" stroke-dasharray="3 2.5" opacity="0.85" />
             <circle cx="${ptPR1.x.toFixed(1)}" cy="${ptPR1.y.toFixed(1)}" r="6.5" fill="#c26d2d" stroke="#ffffff" stroke-width="2.2" />
-            <g transform="translate(${pr1BoxX.toFixed(1)}, ${pr1BoxY.toFixed(1)})">
-              <rect x="0" y="0" width="200" height="36" rx="8" fill="#ffffff" stroke="#c26d2d" stroke-width="1.4" />
-              <text x="100" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">PR1 Wk ${pr1} (${fmtDDMMM(dates.pr1Date)})</text>
-              <text x="100" y="27" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">Midpoint Symptom &amp; Load Check</text>
+            <g transform="translate(${pr1BoxX.toFixed(1)}, 36)">
+              <rect x="0" y="0" width="${pr1W}" height="34" rx="8" fill="#ffffff" stroke="#c26d2d" stroke-width="1.4" />
+              <text x="${pr1W / 2}" y="13.5" text-anchor="middle" font-size="9.3" font-weight="800" fill="#b45309">Check-In 1 (PR1) • Wk ${pr1}</text>
+              <text x="${pr1W / 2}" y="25.5" text-anchor="middle" font-size="8.7" font-weight="600" fill="#475569">${fmtDDMMM(dates.pr1Date)} • Symptom &amp; Load</text>
             </g>
           ` : ''}
 
-          <!-- PR2 / Starter Review Badge -->
+          <path d="${pinPath(ptPR2.x, ptPR2.y, pr2PinTopX)}" fill="none" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="3 2.5" opacity="0.85" />
           <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="6.5" fill="#2d6a4f" stroke="#ffffff" stroke-width="2.2" />
-          <g transform="translate(${pr2BoxX.toFixed(1)}, ${pr2BoxY.toFixed(1)})">
-            <rect x="0" y="0" width="204" height="36" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.4" />
-            <text x="102" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2d6a4f">${starterMode ? `PR1 Review Wk 4 (${fmtDDMMM(dates.pr2Date)})` : `PR2 Wk ${pr2} (${fmtDDMMM(dates.pr2Date)})`}</text>
-            <text x="102" y="27" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">${starterMode ? 'Starter Review: Continue, Taper, or Pause' : 'End-of-Plan Review &amp; Handover'}</text>
+          <g transform="translate(${pr2BoxX.toFixed(1)}, 36)">
+            <rect x="0" y="0" width="${pr2W}" height="34" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.4" />
+            <text x="${pr2W / 2}" y="13.5" text-anchor="middle" font-size="9.3" font-weight="800" fill="#2d6a4f">${starterMode ? 'Starter Review • Wk 4' : `Plan Review (PR2) • Wk ${pr2}`}</text>
+            <text x="${pr2W / 2}" y="25.5" text-anchor="middle" font-size="8.7" font-weight="600" fill="#475569">${fmtDDMMM(dates.pr2Date)} • ${starterMode ? 'Continue, Taper or Pause' : 'Review &amp; Handover'}</text>
           </g>
 
-          <!-- ===============================================================
-               SYNCED DUAL-LAYER HORIZON BARS
-               =============================================================== -->
-          <!-- Top Layer Bar (Deep Teal): Supervised Clinic Plan -->
-          <rect x="${xStart}" y="222" width="${clinicBarW.toFixed(1)}" height="24" rx="7" fill="#0f5c5c" />
-          <text x="${((xStart + xClinicEnd) / 2).toFixed(1)}" y="237.5" text-anchor="middle" font-size="${clinicBarFont}" font-weight="700" fill="#ffffff">
+          <!-- Target Resilience Goal Marker + Pill -->
+          <line x1="${ptGoal.x.toFixed(1)}" y1="68" x2="${ptGoal.x.toFixed(1)}" y2="${(ptGoal.y - 9).toFixed(1)}" stroke="#2d6a4f" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.65" />
+          <g transform="translate(${goalX}, 38)">
+            <rect x="0" y="0" width="${goalW}" height="30" rx="8" fill="#eaf4ee" stroke="#2d6a4f" stroke-width="1.2" />
+            <text x="${goalW / 2}" y="13" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1f4f3a">Target Goal</text>
+            <text x="${goalW / 2}" y="24" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2d6a4f">Resilient ✓</text>
+          </g>
+          <circle cx="${ptGoal.x.toFixed(1)}" cy="${ptGoal.y.toFixed(1)}" r="7" fill="#2d6a4f" stroke="#ffffff" stroke-width="2" />
+          <path d="M ${(ptGoal.x - 3).toFixed(1)} ${ptGoal.y.toFixed(1)} L ${(ptGoal.x - 0.8).toFixed(1)} ${(ptGoal.y + 2.4).toFixed(1)} L ${(ptGoal.x + 3.4).toFixed(1)} ${(ptGoal.y - 2.4).toFixed(1)}" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Band D: Overlay Context Strip (Cleanly below baseline) -->
+          ${contextStripSVG}
+
+          <!-- Band E: Synced Dual-Layer Horizon Bars -->
+          <rect x="${xStart}" y="260" width="${clinicBarW.toFixed(1)}" height="24" rx="7" fill="#0f5c5c" />
+          <text x="${((xStart + xClinicEnd) / 2).toFixed(1)}" y="275.5" text-anchor="middle" font-size="${clinicBarFont}" font-weight="700" fill="#ffffff">
             ${clinicBarText}
           </text>
 
-          <!-- Independent Self-Management Label beside Top Bar -->
-          <rect x="${(xClinicEnd + 6).toFixed(1)}" y="222" width="${Math.max(60, xEnd - xClinicEnd - 6).toFixed(1)}" height="24" rx="7" fill="#eaf4ee" stroke="#b8d8c6" />
-          <text x="${((xClinicEnd + 6 + xEnd) / 2).toFixed(1)}" y="237.5" text-anchor="middle" font-size="10" font-weight="700" fill="#2d6a4f">
+          <rect x="${(xClinicEnd + 6).toFixed(1)}" y="260" width="${Math.max(60, xEnd + 4 - xClinicEnd - 6).toFixed(1)}" height="24" rx="7" fill="#eaf4ee" stroke="#b8d8c6" />
+          <text x="${((xClinicEnd + 6 + xEnd + 4) / 2).toFixed(1)}" y="275.5" text-anchor="middle" font-size="10" font-weight="700" fill="#2d6a4f">
             Independent Self-Management →
           </text>
 
-          <!-- Bottom Horizon Band (Soft Stone / Sage): Biological Adaptation Window -->
-          <rect x="${xStart}" y="254" width="${spanW}" height="28" rx="8" fill="#eff2ed" stroke="#cdd3ca" />
-          <rect x="${xStart}" y="254" width="12" height="28" rx="4" fill="#2d6a4f" />
-          <text x="${xStart + 22}" y="271.5" font-size="10.2" font-weight="700" fill="#1e293b">
+          <rect x="${xStart}" y="292" width="${spanW + 4}" height="28" rx="8" fill="#eff2ed" stroke="#cdd3ca" />
+          <rect x="${xStart}" y="292" width="12" height="28" rx="4" fill="#2d6a4f" />
+          <text x="${xStart + 22}" y="309.5" font-size="10.2" font-weight="700" fill="#1e293b">
             ${escapeHTML(bioBarLead)}<tspan fill="#2d6a4f">${escapeHTML(preset.bioHorizonLabel)}</tspan>
           </text>
         </svg>
@@ -3261,6 +3473,20 @@
     // -------------------------------------------------------------------------
     function onPatientNameInput(val) {
       state.patientName = val;
+      syncPatientPersonalisation();
+    }
+
+    function togglePatientView() {
+      state.patientView = !state.patientView;
+      document.body.classList.toggle('patient-view', state.patientView);
+      const btn = document.getElementById('patient-view-btn');
+      const lbl = document.getElementById('patient-view-label');
+      if (btn) {
+        btn.classList.toggle('active', state.patientView);
+        btn.setAttribute('aria-pressed', String(state.patientView));
+      }
+      if (lbl) lbl.textContent = state.patientView ? 'Clinician View' : 'Patient View';
+      syncPatientPersonalisation();
     }
 
     function onPlanDateChange(val) {
@@ -3423,7 +3649,7 @@
       const preset = getActivePreset();
       const dates = getPlanDates();
       const stage = document.getElementById('rm-modal-stage');
-      document.getElementById('rm-modal-title').textContent = `Guided Recovery Roadmap — ${state.weeks} Week${state.weeks === 1 ? '' : 's'}`;
+      document.getElementById('rm-modal-title').textContent = getRoadmapHeadingText();
       document.getElementById('rm-modal-sub').textContent = `${getPlanHeadingLabel()} • ${fmtDDMMYYYY(dates.start)} – ${fmtDDMMYYYY(dates.end)}`;
       stage.classList.toggle('zoomed', state.roadmapZoomed);
       document.getElementById('rm-zoom-btn').textContent = state.roadmapZoomed ? 'Reset Zoom (1×)' : 'Zoom 1.35×';
@@ -3604,7 +3830,7 @@
       renderMiniCalendar();
 
       // Right Column: Dual-Layer Guided Recovery Roadmap
-      document.getElementById('visual-heading').textContent = `Guided Recovery Roadmap — ${state.weeks} Week${state.weeks === 1 ? '' : 's'}`;
+      syncPatientPersonalisation();
       document.getElementById('visual-visits-chip').textContent = `${p.totalVisits} Visit${p.totalVisits === 1 ? '' : 's'}`;
       document.getElementById('visual-sub').textContent = state.weeks > preset.bioWeeks
         ? `${planLabel} • Extended ${state.weeks}-week supervised plan (baseline adaptation: ${preset.bioHorizonShort})`
@@ -3876,9 +4102,16 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        const anyModalOpen =
+          document.getElementById('explainer-modal').classList.contains('open') ||
+          document.getElementById('roadmap-modal').classList.contains('open') ||
+          document.getElementById('print-modal').classList.contains('open');
         closeExplainerModal();
         closeRoadmapModal();
         closePrintModal();
+        if (!anyModalOpen && state.patientView) {
+          togglePatientView();
+        }
       }
     });
 
