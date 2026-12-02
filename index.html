@@ -278,6 +278,7 @@
     }
 
     @media (max-width: 960px) {
+      .app-header { position: static; }
       .workspace { grid-template-columns: 1fr; }
       .col-right { position: static; }
     }
@@ -425,6 +426,9 @@
       border-color: var(--teal);
       color: #ffffff;
     }
+    .preset-btn:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
     .preset-sub {
       font-size: 10px;
       font-weight: 500;
@@ -443,6 +447,18 @@
       border: 1px solid var(--teal-border);
       padding: 4px 10px;
       border-radius: 999px;
+    }
+
+    .customised-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--amber-tint);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
     }
 
     /* Collapsible Clinical Evidence & NICE Note Drawer (in Left Column) */
@@ -980,6 +996,68 @@
     .switch.on-teal { background: var(--teal); }
     .switch.on-teal::after { transform: translateX(14px); }
 
+    .visual-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .overlay-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .overlay-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .overlay-btn:hover {
+      color: var(--teal);
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .overlay-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .overlay-btn.active.mode-amber {
+      background: var(--terracotta);
+    }
+
+    .btn-expand {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-tint);
+      border: 1px solid var(--teal-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .btn-expand:hover {
+      background: #d4e9e9;
+    }
+
     .svg-frame {
       width: 100%;
       background: #ffffff;
@@ -987,11 +1065,32 @@
       border-radius: var(--radius-md);
       padding: 6px 4px 2px;
       overflow: hidden;
+      position: relative;
+    }
+    .svg-frame.expandable {
+      cursor: zoom-in;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .svg-frame.expandable:hover {
+      border-color: var(--teal-border);
+      box-shadow: 0 2px 10px rgba(15, 92, 92, 0.08);
     }
     .svg-frame svg {
       display: block;
       width: 100%;
       height: auto;
+    }
+
+    .mobile-expand-hint {
+      display: none;
+      margin-top: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal);
+    }
+    @media (max-width: 760px) {
+      .mobile-expand-hint { display: block; }
     }
 
     .bio-caption {
@@ -1257,10 +1356,12 @@
     }
     .inst-btn {
       min-height: 34px;
+      padding: 4px 6px;
       border-radius: 7px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
+      white-space: nowrap;
       transition: all 0.15s;
     }
     .inst-btn.active {
@@ -1518,20 +1619,82 @@
     }
 
     /* =========================================================================
-       TOAST NOTIFICATION (Replaces alert())
+       EXPANDED ROADMAP LIGHTBOX MODAL (MOBILE-FRIENDLY ZOOM & PAN)
+       ========================================================================= */
+    .roadmap-modal-dialog {
+      max-width: 1120px;
+    }
+
+    .roadmap-modal-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .roadmap-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .roadmap-modal-stage {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 8px 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .roadmap-modal-stage svg {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+    }
+
+    .roadmap-modal-stage.zoomed svg {
+      width: 135%;
+      min-width: 960px;
+    }
+
+    .roadmap-pan-hint {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-align: center;
+    }
+    @media (max-width: 780px) {
+      #roadmap-modal { padding: 10px 6px; }
+      .roadmap-modal-body { padding: 12px 12px 16px; }
+      .roadmap-pan-hint { display: block; }
+    }
+
+    /* =========================================================================
+       TOAST NOTIFICATION (Replaces alert(), supports RAM-only Undo)
        ========================================================================= */
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
+      left: auto;
+      max-width: calc(100vw - 32px);
       z-index: 80;
       background: var(--sage);
       color: #ffffff;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
       box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -1540,6 +1703,20 @@
     .toast.show {
       opacity: 1;
       transform: translateY(0);
+      pointer-events: auto;
+    }
+    .toast-undo {
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .toast-undo:hover {
+      background: rgba(255, 255, 255, 0.34);
     }
 
     /* =========================================================================
@@ -1555,7 +1732,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      #app-shell, #explainer-modal, .no-print, #toast {
+      #app-shell, #explainer-modal, #roadmap-modal, .no-print, #toast {
         display: none !important;
       }
       #print-modal {
@@ -1670,7 +1847,7 @@
                 class="text-input"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="e.g. Sarah Jenkins — auto-wipes after print"
+                placeholder="e.g. Sarah Jenkins"
                 oninput="onPatientNameInput(this.value)"
               />
             </div>
@@ -1689,7 +1866,10 @@
         <!-- 2. Collapsible Condition Presets + Clinical Evidence Drawer -->
         <div class="card">
           <div class="card-head" style="margin-bottom:8px;">
-            <p class="kicker">2. Condition Presets</p>
+            <span style="display:inline-flex; align-items:center; gap:7px; flex-wrap:wrap;">
+              <p class="kicker">2. Condition Presets</p>
+              <span id="preset-customised-badge" class="customised-badge" style="display:none;">Customised</span>
+            </span>
             <button type="button" id="toggle-presets-btn" class="btn-chip" onclick="togglePresetsPanel()">Hide Presets</button>
           </div>
 
@@ -1932,13 +2112,27 @@
               <p id="visual-sub" class="card-sub">Supervised clinic plan inside your longer biological adaptation window</p>
             </div>
 
-            <div class="toggle-pill" role="switch" aria-checked="false" tabindex="0" onclick="toggleBoomBust()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBoomBust();}">
-              <span class="toggle-text">Show Symptom-Only Care (Boom–Bust Flare Pattern)</span>
-              <span id="boombust-switch" class="switch"></span>
+            <div class="visual-controls">
+              <div class="overlay-seg" role="radiogroup" aria-label="Roadmap clinical overlay">
+                <button type="button" class="overlay-btn active" data-overlay="standard" role="radio" aria-checked="true" onclick="setRoadmapOverlay('standard')">Standard</button>
+                <button type="button" class="overlay-btn" data-overlay="capacity" role="radio" aria-checked="false" onclick="setRoadmapOverlay('capacity')">Capacity Gap &amp; Phases</button>
+                <button type="button" class="overlay-btn mode-amber" data-overlay="boombust" role="radio" aria-checked="false" onclick="setRoadmapOverlay('boombust')">Boom–Bust</button>
+              </div>
+
+              <button type="button" class="btn-expand" onclick="openRoadmapModal()" aria-label="Expand roadmap chart">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9"/>
+                  <polyline points="9 21 3 21 3 15"/>
+                  <line x1="21" y1="3" x2="14" y2="10"/>
+                  <line x1="3" y1="21" x2="10" y2="14"/>
+                </svg>
+                Expand View
+              </button>
             </div>
           </div>
 
-          <div id="roadmap-svg-host" class="svg-frame"></div>
+          <div id="roadmap-svg-host" class="svg-frame expandable" role="button" tabindex="0" aria-label="Open enlarged roadmap view" onclick="openRoadmapModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoadmapModal();}"></div>
+          <p class="mobile-expand-hint">Tap chart or "Expand View" for larger zoomable view</p>
 
           <div id="bio-caption" class="bio-caption"></div>
         </div>
@@ -1969,9 +2163,9 @@
             </div>
           </div>
 
-          <div id="option-grid" class="option-grid">
+          <div id="option-grid" class="option-grid" role="radiogroup" aria-label="Care plan payment options">
             <!-- Card 1: Pay-As-You-Go -->
-            <div id="opt-card-payg" class="opt-card" onclick="selectOption('payg')">
+            <div id="opt-card-payg" class="opt-card" role="radio" aria-checked="false" tabindex="0" onclick="selectOption('payg')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOption('payg');}">
               <div>
                 <div class="opt-top">
                   <span class="opt-kicker">Pay-As-You-Go</span>
@@ -1991,7 +2185,7 @@
             </div>
 
             <!-- Card 2: 6-Session Starter Block (Hidden by default) -->
-            <div id="opt-card-starter" class="opt-card hidden-card" onclick="selectOption('starter')">
+            <div id="opt-card-starter" class="opt-card hidden-card" role="radio" aria-checked="false" tabindex="0" onclick="selectOption('starter')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOption('starter');}">
               <div>
                 <div class="opt-top">
                   <span class="opt-kicker">Starter Block</span>
@@ -2013,7 +2207,7 @@
             </div>
 
             <!-- Card 3: Full Care Plan (Selected by default) -->
-            <div id="opt-card-full" class="opt-card selected" onclick="selectOption('full')">
+            <div id="opt-card-full" class="opt-card selected" role="radio" aria-checked="true" tabindex="0" onclick="selectOption('full')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOption('full');}">
               <div>
                 <div class="opt-top">
                   <span class="opt-kicker">Structured Care Plan</span>
@@ -2037,8 +2231,8 @@
               <div class="inst-wrap" onclick="event.stopPropagation()">
                 <div class="inst-pills" role="group" aria-label="Payment split">
                   <button type="button" class="inst-btn active" data-inst="1" onclick="setInstalments(1)">Upfront</button>
-                  <button type="button" class="inst-btn" data-inst="2" onclick="setInstalments(2)">2× Payments</button>
-                  <button type="button" class="inst-btn" data-inst="4" onclick="setInstalments(4)">4× Payments</button>
+                  <button type="button" class="inst-btn" data-inst="2" onclick="setInstalments(2)">2× Split</button>
+                  <button type="button" class="inst-btn" data-inst="4" onclick="setInstalments(4)">4× Split</button>
                 </div>
                 <p id="opt3-inst-detail" class="inst-detail">Single upfront payment of £0</p>
               </div>
@@ -2070,6 +2264,38 @@
         <div id="exp-svg-box" class="exp-svg-box"></div>
         <p id="exp-copy" class="exp-copy"></p>
         <div id="exp-takeaway" class="exp-takeaway"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       EXPANDED GUIDED RECOVERY ROADMAP MODAL (ZOOM & PAN FOR MOBILE / DESK)
+       ======================================================================= -->
+  <div id="roadmap-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Expanded Guided Recovery Roadmap" onclick="if(event.target===this) closeRoadmapModal()">
+    <div class="modal-dialog roadmap-modal-dialog">
+      <div class="modal-toolbar">
+        <div>
+          <strong id="rm-modal-title" style="font-size:14.5px; color:var(--text-main);">Guided Recovery Roadmap</strong>
+          <div id="rm-modal-sub" style="font-size:11.5px; color:var(--text-soft);"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="rm-zoom-btn" class="btn-chip" onclick="toggleRoadmapZoom()">Zoom 1.35×</button>
+          <button type="button" class="btn-secondary" style="min-height:36px; padding:6px 14px;" onclick="closeRoadmapModal()">Close</button>
+        </div>
+      </div>
+
+      <div class="roadmap-modal-body">
+        <div class="roadmap-modal-bar">
+          <div class="overlay-seg" role="radiogroup" aria-label="Expanded roadmap overlay">
+            <button type="button" class="overlay-btn active" data-overlay="standard" role="radio" aria-checked="true" onclick="setRoadmapOverlay('standard')">Standard</button>
+            <button type="button" class="overlay-btn" data-overlay="capacity" role="radio" aria-checked="false" onclick="setRoadmapOverlay('capacity')">Capacity Gap &amp; Phases</button>
+            <button type="button" class="overlay-btn mode-amber" data-overlay="boombust" role="radio" aria-checked="false" onclick="setRoadmapOverlay('boombust')">Boom–Bust</button>
+          </div>
+          <span class="roadmap-pan-hint">Swipe chart sideways or tap Zoom for detail</span>
+        </div>
+
+        <div id="rm-modal-stage" class="roadmap-modal-stage"></div>
+        <div id="rm-modal-caption" class="bio-caption" style="margin-top:0;"></div>
       </div>
     </div>
   </div>
@@ -2390,11 +2616,8 @@
             <line x1="66" y1="196" x2="684" y2="196" stroke="#94a3b8" stroke-width="1.5" />
             <text x="20" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" transform="rotate(-90 20 114)">Level</text>
 
-            <!-- Shaded Flare-Up Trap Zone between Weeks 2 and 10 -->
-            <path d="M 190 120 C 260 154, 340 168, 430 172 L 430 112 C 340 132, 260 156, 190 170 Z" fill="#fef3c7" opacity="0.85" />
-            <rect x="218" y="128" width="212" height="34" rx="8" fill="#ffffff" stroke="#ecc88e" stroke-width="1.4" />
-            <text x="324" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#853d07">The Flare-Up Trap</text>
-            <text x="324" y="155" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b45309">(Feeling better ≠ Fully resilient yet)</text>
+            <!-- Shaded Flare-Up Trap Zone between Weeks 3 and 11 -->
+            <path d="M 235 164 C 300 148, 370 128, 480 94 L 480 184 C 390 184, 300 178, 235 164 Z" fill="#fef3c7" opacity="0.82" />
 
             <!-- Amber Curve: Pain & Irritation (drops quickly Weeks 2-4) -->
             <path d="M 74 44 C 135 50, 175 148, 250 166 C 340 184, 510 186, 670 186" fill="none" stroke="#c26d2d" stroke-width="4" stroke-linecap="round" />
@@ -2403,6 +2626,11 @@
             <!-- Teal Curve: Tissue Load Capacity (climbs steadily Weeks 4-12+) -->
             <path d="M 74 182 C 160 176, 260 162, 370 128 C 480 94, 570 58, 670 46" fill="none" stroke="#0f5c5c" stroke-width="4" stroke-linecap="round" />
             <text x="530" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f5c5c">Tissue Load Capacity (builds steadily)</text>
+
+            <!-- Callout Box rendered on top of curves in open gap -->
+            <rect x="336" y="136" width="218" height="36" rx="8" fill="#ffffff" stroke="#ecc88e" stroke-width="1.5" />
+            <text x="445" y="151" text-anchor="middle" font-size="10.5" font-weight="800" fill="#853d07">The Flare-Up Trap</text>
+            <text x="445" y="164" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b45309">(Feeling better ≠ Fully resilient yet)</text>
 
             <!-- X-axis labels -->
             <text x="74" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Start</text>
@@ -2544,7 +2772,9 @@
       prefDays: [],
       prefTimes: [],
       blockedDates: [],
-      showBoomBust: false,
+      roadmapOverlay: 'standard', // 'standard' | 'capacity' | 'boombust'
+      roadmapModalOpen: false,
+      roadmapZoomed: false,
       showStarter: false,
       selectedOption: 'full', // 'payg' | 'starter' | 'full'
       instalments: 1,         // 1 | 2 | 4
@@ -2552,12 +2782,41 @@
     };
 
     let toastTimer = null;
-    function showToast(msg) {
+    let lastWipedSnapshot = null;
+    let undoExpireTimer = null;
+
+    function showToast(msg, opts = {}) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
+      el.innerHTML = '';
+      const span = document.createElement('span');
+      span.textContent = msg;
+      el.appendChild(span);
+
+      if (opts.undo) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toast-undo';
+        btn.textContent = 'Undo';
+        btn.onclick = undoLastWipe;
+        el.appendChild(btn);
+      }
+
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      toastTimer = setTimeout(() => el.classList.remove('show'), opts.duration || 3200);
+    }
+
+    function undoLastWipe() {
+      if (!lastWipedSnapshot) return;
+      state.patientName = lastWipedSnapshot.patientName;
+      state.planDate = lastWipedSnapshot.planDate;
+      state.blockedDates = [...lastWipedSnapshot.blockedDates];
+      state.prefDays = [...lastWipedSnapshot.prefDays];
+      state.prefTimes = [...lastWipedSnapshot.prefTimes];
+      lastWipedSnapshot = null;
+      clearTimeout(undoExpireTimer);
+      render();
+      showToast('Patient details restored (RAM-only).');
     }
 
     // -------------------------------------------------------------------------
@@ -2610,14 +2869,26 @@
       return PRESETS.find(p => p.id === state.presetId) || PRESETS[0];
     }
 
+    function isPresetModified() {
+      const pr = getActivePreset();
+      if (state.weeks !== pr.weeks || state.orthotics !== pr.orthotics) return true;
+      return Object.keys(MODALITIES).some(k => state.counts[k] !== pr.counts[k]);
+    }
+
+    function getPlanHeadingLabel() {
+      const pr = getActivePreset();
+      return isPresetModified() ? `${pr.label} (Customised)` : pr.label;
+    }
+
     // -------------------------------------------------------------------------
     // DATE WINDOW & WEEKLY SCHEDULE DISTRIBUTION
     // -------------------------------------------------------------------------
-    function getPlanDates() {
+    function getPlanDates(overrideWeeks) {
+      const wks = overrideWeeks || state.weeks;
       const start = parseISO(state.startDate);
-      const end = addDays(start, state.weeks * 7 - 1);
-      const pr1Week = Math.max(1, Math.floor(state.weeks / 2));
-      const pr2Week = state.weeks;
+      const end = addDays(start, wks * 7 - 1);
+      const pr1Week = Math.max(1, Math.floor(wks / 2));
+      const pr2Week = wks;
       const pr1Date = addDays(start, (pr1Week - 1) * 7);
       const pr2Date = addDays(start, (pr2Week - 1) * 7);
       return {
@@ -2662,13 +2933,16 @@
     // -------------------------------------------------------------------------
     // DUAL-LAYER BIOLOGICAL GUIDED RECOVERY ROADMAP SVG
     // -------------------------------------------------------------------------
-    function generateDualLayerSVG(prefix) {
+    function generateDualLayerSVG(prefix, opts = {}) {
       const preset = getActivePreset();
-      const dates = getPlanDates();
-      const weeks = state.weeks;
-      const pr1 = dates.pr1Week;
+      const starterMode = Boolean(opts.starterMode);
+      const weeks = starterMode ? 4 : state.weeks;
+      const dates = getPlanDates(weeks);
+      const pr1 = starterMode ? 4 : dates.pr1Week;
       const pr2 = dates.pr2Week;
       const p = calcPricing();
+      const totalVisits = starterMode ? 6 : p.totalVisits;
+      const overlay = state.roadmapOverlay;
 
       // Ensure biological horizon visually extends beyond the supervised clinic plan
       const bioTotalWeeks = Math.max(preset.bioWeeks, Math.round(weeks * 1.45));
@@ -2678,6 +2952,7 @@
 
       const clinicFrac = Math.min(0.72, Math.max(0.38, weeks / bioTotalWeeks));
       const xClinicEnd = xStart + clinicFrac * spanW;
+      const clinicBarW = xClinicEnd - xStart;
 
       function ptAt(frac) {
         const x = xStart + frac * spanW;
@@ -2685,7 +2960,17 @@
         const s0 = 1 / (1 + Math.exp(-4.6 * (0 - 0.42)));
         const s1 = 1 / (1 + Math.exp(-4.6 * (1 - 0.42)));
         const norm = (s - s0) / (s1 - s0);
-        const y = 186 - norm * 124;
+        const y = 194 - norm * 124;
+        return { x, y };
+      }
+
+      function painPtAt(frac) {
+        const x = xStart + frac * spanW;
+        const raw = 1 / (1 + Math.exp(9.2 * (frac - 0.19)));
+        const r0 = 1 / (1 + Math.exp(9.2 * (0 - 0.19)));
+        const r1 = 1 / (1 + Math.exp(9.2 * (1 - 0.19)));
+        const norm = (raw - r1) / (r0 - r1);
+        const y = 194 - norm * 116;
         return { x, y };
       }
 
@@ -2709,18 +2994,86 @@
       }
 
       // Shaded supervised clinic window
-      let shadeD = `M ${xStart} 202`;
+      let shadeD = `M ${xStart} 210`;
       for (let i = 0; i <= 24; i++) {
         const pt = ptAt((i / 24) * clinicFrac);
         shadeD += ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
       }
-      shadeD += ` L ${xClinicEnd.toFixed(1)} 202 Z`;
+      shadeD += ` L ${xClinicEnd.toFixed(1)} 210 Z`;
+
+      // Capacity Gap & Healing Phases overlay geometry
+      let capacityBandsSVG = '';
+      let capacityCurveSVG = '';
+      let capacityCalloutSVG = '';
+      if (overlay === 'capacity') {
+        const p1EndFrac = Math.max(0.20, Math.min(0.26, 2.5 / bioTotalWeeks));
+        const p2EndFrac = Math.max(p1EndFrac + 0.27, Math.min(0.56, 6.5 / bioTotalWeeks));
+        const xP1 = xStart + p1EndFrac * spanW;
+        const xP2 = xStart + p2EndFrac * spanW;
+
+        capacityBandsSVG = `
+          <!-- 3 Healing Phase Vertical Tint Bands -->
+          <rect x="${xStart}" y="28" width="${(xP1 - xStart).toFixed(1)}" height="182" fill="#fef3c7" opacity="0.28" />
+          <rect x="${xP1.toFixed(1)}" y="28" width="${(xP2 - xP1).toFixed(1)}" height="182" fill="#e6f2f2" opacity="0.34" />
+          <rect x="${xP2.toFixed(1)}" y="28" width="${(xEnd - xP2).toFixed(1)}" height="182" fill="#eaf4ee" opacity="0.34" />
+          <line x1="${xP1.toFixed(1)}" y1="28" x2="${xP1.toFixed(1)}" y2="210" stroke="#ecc88e" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="${xP2.toFixed(1)}" y1="28" x2="${xP2.toFixed(1)}" y2="210" stroke="#b6d6d6" stroke-width="1" stroke-dasharray="3 3" />
+
+          <!-- Top Healing Phase Header Strip -->
+          <rect x="${xStart}" y="6" width="${(xP1 - xStart - 3).toFixed(1)}" height="20" rx="6" fill="#fef3c7" stroke="#ecc88e" stroke-width="1" />
+          <text x="${((xStart + xP1 - 3) / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#853d07">1. Calm &amp; Settle</text>
+
+          <rect x="${(xP1 + 1).toFixed(1)}" y="6" width="${(xP2 - xP1 - 4).toFixed(1)}" height="20" rx="6" fill="#e6f2f2" stroke="#b6d6d6" stroke-width="1" />
+          <text x="${((xP1 + xP2 - 2) / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f5c5c">2. Rebuild &amp; Move</text>
+
+          <rect x="${(xP2 + 1).toFixed(1)}" y="6" width="${(xEnd - xP2 - 1).toFixed(1)}" height="20" rx="6" fill="#eaf4ee" stroke="#b8d8c6" stroke-width="1" />
+          <text x="${((xP2 + xEnd) / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#2d6a4f">3. Strengthen &amp; Bulletproof</text>
+        `;
+
+        // Dropping Pain & Irritation curve + shaded Capacity Gap lens
+        let painD = '';
+        for (let i = 0; i <= 50; i++) {
+          const pt = painPtAt(i / 50);
+          painD += (i === 0 ? `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}` : ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
+        }
+
+        const gapStart = 0.27;
+        const gapEnd = 0.80;
+        let gapD = '';
+        for (let i = 0; i <= 24; i++) {
+          const f = gapStart + (i / 24) * (gapEnd - gapStart);
+          const pt = ptAt(f);
+          gapD += (i === 0 ? `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}` : ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
+        }
+        for (let i = 24; i >= 0; i--) {
+          const f = gapStart + (i / 24) * (gapEnd - gapStart);
+          const pt = painPtAt(f);
+          gapD += ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
+        }
+        gapD += ' Z';
+
+        capacityCurveSVG = `
+          <path d="${gapD}" fill="#fef3c7" opacity="0.62" />
+          <path d="${painD}" fill="none" stroke="#c26d2d" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" />
+        `;
+
+        capacityCalloutSVG = `
+          <!-- Pain Curve Label -->
+          <rect x="102" y="42" width="112" height="20" rx="6" fill="#fffbeb" stroke="#ecc88e" stroke-width="1.1" />
+          <text x="158" y="55" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">Pain &amp; Irritation ↓</text>
+
+          <!-- Capacity Gap Callout (rendered above curves) -->
+          <rect x="386" y="146" width="212" height="34" rx="8" fill="#ffffff" stroke="#ecc88e" stroke-width="1.4" />
+          <text x="492" y="160" text-anchor="middle" font-size="9.5" font-weight="800" fill="#853d07">The Capacity Gap</text>
+          <text x="492" y="173" text-anchor="middle" font-size="8.8" font-weight="600" fill="#b45309">Feeling better ≠ fully resilient yet</text>
+        `;
+      }
 
       const ptPR1 = ptAt(weekFrac(pr1));
       const ptPR2 = ptAt(weekFrac(pr2));
 
       // Session dots along supervised curve
-      const dotCount = Math.min(p.totalVisits, 20);
+      const dotCount = Math.min(totalVisits, 20);
       let dots = '';
       for (let i = 0; i < dotCount; i++) {
         const f = dotCount === 1 ? clinicFrac * 0.5 : (i / (dotCount - 1)) * clinicFrac;
@@ -2733,21 +3086,43 @@
       const by = ptPR1.y;
       const boomBustD = `
         M ${bx.toFixed(1)} ${by.toFixed(1)}
-        C ${(bx + 26).toFixed(1)} ${(by - 4).toFixed(1)}, ${(bx + 42).toFixed(1)} 192, ${(bx + 80).toFixed(1)} 190
-        C ${(bx + 114).toFixed(1)} 188, ${(bx + 128).toFixed(1)} 136, ${(bx + 166).toFixed(1)} 136
-        C ${(bx + 204).toFixed(1)} 136, ${(bx + 216).toFixed(1)} 190, ${(bx + 254).toFixed(1)} 190
-        C ${(bx + 288).toFixed(1)} 190, ${(bx + 304).toFixed(1)} 142, ${(bx + 340).toFixed(1)} 142
-        C ${(bx + 372).toFixed(1)} 142, ${(bx + 392).toFixed(1)} 184, 730 184
+        C ${(bx + 26).toFixed(1)} ${(by - 4).toFixed(1)}, ${(bx + 42).toFixed(1)} 198, ${(bx + 80).toFixed(1)} 196
+        C ${(bx + 114).toFixed(1)} 194, ${(bx + 128).toFixed(1)} 144, ${(bx + 166).toFixed(1)} 144
+        C ${(bx + 204).toFixed(1)} 144, ${(bx + 216).toFixed(1)} 196, ${(bx + 254).toFixed(1)} 196
+        C ${(bx + 288).toFixed(1)} 196, ${(bx + 304).toFixed(1)} 148, ${(bx + 340).toFixed(1)} 148
+        C ${(bx + 372).toFixed(1)} 148, ${(bx + 392).toFixed(1)} 190, 730 190
       `;
 
-      // Callout positioning (kept cleanly inside viewBox)
-      const pr1BoxX = Math.max(98, Math.min(ptPR1.x - 102, 360));
-      const pr1BoxY = Math.max(36, ptPR1.y - 54);
-      const pr2BoxX = Math.max(pr1BoxX + (pr1 !== pr2 ? 208 : 0), Math.min(ptPR2.x - 98, 534));
-      const pr2BoxY = Math.max(36, ptPR2.y - 54);
+      // Callout positioning (kept cleanly below top phase strip and inside viewBox)
+      const pr1MinX = overlay === 'capacity' ? 220 : 98;
+      const pr1BoxX = Math.max(pr1MinX, Math.min(ptPR1.x - 100, 345));
+      const pr1BoxY = Math.max(32, ptPR1.y - 54);
+      const pr2BoxX = Math.max(pr1 !== pr2 ? pr1BoxX + 206 : 98, Math.min(ptPR2.x - 102, 530));
+      const pr2BoxY = Math.max(32, ptPR2.y - 52);
+
+      // Compact bar label so 1-week & short plans never overflow the teal pill
+      let clinicBarText = '';
+      let clinicBarFont = '10.2';
+      if (starterMode) {
+        clinicBarText = `Starter Trial: Wks 1–4 (${fmtDDMMM(dates.start)}–${fmtDDMMM(dates.end)})`;
+        clinicBarFont = '9.8';
+      } else if (weeks === 1) {
+        clinicBarText = `Clinic Plan: Wk 1 (${fmtDDMMM(dates.start)}–${fmtDDMMM(dates.end)})`;
+        clinicBarFont = '9.8';
+      } else if (clinicBarW < 305) {
+        clinicBarText = `Clinic Plan: Wks 1–${weeks} (${fmtDDMMM(dates.start)}–${fmtDDMMM(dates.end)})`;
+        clinicBarFont = '9.6';
+      } else {
+        clinicBarText = `Supervised Clinic Plan: Wks 1–${weeks} (${fmtDDMMM(dates.start)} – ${fmtDDMMM(dates.end)})`;
+      }
+
+      // Honest biological horizon bar text when supervised duration exceeds baseline window
+      const bioBarLead = weeks > preset.bioWeeks
+        ? `Extended Supervised Plan (${weeks} wks) • Baseline Adaptation: `
+        : `Typical Biological Adaptation Window: `;
 
       return `
-        <svg viewBox="0 0 760 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-Layer Guided Recovery Roadmap">
+        <svg viewBox="0 0 760 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-Layer Guided Recovery Roadmap">
           <defs>
             <linearGradient id="${prefix}-shade" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#0f5c5c" stop-opacity="0.16" />
@@ -2755,37 +3130,47 @@
             </linearGradient>
           </defs>
 
+          ${capacityBandsSVG}
+
           <!-- Subtle Y-Axis Guides -->
-          <line x1="94" y1="68" x2="740" y2="68" stroke="#eff2ed" stroke-width="1" />
-          <line x1="94" y1="134" x2="740" y2="134" stroke="#eff2ed" stroke-width="1" />
-          <line x1="94" y1="202" x2="740" y2="202" stroke="#cdd3ca" stroke-width="1.2" />
+          <line x1="94" y1="76" x2="740" y2="76" stroke="#eff2ed" stroke-width="1" />
+          <line x1="94" y1="142" x2="740" y2="142" stroke="#eff2ed" stroke-width="1" />
+          <line x1="94" y1="210" x2="740" y2="210" stroke="#cdd3ca" stroke-width="1.2" />
 
           <!-- Left Axis Labels -->
-          <text x="12" y="64" font-size="10" font-weight="700" fill="#2d6a4f">Resilience &amp;</text>
-          <text x="12" y="76" font-size="10" font-weight="700" fill="#2d6a4f">Self-Manage</text>
-          <text x="12" y="132" font-size="10" font-weight="700" fill="#0f5c5c">Load</text>
-          <text x="12" y="144" font-size="10" font-weight="700" fill="#0f5c5c">Tolerance</text>
-          <text x="12" y="190" font-size="10" font-weight="700" fill="#b45309">Relief &amp;</text>
-          <text x="12" y="202" font-size="10" font-weight="700" fill="#b45309">Calming</text>
+          <text x="12" y="72" font-size="10" font-weight="700" fill="#2d6a4f">Resilience &amp;</text>
+          <text x="12" y="84" font-size="10" font-weight="700" fill="#2d6a4f">Self-Manage</text>
+          <text x="12" y="140" font-size="10" font-weight="700" fill="#0f5c5c">Load</text>
+          <text x="12" y="152" font-size="10" font-weight="700" fill="#0f5c5c">Tolerance</text>
+          <text x="12" y="198" font-size="10" font-weight="700" fill="#b45309">Relief &amp;</text>
+          <text x="12" y="210" font-size="10" font-weight="700" fill="#b45309">Calming</text>
 
           <!-- Shaded Supervised Clinic Plan Area -->
           <path d="${shadeD}" fill="url(#${prefix}-shade)" />
-          <line x1="${xClinicEnd.toFixed(1)}" y1="26" x2="${xClinicEnd.toFixed(1)}" y2="202" stroke="#0f5c5c" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.55" />
+          <line x1="${xClinicEnd.toFixed(1)}" y1="28" x2="${xClinicEnd.toFixed(1)}" y2="210" stroke="#0f5c5c" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.55" />
+
+          <!-- Capacity Gap Shaded Lens & Dropping Pain Curve -->
+          ${capacityCurveSVG}
 
           <!-- Full Biological Adaptation Curve (Sage Dashed beyond PR2) -->
           <path d="${bioCurveD}" fill="none" stroke="#2d6a4f" stroke-width="4" stroke-dasharray="6 5" opacity="0.65" stroke-linecap="round" />
 
-          <!-- Optional Boom-Bust Flare Pattern -->
-          ${state.showBoomBust ? `
-            <path d="${boomBustD}" fill="none" stroke="#c26d2d" stroke-width="2.6" stroke-dasharray="6 4" opacity="0.9" stroke-linecap="round" />
-            <rect x="${Math.min(bx + 78, 456).toFixed(1)}" y="148" width="234" height="34" rx="8" fill="#fef3c7" stroke="#ecc88e" />
-            <text x="${Math.min(bx + 195, 573).toFixed(1)}" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#853d07">Symptom-Only Care (Boom–Bust Pattern)</text>
-            <text x="${Math.min(bx + 195, 573).toFixed(1)}" y="175" text-anchor="middle" font-size="9" font-weight="600" fill="#b45309">Stopping early as pain drops can invite flare-ups</text>
+          <!-- Optional Boom-Bust Flare Curve -->
+          ${overlay === 'boombust' ? `
+            <path d="${boomBustD}" fill="none" stroke="#c26d2d" stroke-width="2.6" stroke-dasharray="6 4" opacity="0.92" stroke-linecap="round" />
           ` : ''}
 
           <!-- Supervised Clinic Plan Curve (Solid Deep Teal) -->
           <path d="${clinicCurveD}" fill="none" stroke="#0f5c5c" stroke-width="5.2" stroke-linecap="round" />
           ${dots}
+
+          <!-- Overlay Callouts rendered ON TOP of curves -->
+          ${capacityCalloutSVG}
+          ${overlay === 'boombust' ? `
+            <rect x="${Math.min(bx + 76, 488).toFixed(1)}" y="156" width="236" height="35" rx="8" fill="#fffbeb" stroke="#ecc88e" stroke-width="1.4" />
+            <text x="${Math.min(bx + 194, 606).toFixed(1)}" y="170" text-anchor="middle" font-size="9.5" font-weight="800" fill="#853d07">Symptom-Only Care (Boom–Bust Pattern)</text>
+            <text x="${Math.min(bx + 194, 606).toFixed(1)}" y="183" text-anchor="middle" font-size="8.8" font-weight="600" fill="#b45309">Stopping early as pain drops can invite flare-ups</text>
+          ` : ''}
 
           <!-- PR1 Badge (Midpoint Symptom & Load Check) -->
           ${pr1 !== pr2 ? `
@@ -2797,34 +3182,34 @@
             </g>
           ` : ''}
 
-          <!-- PR2 Badge (End-of-Plan Review & Handover) -->
+          <!-- PR2 / Starter Review Badge -->
           <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="6.5" fill="#2d6a4f" stroke="#ffffff" stroke-width="2.2" />
           <g transform="translate(${pr2BoxX.toFixed(1)}, ${pr2BoxY.toFixed(1)})">
             <rect x="0" y="0" width="204" height="36" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.4" />
-            <text x="102" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2d6a4f">PR2 Wk ${pr2} (${fmtDDMMM(dates.pr2Date)})</text>
-            <text x="102" y="27" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">End-of-Plan Review &amp; Handover</text>
+            <text x="102" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2d6a4f">${starterMode ? `PR1 Review Wk 4 (${fmtDDMMM(dates.pr2Date)})` : `PR2 Wk ${pr2} (${fmtDDMMM(dates.pr2Date)})`}</text>
+            <text x="102" y="27" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">${starterMode ? 'Starter Review: Continue, Taper, or Pause' : 'End-of-Plan Review &amp; Handover'}</text>
           </g>
 
           <!-- ===============================================================
                SYNCED DUAL-LAYER HORIZON BARS
                =============================================================== -->
           <!-- Top Layer Bar (Deep Teal): Supervised Clinic Plan -->
-          <rect x="${xStart}" y="214" width="${(xClinicEnd - xStart).toFixed(1)}" height="24" rx="7" fill="#0f5c5c" />
-          <text x="${((xStart + xClinicEnd) / 2).toFixed(1)}" y="229.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">
-            Supervised Clinic Plan: Wks 1–${weeks} (${fmtDDMMM(dates.start)} – ${fmtDDMMM(dates.end)})
+          <rect x="${xStart}" y="222" width="${clinicBarW.toFixed(1)}" height="24" rx="7" fill="#0f5c5c" />
+          <text x="${((xStart + xClinicEnd) / 2).toFixed(1)}" y="237.5" text-anchor="middle" font-size="${clinicBarFont}" font-weight="700" fill="#ffffff">
+            ${clinicBarText}
           </text>
 
           <!-- Independent Self-Management Label beside Top Bar -->
-          <rect x="${(xClinicEnd + 6).toFixed(1)}" y="214" width="${Math.max(60, xEnd - xClinicEnd - 6).toFixed(1)}" height="24" rx="7" fill="#eaf4ee" stroke="#b8d8c6" />
-          <text x="${((xClinicEnd + 6 + xEnd) / 2).toFixed(1)}" y="229.5" text-anchor="middle" font-size="10" font-weight="700" fill="#2d6a4f">
+          <rect x="${(xClinicEnd + 6).toFixed(1)}" y="222" width="${Math.max(60, xEnd - xClinicEnd - 6).toFixed(1)}" height="24" rx="7" fill="#eaf4ee" stroke="#b8d8c6" />
+          <text x="${((xClinicEnd + 6 + xEnd) / 2).toFixed(1)}" y="237.5" text-anchor="middle" font-size="10" font-weight="700" fill="#2d6a4f">
             Independent Self-Management →
           </text>
 
           <!-- Bottom Horizon Band (Soft Stone / Sage): Biological Adaptation Window -->
-          <rect x="${xStart}" y="246" width="${spanW}" height="28" rx="8" fill="#eff2ed" stroke="#cdd3ca" />
-          <rect x="${xStart}" y="246" width="12" height="28" rx="4" fill="#2d6a4f" />
-          <text x="${xStart + 22}" y="263.5" font-size="10.5" font-weight="700" fill="#1e293b">
-            Typical Biological Adaptation Window: <tspan fill="#2d6a4f">${escapeHTML(preset.bioHorizonLabel)}</tspan>
+          <rect x="${xStart}" y="254" width="${spanW}" height="28" rx="8" fill="#eff2ed" stroke="#cdd3ca" />
+          <rect x="${xStart}" y="254" width="12" height="28" rx="4" fill="#2d6a4f" />
+          <text x="${xStart + 22}" y="271.5" font-size="10.2" font-weight="700" fill="#1e293b">
+            ${escapeHTML(bioBarLead)}<tspan fill="#2d6a4f">${escapeHTML(preset.bioHorizonLabel)}</tspan>
           </text>
         </svg>
       `;
@@ -2883,6 +3268,28 @@
     }
 
     function clearPatientDetails(fromAfterPrint) {
+      const hadDetails = Boolean(
+        state.patientName.trim() ||
+        state.blockedDates.length ||
+        state.prefDays.length ||
+        state.prefTimes.length
+      );
+
+      clearTimeout(undoExpireTimer);
+      if (fromAfterPrint && hadDetails) {
+        // Hold brief 8-second RAM-only undo buffer in case print dialog was cancelled
+        lastWipedSnapshot = {
+          patientName: state.patientName,
+          planDate: state.planDate,
+          blockedDates: [...state.blockedDates],
+          prefDays: [...state.prefDays],
+          prefTimes: [...state.prefTimes]
+        };
+        undoExpireTimer = setTimeout(() => { lastWipedSnapshot = null; }, 8000);
+      } else {
+        lastWipedSnapshot = null;
+      }
+
       state.patientName = '';
       state.planDate = toISODate(new Date());
       state.blockedDates = [];
@@ -2896,10 +3303,14 @@
 
       closePrintModal();
       render();
-      showToast('Patient details cleared — ready for next consultation.');
+      if (fromAfterPrint && hadDetails) {
+        showToast('Patient details cleared after print. Cancelled by mistake?', { undo: true, duration: 8000 });
+      } else {
+        showToast('Patient details cleared — ready for next consultation.');
+      }
     }
 
-    // Automatic wipe immediately after printing / saving PDF
+    // Automatic wipe immediately after printing / saving PDF (with 8s RAM-only Undo)
     window.addEventListener('afterprint', () => {
       clearPatientDetails(true);
     });
@@ -2986,9 +3397,38 @@
       render();
     }
 
-    function toggleBoomBust() {
-      state.showBoomBust = !state.showBoomBust;
+    function setRoadmapOverlay(mode) {
+      state.roadmapOverlay = mode;
       render();
+    }
+
+    function openRoadmapModal() {
+      state.roadmapModalOpen = true;
+      syncRoadmapModal();
+      document.getElementById('roadmap-modal').classList.add('open');
+    }
+
+    function closeRoadmapModal() {
+      state.roadmapModalOpen = false;
+      document.getElementById('roadmap-modal').classList.remove('open');
+    }
+
+    function toggleRoadmapZoom() {
+      state.roadmapZoomed = !state.roadmapZoomed;
+      syncRoadmapModal();
+    }
+
+    function syncRoadmapModal() {
+      if (!state.roadmapModalOpen) return;
+      const preset = getActivePreset();
+      const dates = getPlanDates();
+      const stage = document.getElementById('rm-modal-stage');
+      document.getElementById('rm-modal-title').textContent = `Guided Recovery Roadmap — ${state.weeks} Week${state.weeks === 1 ? '' : 's'}`;
+      document.getElementById('rm-modal-sub').textContent = `${getPlanHeadingLabel()} • ${fmtDDMMYYYY(dates.start)} – ${fmtDDMMYYYY(dates.end)}`;
+      stage.classList.toggle('zoomed', state.roadmapZoomed);
+      document.getElementById('rm-zoom-btn').textContent = state.roadmapZoomed ? 'Reset Zoom (1×)' : 'Zoom 1.35×';
+      stage.innerHTML = generateDualLayerSVG('modal');
+      document.getElementById('rm-modal-caption').innerHTML = document.getElementById('bio-caption').innerHTML;
     }
 
     function toggleStarterBlock() {
@@ -3017,6 +3457,8 @@
       const p = calcPricing();
       const dates = getPlanDates();
       const preset = getActivePreset();
+      const modified = isPresetModified();
+      const planLabel = getPlanHeadingLabel();
       const pr1 = dates.pr1Week;
       const pr2 = dates.pr2Week;
 
@@ -3025,10 +3467,11 @@
       document.getElementById('plan-date-input').value = state.planDate;
 
       // Presets panel
+      document.getElementById('preset-customised-badge').style.display = modified ? 'inline-flex' : 'none';
       document.getElementById('toggle-presets-btn').textContent = state.presetsHidden ? 'Show Presets' : 'Hide Presets';
       document.getElementById('preset-panel').classList.toggle('hidden', state.presetsHidden);
       document.getElementById('preset-collapsed-pill').style.display = state.presetsHidden ? 'block' : 'none';
-      document.getElementById('active-preset-chip').textContent = `Active: ${preset.label}`;
+      document.getElementById('active-preset-chip').textContent = `Active: ${planLabel}`;
 
       document.getElementById('preset-buttons').innerHTML = PRESETS.map(pr => `
         <button type="button" class="preset-btn ${state.presetId === pr.id ? 'active' : ''}" onclick="applyPreset('${pr.id}')">
@@ -3042,10 +3485,13 @@
       drawer.classList.toggle('open', state.evidenceOpen);
       drawer.querySelector('.evidence-trigger').setAttribute('aria-expanded', String(state.evidenceOpen));
       const evBadge = document.getElementById('ev-badge');
-      evBadge.textContent = preset.evBadge;
-      evBadge.className = 'ev-badge ' + preset.evClass;
+      evBadge.textContent = modified ? `${preset.evBadge} • Customised` : preset.evBadge;
+      evBadge.className = 'ev-badge ' + (modified ? 'amber' : preset.evClass);
 
       let evHTML = `<strong>${preset.label}:</strong> ${preset.citation}`;
+      if (modified) {
+        evHTML += `<div class="lbp-amber-note"><strong>Customised Plan:</strong> Session counts, duration, or orthotics have been tailored from the base preset to match this patient's presentation.</div>`;
+      }
       if (state.presetId === 'lbp' && (state.counts.decompression > 0 || state.orthotics !== 'none')) {
         evHTML += `<div class="lbp-amber-note"><strong>Note:</strong> NICE NG59 does not recommend traction or foot orthotics as routine LBP care; included here as an optional clinician-selected modality to be reviewed objectively at PR1.</div>`;
       }
@@ -3099,7 +3545,16 @@
       // Smart Pricing-Cliff Nudges
       const nudges = [];
       const primaryA = getPrimaryModality('A');
-      if (p.poolACount === 14 || p.poolACount === 15) {
+      if (p.poolACount === 5) {
+        nudges.push(`
+          <div class="nudge-card">
+            <div class="nudge-text">
+              <strong>Tier-1 Nudge (Pool A):</strong> 6 Core sessions (£360) is only <strong>£10 more</strong> than 5 (£350) — unlocking £60/ea across all 6 visits.
+            </div>
+            <button type="button" class="btn-nudge" onclick="stepMod('${primaryA}', 1)">+Top up to 6</button>
+          </div>
+        `);
+      } else if (p.poolACount === 14 || p.poolACount === 15) {
         const add = 16 - p.poolACount;
         const cheaperBy = p.poolAPkg - 800;
         nudges.push(`
@@ -3151,17 +3606,22 @@
       // Right Column: Dual-Layer Guided Recovery Roadmap
       document.getElementById('visual-heading').textContent = `Guided Recovery Roadmap — ${state.weeks} Week${state.weeks === 1 ? '' : 's'}`;
       document.getElementById('visual-visits-chip').textContent = `${p.totalVisits} Visit${p.totalVisits === 1 ? '' : 's'}`;
-      document.getElementById('visual-sub').textContent = `${preset.label} • Supervised plan inside ${preset.bioHorizonShort} biological window`;
+      document.getElementById('visual-sub').textContent = state.weeks > preset.bioWeeks
+        ? `${planLabel} • Extended ${state.weeks}-week supervised plan (baseline adaptation: ${preset.bioHorizonShort})`
+        : `${planLabel} • Supervised plan inside ${preset.bioHorizonShort} biological window`;
 
-      const bbSw = document.getElementById('boombust-switch');
-      bbSw.classList.toggle('on-amber', state.showBoomBust);
-      bbSw.parentElement.setAttribute('aria-checked', String(state.showBoomBust));
+      document.querySelectorAll('.overlay-btn').forEach(btn => {
+        const isActive = btn.dataset.overlay === state.roadmapOverlay;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-checked', String(isActive));
+      });
 
       document.getElementById('roadmap-svg-host').innerHTML = generateDualLayerSVG('live');
       document.getElementById('bio-caption').innerHTML = `
         <span><strong>PR1 Midpoint Focus (Wk ${pr1}):</strong> ${escapeHTML(preset.pr1Focus)}</span>
         <span style="font-weight:700;">Biological Window: ${escapeHTML(preset.bioHorizonShort)}</span>
       `;
+      syncRoadmapModal();
 
       // Weekly Schedule Grid
       document.getElementById('schedule-dates-sub').textContent = `${fmtDDMMYYYY(dates.start)} to ${fmtDDMMYYYY(dates.end)} • PR1 (Wk ${pr1}) & PR2 (Wk ${pr2})`;
@@ -3210,9 +3670,16 @@
       optGrid.classList.toggle('three-col', state.showStarter);
       document.getElementById('opt-card-starter').classList.toggle('hidden-card', !state.showStarter);
 
-      document.getElementById('opt-card-payg').classList.toggle('selected', state.selectedOption === 'payg');
-      document.getElementById('opt-card-starter').classList.toggle('selected', state.selectedOption === 'starter');
-      document.getElementById('opt-card-full').classList.toggle('selected', state.selectedOption === 'full');
+      [
+        ['opt-card-payg', 'payg'],
+        ['opt-card-starter', 'starter'],
+        ['opt-card-full', 'full']
+      ].forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        const sel = state.selectedOption === key;
+        el.classList.toggle('selected', sel);
+        el.setAttribute('aria-checked', String(sel));
+      });
 
       document.getElementById('opt1-total').textContent = gbp(p.totalPayg);
       document.getElementById('opt1-weekly').textContent = `${gbp(Math.round(p.totalPayg / state.weeks))} / week average`;
@@ -3281,18 +3748,22 @@
     // -------------------------------------------------------------------------
     function openPrintModal() {
       const p = calcPricing();
-      if (p.totalVisits === 0 && state.selectedOption !== 'starter') {
+      const isStarter = state.selectedOption === 'starter';
+      if (p.totalVisits === 0 && !isStarter) {
         showToast('Please select a preset or add at least one session first.');
         return;
       }
 
       const preset = getActivePreset();
-      const dates = getPlanDates();
+      const planLabel = getPlanHeadingLabel();
+      const dates = isStarter ? getPlanDates(4) : getPlanDates();
       const pr1 = dates.pr1Week;
       const pr2 = dates.pr2Week;
 
       // Block 1: Header Strip
-      document.getElementById('p-condition-heading').textContent = `${preset.label} — ${state.weeks} Week${state.weeks === 1 ? '' : 's'}`;
+      document.getElementById('p-condition-heading').textContent = isStarter
+        ? `${preset.label} — 6-Session Starter Block (3–4 Weeks)`
+        : `${planLabel} — ${state.weeks} Week${state.weeks === 1 ? '' : 's'}`;
       const cleanName = state.patientName.trim();
       document.getElementById('p-patient-name').innerHTML = cleanName
         ? escapeHTML(cleanName)
@@ -3301,7 +3772,7 @@
 
       // Block 2: Recommendations & Care-Plan Breakdown Table
       const rows = [];
-      if (state.selectedOption === 'starter') {
+      if (isStarter) {
         rows.push(`
           <tr>
             <td><strong>6-Session Starter Block</strong> (${p.starterPool === 'B' ? 'Specialist Pool' : 'Core Pool'})</td>
@@ -3339,10 +3810,9 @@
       }
       document.getElementById('p-breakdown-body').innerHTML = rows.join('');
 
-      document.getElementById('p-pr-strip').innerHTML = `
-        <span><strong>PR1 Target:</strong> Week ${pr1} (w/c ${fmtDDMMYYYY(dates.pr1Date)}) — ${escapeHTML(preset.pr1Focus)}</span>
-        <span><strong>PR2 Target:</strong> Week ${pr2} (w/c ${fmtDDMMYYYY(dates.pr2Date)})</span>
-      `;
+      document.getElementById('p-pr-strip').innerHTML = isStarter
+        ? `<span><strong>PR1 Starter Review:</strong> Session 6 / Week 4 (w/c ${fmtDDMMYYYY(dates.pr2Date)}) — ${escapeHTML(preset.pr1Focus)}</span><span><strong>Next Step:</strong> Continue, taper, or pause</span>`
+        : `<span><strong>PR1 Target:</strong> Week ${pr1} (w/c ${fmtDDMMYYYY(dates.pr1Date)}) — ${escapeHTML(preset.pr1Focus)}</span><span><strong>PR2 Target:</strong> Week ${pr2} (w/c ${fmtDDMMYYYY(dates.pr2Date)})</span>`;
 
       // Block 3: Scheduling Rules
       document.getElementById('p-window-dates').textContent = `${fmtDDMMYYYY(dates.start)} → ${fmtDDMMYYYY(dates.end)}`;
@@ -3370,7 +3840,7 @@
         if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Pool B Specialist (${p.poolBCount} × £100)</span><strong>${gbp(p.poolBPayg)}</strong></div>`);
         if (state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${p.orth.label})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
         instMsg = 'Paid per visit at reception';
-      } else if (state.selectedOption === 'starter') {
+      } else if (isStarter) {
         optLabel = 'Selected Option: 6-Session Starter Block';
         finalTotal = p.starterTotal;
         costLines.push(`<div class="p-cost-line"><span>Pool ${p.starterPool} Starter (6 × £${p.starterRate})</span><strong>${gbp(p.starterTotal)}</strong></div>`);
@@ -3394,8 +3864,8 @@
       document.getElementById('p-cost-saving').textContent = saveMsg;
       document.getElementById('p-cost-inst').textContent = instMsg;
 
-      // Block 5: Compact Dual-Layer Roadmap SVG
-      document.getElementById('p-svg-host').innerHTML = generateDualLayerSVG('print');
+      // Block 5: Compact Dual-Layer Roadmap SVG (mirrors active overlay & Starter window)
+      document.getElementById('p-svg-host').innerHTML = generateDualLayerSVG('print', { starterMode: isStarter });
 
       document.getElementById('print-modal').classList.add('open');
     }
@@ -3407,6 +3877,7 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeExplainerModal();
+        closeRoadmapModal();
         closePrintModal();
       }
     });
