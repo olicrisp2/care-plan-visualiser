@@ -482,12 +482,134 @@
       color: var(--text-soft);
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--teal);
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .btn-pdf:hover {
+      background: var(--teal-tint);
+    }
+
+    .print-handout-head {
+      display: none;
+    }
+
+    .print-handout-foot {
+      display: none;
+    }
+
     @media (max-width: 720px) {
       .app-header { position: static; }
       .exp-card { padding: 18px 16px 18px; }
       .exp-title { font-size: 19px; }
       .exp-copy { font-size: 15px; }
       .exp-tab { font-size: 12px; padding: 6px 10px; }
+    }
+
+    /* =========================================================================
+       1-PAGE A4 PATIENT HANDOUT PRINT / PDF EXPORT
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .app-header,
+      #side-drawer,
+      #drawer-backdrop,
+      .cat-bar,
+      .tab-bar,
+      .exp-nav-row {
+        display: none !important;
+      }
+      .stage {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .exp-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        gap: 13px !important;
+      }
+      .print-handout-head {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        border-bottom: 2.5px solid var(--teal);
+        margin-bottom: 2px;
+      }
+      .print-handout-kicker {
+        font-size: 10.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--teal);
+      }
+      .print-handout-date {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-soft);
+      }
+      .exp-kicker { display: none; }
+      .exp-title { font-size: 21px !important; }
+      .exp-subtitle { font-size: 14px !important; }
+      .exp-svg-box {
+        padding: 10px !important;
+        break-inside: avoid;
+      }
+      .exp-copy {
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
+      }
+      .exp-takeaway {
+        padding: 11px 14px !important;
+        font-size: 13px !important;
+        break-inside: avoid;
+      }
+      .exp-refs {
+        padding: 10px 13px !important;
+        break-inside: avoid;
+      }
+      .exp-refs-list {
+        font-size: 10.5px !important;
+        line-height: 1.4 !important;
+      }
+      .print-handout-foot {
+        display: block !important;
+        margin-top: 4px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        font-size: 10px;
+        color: var(--text-soft);
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -519,9 +641,19 @@
         </div>
       </div>
 
-      <a href="index.html" class="btn-back">
-        ← Back to Care Plan
-      </a>
+      <div class="header-right">
+        <button type="button" id="btn-print-handout" class="btn-pdf" onclick="printExplainerPDF()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          Save / Print PDF Handout
+        </button>
+        <a href="index.html" class="btn-back">
+          ← Back to Care Plan
+        </a>
+      </div>
     </div>
   </header>
 
@@ -547,7 +679,7 @@
           <line x1="12" y1="16" x2="12" y2="12"/>
           <line x1="12" y1="8" x2="12.01" y2="8"/>
         </svg>
-        60-Sec Explainers (13)
+        60-Sec Explainers (14)
       </a>
     </nav>
     <div class="drawer-foot">
@@ -560,9 +692,14 @@
     <div id="exp-tabs" class="tab-bar" role="tablist" aria-label="Select patient explainer"></div>
 
     <article class="exp-card" aria-live="polite">
+      <div class="print-handout-head">
+        <span class="print-handout-kicker">Patient Education Handout • 60-Second Visual Guide</span>
+        <span id="print-handout-date" class="print-handout-date"></span>
+      </div>
+
       <div class="exp-header">
         <div>
-          <p id="exp-kicker" class="exp-kicker">Explainer 1 of 13</p>
+          <p id="exp-kicker" class="exp-kicker">Explainer 1 of 14</p>
           <h2 id="exp-title" class="exp-title"></h2>
           <p id="exp-subtitle" class="exp-subtitle"></p>
         </div>
@@ -575,7 +712,7 @@
 
       <div class="exp-nav-row">
         <button type="button" class="btn-step" onclick="stepExplainer(-1)">← Previous</button>
-        <span id="exp-counter" style="font-size:13px; font-weight:700; color:var(--text-soft);">1 / 13</span>
+        <span id="exp-counter" style="font-size:13px; font-weight:700; color:var(--text-soft);">1 / 14</span>
         <button type="button" class="btn-step" onclick="stepExplainer(1)">Next →</button>
       </div>
 
@@ -583,6 +720,10 @@
         <p class="exp-refs-title">Clinical Evidence &amp; References</p>
         <ol id="exp-refs-list" class="exp-refs-list"></ol>
       </footer>
+
+      <p class="print-handout-foot">
+        General patient education sheet provided alongside your personalised clinical assessment. Please discuss any specific symptoms or questions with your clinician.
+      </p>
     </article>
   </main>
 
@@ -1157,6 +1298,55 @@
             <text x="595" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7c2d12">Adjust load, don't quit rehab</text>
           </svg>
         `
+      },
+      {
+        category: 'Treatments & Rehab',
+        tab: '14. Sports Massage',
+        title: 'Sports Massage Therapy',
+        subtitle: '"Calming Tone, Easing Soreness & Opening a Window to Move"',
+        copy: 'Modern research shows sports massage does not literally "flush out lactic acid" (your body clears lactate on its own within an hour of exercise). Instead, skilled hands-on pressure stimulates skin and muscle receptors that calm your nervous system, dial down protective muscle tension, reduce delayed-onset muscle soreness (DOMS), and give a meaningful short-term boost in flexibility and comfort—making it easier to move well and get the most from your rehab and training.',
+        takeaway: 'Key Takeaway: Sports massage is an evidence-backed comfort and recovery tool—it eases soreness, lowers muscle tension, and opens a freer movement window that pairs brilliantly with progressive strength work.',
+        refs: [
+          'Davis HL, Alabed S, Chico TJA (2020). Effect of sports massage on performance and recovery: a systematic review and meta-analysis. <em>BMJ Open Sport Exerc Med</em>, 6(1):e000614.',
+          'Poppendieck W et al. (2016). Massage and performance recovery: a meta-analytical review. <em>Sports Med</em>, 46(2):183–204.',
+          'Weerapong P, Hume PA, Kolt GS (2005). The mechanisms of massage and effects on performance, muscle recovery and injury prevention. <em>Sports Med</em>, 35(3):235–256.'
+        ],
+        svg: `
+          <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evidence-based mechanisms of sports massage therapy">
+            <rect x="16" y="18" width="212" height="198" rx="14" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.8" />
+            <circle cx="122" cy="64" r="24" fill="#dceeee" stroke="#0b4f4f" stroke-width="2.2" />
+            <text x="122" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#0b4f4f">1</text>
+            <text x="122" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Skilled Pressure</text>
+            <text x="122" y="131" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Stimulates skin &amp; muscle</text>
+            <text x="122" y="147" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">receptors to calm the</text>
+            <text x="122" y="163" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">nervous system</text>
+            <text x="122" y="192" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0b4f4f">Lowers protective guarding</text>
+
+            <path d="M 234 116 L 250 116" stroke="#0b4f4f" stroke-width="3" stroke-linecap="round" />
+            <polyline points="245 111 251 116 245 121" fill="none" stroke="#0b4f4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="256" y="18" width="208" height="198" rx="14" fill="#ffffff" stroke="#d9953b" stroke-width="1.8" />
+            <circle cx="360" cy="64" r="24" fill="#fde7b3" stroke="#b84a14" stroke-width="2.2" />
+            <text x="360" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#9a3f06">2</text>
+            <text x="360" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#6b2904">Proven Benefits</text>
+            <text x="360" y="131" text-anchor="middle" font-size="11.2" font-weight="700" fill="#9a3f06">• Less soreness (DOMS ↓)</text>
+            <text x="360" y="149" text-anchor="middle" font-size="11.2" font-weight="700" fill="#9a3f06">• Better flexibility (+7%)</text>
+            <text x="360" y="167" text-anchor="middle" font-size="11.2" font-weight="700" fill="#9a3f06">• Calmer muscle tone</text>
+            <text x="360" y="192" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Davis et al. (2020) meta-analysis</text>
+
+            <path d="M 470 116 L 486 116" stroke="#1d593e" stroke-width="3" stroke-linecap="round" />
+            <polyline points="481 111 487 116 481 121" fill="none" stroke="#1d593e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <rect x="492" y="18" width="212" height="198" rx="14" fill="#dcf0e4" stroke="#1d593e" stroke-width="1.8" />
+            <circle cx="598" cy="64" r="24" fill="#ffffff" stroke="#1d593e" stroke-width="2.2" />
+            <text x="598" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="#1d593e">3</text>
+            <text x="598" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#133f2b">+ Active Rehab</text>
+            <text x="598" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#1d593e">Use the freer, calmer window</text>
+            <text x="598" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#1d593e">to train, stretch &amp; build</text>
+            <text x="598" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#1d593e">long-term load capacity</text>
+            <text x="598" y="192" text-anchor="middle" font-size="10.2" font-weight="800" fill="#133f2b">Best paired with strength work</text>
+          </svg>
+        `
       }
     ];
 
@@ -1193,6 +1383,23 @@
       renderExplainers();
     }
 
+    function fmtTodayUK() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      return `${dd}/${mm}/${d.getFullYear()}`;
+    }
+
+    function printExplainerPDF() {
+      const exp = EXPLAINERS[activeIdx];
+      const dateEl = document.getElementById('print-handout-date');
+      if (dateEl) dateEl.textContent = `Date: ${fmtTodayUK()}`;
+      const origTitle = document.title;
+      if (exp) document.title = `${exp.title} — Patient Handout`;
+      window.print();
+      setTimeout(() => { document.title = origTitle; }, 400);
+    }
+
     function renderExplainers() {
       const visible = getFilteredIndices();
       const exp = EXPLAINERS[activeIdx];
@@ -1223,6 +1430,9 @@
       document.getElementById('exp-refs-list').innerHTML = (exp.refs || [])
         .map(r => `<li>${r}</li>`)
         .join('');
+
+      const dateEl = document.getElementById('print-handout-date');
+      if (dateEl) dateEl.textContent = `Date: ${fmtTodayUK()}`;
     }
 
     function openDrawer() {

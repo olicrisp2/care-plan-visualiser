@@ -432,7 +432,9 @@
     body.patient-view .sched-toolbar,
     body.patient-view .sched-edit-bar,
     body.patient-view .pill-act-group,
-    body.patient-view .week-add-btn {
+    body.patient-view .week-add-btn,
+    body.patient-view .drag-grip,
+    body.patient-view .drag-hint {
       display: none !important;
     }
     body.patient-view .workspace {
@@ -1361,6 +1363,61 @@
       border: 1px solid var(--border);
       color: var(--text-main);
       min-width: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .sess-pill.draggable {
+      cursor: grab;
+      touch-action: none;
+      transition: border-color 0.12s, box-shadow 0.12s, opacity 0.12s;
+    }
+    .sess-pill.draggable:hover {
+      border-color: var(--teal);
+      box-shadow: 0 1px 4px rgba(11, 79, 79, 0.16);
+    }
+    .sess-pill.draggable:active { cursor: grabbing; }
+    .sess-pill.dragging-origin {
+      opacity: 0.32;
+      border-style: dashed;
+      border-color: var(--teal);
+    }
+    .drag-grip {
+      color: var(--text-faint);
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: -1px;
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+    .sess-pill.draggable:hover .drag-grip { color: var(--teal); opacity: 1; }
+    .week-card.drop-target {
+      background: var(--teal-tint) !important;
+      border: 2px dashed var(--teal) !important;
+      box-shadow: 0 0 0 3px rgba(11, 79, 79, 0.14);
+      transform: translateY(-1px);
+    }
+    .drag-ghost {
+      position: fixed;
+      z-index: 120;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+      transform: translate(-50%, -50%) scale(1.04);
+      white-space: nowrap;
+    }
+    .drag-hint {
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-soft);
     }
     .sess-pill-main {
       display: inline-flex;
@@ -1938,7 +1995,7 @@
           <line x1="12" y1="16" x2="12" y2="12"/>
           <line x1="12" y1="8" x2="12.01" y2="8"/>
         </svg>
-        60-Sec Explainers (13)
+        60-Sec Explainers (14)
       </a>
 
       <p class="drawer-section-label" style="margin-top:14px;">Quick Actions</p>
@@ -2364,6 +2421,7 @@
           </div>
 
           <div id="legend-strip" class="legend-strip"></div>
+          <p class="drag-hint">Tip: Drag any appointment pill onto another week, or tap <strong>Edit Weeks</strong> to add &amp; remove visits.</p>
           <div id="week-grid" class="week-grid"></div>
         </div>
 
@@ -3096,17 +3154,29 @@
       const dates = getPlanDates(weeks);
       const pr1 = starterMode ? 4 : dates.pr1Week;
       const pr2 = dates.pr2Week;
-      const p = calcPricing();
-      const totalVisits = starterMode ? 6 : p.totalVisits;
       const overlay = state.roadmapOverlay;
 
-      // Ensure biological horizon visually extends beyond the supervised clinic plan
-      const bioTotalWeeks = Math.max(DEFAULT_BIO_HORIZON.weeks, Math.round(weeks * 1.45));
+      // Single consistent linear Weeks X-axis across Standard, Capacity Gap & Phases, and Boom-Bust
+      let axisMaxWeeks = 16;
+      if (starterMode || weeks <= 2) {
+        axisMaxWeeks = 12;
+      } else if (weeks <= 8) {
+        axisMaxWeeks = 16;
+      } else if (weeks <= 12) {
+        axisMaxWeeks = 18;
+      } else {
+        axisMaxWeeks = Math.min(32, Math.ceil((weeks * 1.35) / 2) * 2);
+      }
+
       const xStart = 96;
       const xEnd = 732;
       const spanW = xEnd - xStart;
 
-      const clinicFrac = Math.min(0.72, Math.max(0.38, weeks / bioTotalWeeks));
+      function fracOfWeek(wk) {
+        return Math.max(0, Math.min(1, wk / axisMaxWeeks));
+      }
+
+      const clinicFrac = fracOfWeek(weeks);
       const xClinicEnd = xStart + clinicFrac * spanW;
       const clinicBarW = xClinicEnd - xStart;
 
@@ -3121,19 +3191,16 @@
         return { x, y };
       }
 
+      // Pain settles early across Wks 1-5 on the real Weeks axis (steepest drop by Wk 3-4)
       function painPtAt(frac) {
+        const wk = frac * axisMaxWeeks;
         const x = xStart + frac * spanW;
-        const raw = 1 / (1 + Math.exp(9.2 * (frac - 0.19)));
-        const r0 = 1 / (1 + Math.exp(9.2 * (0 - 0.19)));
-        const r1 = 1 / (1 + Math.exp(9.2 * (1 - 0.19)));
+        const raw = 1 / (1 + Math.exp(0.68 * (wk - 3.1)));
+        const r0 = 1 / (1 + Math.exp(0.68 * (0 - 3.1)));
+        const r1 = 1 / (1 + Math.exp(0.68 * (axisMaxWeeks - 3.1)));
         const norm = (raw - r1) / (r0 - r1);
         const y = 214 - norm * 112;
         return { x, y };
-      }
-
-      function weekFrac(w) {
-        if (weeks <= 1) return clinicFrac;
-        return ((w - 1) / (weeks - 1)) * clinicFrac;
       }
 
       // Full biological adaptation curve (dashed sage beyond PR2 into Wellness Care)
@@ -3158,45 +3225,61 @@
       }
       shadeD += ` L ${xClinicEnd.toFixed(1)} 222 Z`;
 
-      // Band A: Top Strip (Healing Phases in capacity mode; clean journey legend otherwise)
+      // Band A: Top Strip (Healing Phases anchored to exact weeks: Wks 1-3, 3-8, 8+)
       let topStripSVG = '';
       let phaseTintSVG = '';
       let capacityCurveSVG = '';
 
       if (overlay === 'capacity') {
-        const p1EndFrac = Math.max(0.20, Math.min(0.26, 2.5 / bioTotalWeeks));
-        const p2EndFrac = Math.max(p1EndFrac + 0.27, Math.min(0.56, 6.5 / bioTotalWeeks));
-        const xP1 = xStart + p1EndFrac * spanW;
-        const xP2 = xStart + p2EndFrac * spanW;
+        const p1EndWk = 3;
+        const p2EndWk = 8;
+        const xP1 = xStart + fracOfWeek(p1EndWk) * spanW;
+        const xP2 = xStart + fracOfWeek(p2EndWk) * spanW;
+        const p1W = xP1 - xStart - 3;
+        const p2W = xP2 - xP1 - 4;
+        const p3W = xEnd - xP2 + 3;
+
+        const p1Label = p1W < 92 ? '1. Calm' : '1. Calm &amp; Settle';
+        const p2Label = p2W < 105 ? '2. Rebuild' : '2. Rebuild &amp; Move';
+        const p3Label = p3W < 140 ? '3. Strengthen' : '3. Strengthen &amp; Bulletproof';
 
         phaseTintSVG = `
           <rect x="${xStart}" y="28" width="${(xP1 - xStart).toFixed(1)}" height="194" fill="#fde7b3" opacity="0.24" />
           <rect x="${xP1.toFixed(1)}" y="28" width="${(xP2 - xP1).toFixed(1)}" height="194" fill="#dceeee" opacity="0.30" />
           <rect x="${xP2.toFixed(1)}" y="28" width="${(xEnd - xP2 + 4).toFixed(1)}" height="194" fill="#dcf0e4" opacity="0.30" />
-          <line x1="${xP1.toFixed(1)}" y1="28" x2="${xP1.toFixed(1)}" y2="222" stroke="#d9953b" stroke-width="1" opacity="0.45" />
-          <line x1="${xP2.toFixed(1)}" y1="28" x2="${xP2.toFixed(1)}" y2="222" stroke="#76b0b0" stroke-width="1" opacity="0.45" />
+          <line x1="${xP1.toFixed(1)}" y1="28" x2="${xP1.toFixed(1)}" y2="222" stroke="#d9953b" stroke-width="1" opacity="0.50" />
+          <line x1="${xP2.toFixed(1)}" y1="28" x2="${xP2.toFixed(1)}" y2="222" stroke="#76b0b0" stroke-width="1" opacity="0.50" />
         `;
 
         topStripSVG = `
-          <rect x="${xStart}" y="6" width="${(xP1 - xStart - 3).toFixed(1)}" height="20" rx="6" fill="#fde7b3" stroke="#d9953b" stroke-width="1.1" />
-          <text x="${((xStart + xP1 - 3) / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#6b2904">1. Calm &amp; Settle</text>
+          <rect x="${xStart}" y="6" width="${p1W.toFixed(1)}" height="20" rx="6" fill="#fde7b3" stroke="#d9953b" stroke-width="1.1" />
+          <text x="${(xStart + p1W / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#6b2904">${p1Label}</text>
 
-          <rect x="${(xP1 + 1).toFixed(1)}" y="6" width="${(xP2 - xP1 - 4).toFixed(1)}" height="20" rx="6" fill="#dceeee" stroke="#76b0b0" stroke-width="1.1" />
-          <text x="${((xP1 + xP2 - 2) / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#0b4f4f">2. Rebuild &amp; Move</text>
+          <rect x="${(xP1 + 1).toFixed(1)}" y="6" width="${p2W.toFixed(1)}" height="20" rx="6" fill="#dceeee" stroke="#76b0b0" stroke-width="1.1" />
+          <text x="${(xP1 + 1 + p2W / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0b4f4f">${p2Label}</text>
 
-          <rect x="${(xP2 + 1).toFixed(1)}" y="6" width="${(xEnd - xP2 + 3).toFixed(1)}" height="20" rx="6" fill="#dcf0e4" stroke="#7ab393" stroke-width="1.1" />
-          <text x="${((xP2 + xEnd + 4) / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#133f2b">3. Strengthen &amp; Bulletproof</text>
+          <rect x="${(xP2 + 1).toFixed(1)}" y="6" width="${p3W.toFixed(1)}" height="20" rx="6" fill="#dcf0e4" stroke="#7ab393" stroke-width="1.1" />
+          <text x="${(xP2 + 1 + p3W / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#133f2b">${p3Label}</text>
         `;
 
-        // Smooth SOLID coral-amber Pain & Symptoms curve + shaded Capacity Gap lens
+        // Smooth SOLID coral-amber Pain & Symptoms curve + shaded Capacity Gap lens (anchored to exact crossover -> Wk 12)
         let painD = '';
-        for (let i = 0; i <= 50; i++) {
-          const pt = painPtAt(i / 50);
+        let crossFrac = fracOfWeek(4);
+        let prevDiff = null;
+        for (let i = 0; i <= 60; i++) {
+          const f = i / 60;
+          const pt = painPtAt(f);
+          const capPt = ptAt(f);
+          const diff = pt.y - capPt.y; // pain y starts smaller (higher), becomes larger (lower) after crossover
+          if (prevDiff !== null && prevDiff <= 0 && diff > 0) {
+            crossFrac = f;
+          }
+          prevDiff = diff;
           painD += (i === 0 ? `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}` : ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
         }
 
-        const gapStart = 0.27;
-        const gapEnd = 0.80;
+        const gapStart = crossFrac;
+        const gapEnd = Math.min(0.86, Math.max(gapStart + 0.16, fracOfWeek(Math.min(13, axisMaxWeeks - 2))));
         let gapD = '';
         for (let i = 0; i <= 24; i++) {
           const f = gapStart + (i / 24) * (gapEnd - gapStart);
@@ -3237,16 +3320,16 @@
       }
 
       const ptStart = ptAt(0);
-      const ptPR1 = ptAt(weekFrac(pr1));
-      const ptPR2 = ptAt(weekFrac(pr2));
+      const ptPR1 = ptAt(fracOfWeek(pr1));
+      const ptPR2 = ptAt(fracOfWeek(pr2));
       const ptGoal = ptAt(1);
 
-      // Session dots along supervised curve (reflects actual per-week cadence & custom schedule)
+      // Session dots along supervised curve (aligned to exact week positions on the Weeks X-axis)
       let dots = '';
       if (starterMode) {
         const dotCount = 6;
         for (let i = 0; i < dotCount; i++) {
-          const f = (i / (dotCount - 1)) * clinicFrac;
+          const f = ((i + 0.5) / dotCount) * clinicFrac;
           const pt = ptAt(f);
           dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.3" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.9" />`;
         }
@@ -3259,11 +3342,10 @@
           const capInWk = Math.min(wkVisits, 3);
           for (let j = 0; j < capInWk; j++) {
             const subOffset = capInWk === 1 ? 0.5 : (j + 0.5) / capInWk;
-            const f = Math.min(clinicFrac, ((w + subOffset) / weeks) * clinicFrac);
+            const f = fracOfWeek(w + subOffset);
             dotFracs.push(f);
           }
         }
-        // Downsample gently only if > 24 dots so markers stay crisp
         const stride = dotFracs.length > 24 ? dotFracs.length / 24 : 1;
         const maxDots = Math.min(dotFracs.length, 24);
         for (let i = 0; i < maxDots; i++) {
@@ -3272,6 +3354,27 @@
           dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.3" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.9" />`;
         }
       }
+
+      // Consistent Weeks X-Axis Ticks & Labels along y = 222 .. 241
+      const tickStep = axisMaxWeeks <= 18 ? 2 : 4;
+      const tickWeeks = [0];
+      for (let wk = tickStep; wk <= axisMaxWeeks; wk += tickStep) {
+        tickWeeks.push(wk);
+      }
+      if (tickWeeks[tickWeeks.length - 1] !== axisMaxWeeks) {
+        tickWeeks.push(axisMaxWeeks);
+      }
+
+      const xAxisTicksSVG = tickWeeks.map(wk => {
+        const tx = xStart + fracOfWeek(wk) * spanW;
+        const isPlanEnd = wk === weeks;
+        const label = wk === 0 ? 'Start' : `Wk ${wk}`;
+        const anchor = wk === 0 ? 'start' : (wk === axisMaxWeeks ? 'end' : 'middle');
+        return `
+          <line x1="${tx.toFixed(1)}" y1="222" x2="${tx.toFixed(1)}" y2="227" stroke="${isPlanEnd ? '#0b4f4f' : '#64748b'}" stroke-width="${isPlanEnd ? '1.8' : '1.2'}" />
+          <text x="${tx.toFixed(1)}" y="238" text-anchor="${anchor}" font-size="9.2" font-weight="${isPlanEnd ? '800' : '700'}" fill="${isPlanEnd ? '#0b4f4f' : '#334155'}">${label}</text>
+        `;
+      }).join('');
 
       // Optional Boom-Bust Flare Pattern — clean SOLID warm coral wave (guaranteed below main curve)
       const bx = ptPR1.x;
@@ -3334,55 +3437,58 @@
         <text x="12" y="218" font-size="10" font-weight="800" fill="#9a3f06">Calming</text>
       `;
 
-      // Band D: Overlay Context Strip (lives cleanly below baseline y = 222)
+      // Band D: Overlay Context Strip (lives cleanly below Weeks X-axis y = 247)
       let contextStripSVG = '';
       if (overlay === 'capacity') {
         contextStripSVG = `
-          <rect x="${xStart}" y="230" width="${spanW + 4}" height="23" rx="6" fill="#fffbeb" stroke="#d9953b" stroke-width="1.1" />
-          <line x1="${xStart + 10}" y1="241.5" x2="${xStart + 26}" y2="241.5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" />
-          <text x="${xStart + 32}" y="244.8" font-size="9.3" font-weight="800" fill="#6b2904">Pain drops early</text>
-          <line x1="${xStart + 118}" y1="241.5" x2="${xStart + 134}" y2="241.5" stroke="#0b4f4f" stroke-width="3" stroke-linecap="round" />
-          <text x="${xStart + 140}" y="244.8" font-size="9.3" font-weight="800" fill="#0b4f4f">Strength builds steadily</text>
-          <rect x="${xStart + 266}" y="236.5" width="11" height="10" rx="2" fill="#fde7b3" stroke="#c2410c" stroke-width="1" />
-          <text x="${xStart + 283}" y="244.8" font-size="9.3" font-weight="800" fill="#6b2904">Capacity Gap: <tspan font-weight="600" fill="#9a3f06">feeling better ≠ resilient yet</tspan></text>
+          <rect x="${xStart}" y="247" width="${spanW + 4}" height="23" rx="6" fill="#fffbeb" stroke="#d9953b" stroke-width="1.1" />
+          <line x1="${xStart + 10}" y1="258.5" x2="${xStart + 26}" y2="258.5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" />
+          <text x="${xStart + 32}" y="261.8" font-size="9.3" font-weight="800" fill="#6b2904">Pain drops early</text>
+          <line x1="${xStart + 118}" y1="258.5" x2="${xStart + 134}" y2="258.5" stroke="#0b4f4f" stroke-width="3" stroke-linecap="round" />
+          <text x="${xStart + 140}" y="261.8" font-size="9.3" font-weight="800" fill="#0b4f4f">Strength builds steadily</text>
+          <rect x="${xStart + 266}" y="253.5" width="11" height="10" rx="2" fill="#fde7b3" stroke="#c2410c" stroke-width="1" />
+          <text x="${xStart + 283}" y="261.8" font-size="9.3" font-weight="800" fill="#6b2904">Capacity Gap: <tspan font-weight="600" fill="#9a3f06">feeling better ≠ resilient yet</tspan></text>
         `;
       } else if (overlay === 'boombust') {
         contextStripSVG = `
-          <rect x="${xStart}" y="230" width="${spanW + 4}" height="23" rx="6" fill="#fffbeb" stroke="#d9953b" stroke-width="1.1" />
-          <line x1="${xStart + 10}" y1="241.5" x2="${xStart + 28}" y2="241.5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" />
-          <text x="${xStart + 35}" y="244.8" font-size="9.4" font-weight="800" fill="#6b2904">Stopping Early (Boom–Bust): <tspan font-weight="600" fill="#9a3f06">pausing care as soon as pain drops often leaves tissue under-loaded and invites flare-ups</tspan></text>
+          <rect x="${xStart}" y="247" width="${spanW + 4}" height="23" rx="6" fill="#fffbeb" stroke="#d9953b" stroke-width="1.1" />
+          <line x1="${xStart + 10}" y1="258.5" x2="${xStart + 28}" y2="258.5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" />
+          <text x="${xStart + 35}" y="261.8" font-size="9.4" font-weight="800" fill="#6b2904">Stopping Early (Boom–Bust): <tspan font-weight="600" fill="#9a3f06">pausing care as soon as pain drops often leaves tissue under-loaded and invites flare-ups</tspan></text>
         `;
       } else {
         contextStripSVG = `
-          <rect x="${xStart}" y="230" width="${spanW + 4}" height="23" rx="6" fill="#f3f5f1" stroke="#c2cbc0" stroke-width="1.1" />
-          <circle cx="${xStart + 15}" cy="241.5" r="4" fill="#0b4f4f" stroke="#dceeee" stroke-width="2" />
-          <text x="${xStart + 25}" y="244.8" font-size="9.4" font-weight="800" fill="#0f172a">Start: <tspan font-weight="600" fill="#293548">${fmtDDMMM(dates.start)} — hands-on relief + graded movement builds strength steadily into long-term Wellness Care</tspan></text>
+          <rect x="${xStart}" y="247" width="${spanW + 4}" height="23" rx="6" fill="#f3f5f1" stroke="#c2cbc0" stroke-width="1.1" />
+          <circle cx="${xStart + 15}" cy="258.5" r="4" fill="#0b4f4f" stroke="#dceeee" stroke-width="2" />
+          <text x="${xStart + 25}" y="261.8" font-size="9.4" font-weight="800" fill="#0f172a">Start: <tspan font-weight="600" fill="#293548">${fmtDDMMM(dates.start)} — hands-on relief + graded movement builds strength steadily into long-term Wellness Care</tspan></text>
         `;
       }
 
-      // Compact bar label so 1-week & short plans never overflow the teal pill
+      // Adaptive bar text so 1-week & short plans never overflow the teal pill
+      const visClinicBarW = Math.max(54, clinicBarW);
       let clinicBarText = '';
-      let clinicBarFont = '10.2';
+      let clinicBarFont = '10.1';
       if (starterMode) {
-        clinicBarText = `Starter Trial: Wks 1–4 (${fmtDDMMM(dates.start)}–${fmtDDMMM(dates.end)})`;
-        clinicBarFont = '9.8';
-      } else if (weeks === 1) {
-        clinicBarText = `Clinic Plan: Wk 1 (${fmtDDMMM(dates.start)}–${fmtDDMMM(dates.end)})`;
-        clinicBarFont = '9.8';
-      } else if (clinicBarW < 305) {
-        clinicBarText = `Clinic Plan: Wks 1–${weeks} (${fmtDDMMM(dates.start)}–${fmtDDMMM(dates.end)})`;
+        clinicBarText = visClinicBarW < 180 ? 'Starter: Wks 1–4' : `Starter Trial: Wks 1–4 (${fmtDDMMM(dates.start)}–${fmtDDMMM(dates.end)})`;
         clinicBarFont = '9.6';
+      } else if (visClinicBarW < 88) {
+        clinicBarText = weeks === 1 ? 'Wk 1' : `Wks 1–${weeks}`;
+        clinicBarFont = '9.4';
+      } else if (visClinicBarW < 190) {
+        clinicBarText = `Clinic: Wks 1–${weeks}`;
+        clinicBarFont = '9.5';
+      } else if (visClinicBarW < 305) {
+        clinicBarText = `Clinic Plan: Wks 1–${weeks} (${fmtDDMMM(dates.start)}–${fmtDDMMM(dates.end)})`;
+        clinicBarFont = '9.5';
       } else {
         clinicBarText = `Supervised Clinic Plan: Wks 1–${weeks} (${fmtDDMMM(dates.start)} – ${fmtDDMMM(dates.end)})`;
       }
 
-      // Honest biological horizon bar text when supervised duration exceeds baseline window
       const bioBarLead = weeks > DEFAULT_BIO_HORIZON.weeks
         ? `Extended Supervised Plan (${weeks} wks) • Baseline Adaptation: `
         : `Typical Biological Adaptation Window: `;
 
       return `
-        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-Layer Guided Recovery Roadmap">
+        <svg viewBox="0 0 760 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-Layer Guided Recovery Roadmap">
           <defs>
             <linearGradient id="${prefix}-shade" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#0b4f4f" stop-opacity="0.16" />
@@ -3456,23 +3562,27 @@
           <circle cx="${ptGoal.x.toFixed(1)}" cy="${ptGoal.y.toFixed(1)}" r="7" fill="#1d593e" stroke="#ffffff" stroke-width="2" />
           <path d="M ${(ptGoal.x - 3).toFixed(1)} ${ptGoal.y.toFixed(1)} L ${(ptGoal.x - 0.8).toFixed(1)} ${(ptGoal.y + 2.4).toFixed(1)} L ${(ptGoal.x + 3.4).toFixed(1)} ${(ptGoal.y - 2.4).toFixed(1)}" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
 
-          <!-- Band D: Overlay Context Strip (Cleanly below baseline) -->
+          <!-- Consistent Linear Weeks X-Axis -->
+          <text x="84" y="238" text-anchor="end" font-size="9.2" font-weight="800" fill="#475569">Weeks</text>
+          ${xAxisTicksSVG}
+
+          <!-- Band D: Overlay Context Strip (Cleanly below Weeks X-axis) -->
           ${contextStripSVG}
 
           <!-- Band E: Synced Dual-Layer Horizon Bars -->
-          <rect x="${xStart}" y="260" width="${clinicBarW.toFixed(1)}" height="24" rx="7" fill="#0b4f4f" />
-          <text x="${((xStart + xClinicEnd) / 2).toFixed(1)}" y="275.5" text-anchor="middle" font-size="${clinicBarFont}" font-weight="700" fill="#ffffff">
+          <rect x="${xStart}" y="277" width="${visClinicBarW.toFixed(1)}" height="24" rx="7" fill="#0b4f4f" />
+          <text x="${(xStart + visClinicBarW / 2).toFixed(1)}" y="292.5" text-anchor="middle" font-size="${clinicBarFont}" font-weight="700" fill="#ffffff">
             ${clinicBarText}
           </text>
 
-          <rect x="${(xClinicEnd + 6).toFixed(1)}" y="260" width="${Math.max(60, xEnd + 4 - xClinicEnd - 6).toFixed(1)}" height="24" rx="7" fill="#dcf0e4" stroke="#7ab393" stroke-width="1.2" />
-          <text x="${((xClinicEnd + 6 + xEnd + 4) / 2).toFixed(1)}" y="275.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#133f2b">
+          <rect x="${(xStart + visClinicBarW + 6).toFixed(1)}" y="277" width="${Math.max(60, xEnd + 4 - (xStart + visClinicBarW) - 6).toFixed(1)}" height="24" rx="7" fill="#dcf0e4" stroke="#7ab393" stroke-width="1.2" />
+          <text x="${((xStart + visClinicBarW + 6 + xEnd + 4) / 2).toFixed(1)}" y="292.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#133f2b">
             Wellness Care →
           </text>
 
-          <rect x="${xStart}" y="292" width="${spanW + 4}" height="28" rx="8" fill="#dfe4dd" stroke="#92a091" stroke-width="1.1" />
-          <rect x="${xStart}" y="292" width="12" height="28" rx="4" fill="#1d593e" />
-          <text x="${xStart + 22}" y="309.5" font-size="10.3" font-weight="800" fill="#0f172a">
+          <rect x="${xStart}" y="309" width="${spanW + 4}" height="28" rx="8" fill="#dfe4dd" stroke="#92a091" stroke-width="1.1" />
+          <rect x="${xStart}" y="309" width="12" height="28" rx="4" fill="#1d593e" />
+          <text x="${xStart + 22}" y="326.5" font-size="10.3" font-weight="800" fill="#0f172a">
             ${escapeHTML(bioBarLead)}<tspan fill="#133f2b">${escapeHTML(DEFAULT_BIO_HORIZON.label)}</tspan>
           </text>
         </svg>
@@ -3645,16 +3755,111 @@
       render();
     }
 
-    function moveSessionWeek(fromIdx, modIdx, delta) {
+    function moveSessionToWeek(fromIdx, modIdx, toIdx) {
+      if (toIdx < 0 || toIdx >= state.weeks || toIdx === fromIdx) return;
       ensureCustomWeeks();
-      const toIdx = fromIdx + delta;
-      if (toIdx < 0 || toIdx >= state.weeks) return;
       const fromArr = state.customWeeks[fromIdx];
       if (!fromArr || modIdx < 0 || modIdx >= fromArr.length) return;
       const [modKey] = fromArr.splice(modIdx, 1);
       state.customWeeks[toIdx].push(modKey);
       render();
+      const m = MODALITIES[modKey];
+      showToast(`Moved ${m ? m.short : 'session'} to Week ${toIdx + 1}.`, { duration: 1900 });
     }
+
+    function moveSessionWeek(fromIdx, modIdx, delta) {
+      moveSessionToWeek(fromIdx, modIdx, fromIdx + delta);
+    }
+
+    // Unified Mouse + Touch Drag-and-Drop for Weekly Session Schedule (iPad Safari safe)
+    let dragCtx = null;
+
+    function clearDragState() {
+      if (!dragCtx) return;
+      if (dragCtx.ghost && dragCtx.ghost.parentNode) dragCtx.ghost.parentNode.removeChild(dragCtx.ghost);
+      if (dragCtx.originEl) dragCtx.originEl.classList.remove('dragging-origin');
+      if (dragCtx.hoverCard) dragCtx.hoverCard.classList.remove('drop-target');
+      dragCtx = null;
+    }
+
+    document.addEventListener('pointerdown', e => {
+      if (state.patientView) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.target.closest('.pill-act-btn')) return;
+      const pill = e.target.closest('.sess-pill.draggable');
+      if (!pill) return;
+
+      const fromIdx = Number(pill.dataset.weekIdx);
+      const modIdx = Number(pill.dataset.modIdx);
+      if (Number.isNaN(fromIdx) || Number.isNaN(modIdx)) return;
+
+      dragCtx = {
+        pointerId: e.pointerId,
+        fromIdx,
+        modIdx,
+        label: pill.dataset.label || 'Session',
+        color: pill.dataset.color || '#0b4f4f',
+        originEl: pill,
+        startX: e.clientX,
+        startY: e.clientY,
+        active: false,
+        ghost: null,
+        hoverCard: null
+      };
+    });
+
+    document.addEventListener('pointermove', e => {
+      if (!dragCtx || e.pointerId !== dragCtx.pointerId) return;
+      const dx = e.clientX - dragCtx.startX;
+      const dy = e.clientY - dragCtx.startY;
+
+      if (!dragCtx.active) {
+        if (Math.hypot(dx, dy) < 6) return;
+        dragCtx.active = true;
+        dragCtx.originEl.classList.add('dragging-origin');
+        const ghost = document.createElement('div');
+        ghost.className = 'drag-ghost';
+        ghost.innerHTML = `<span class="sess-dot" style="background:#ffffff;"></span>${escapeHTML(dragCtx.label)}`;
+        document.body.appendChild(ghost);
+        dragCtx.ghost = ghost;
+      }
+
+      e.preventDefault();
+      dragCtx.ghost.style.left = `${e.clientX}px`;
+      dragCtx.ghost.style.top = `${e.clientY}px`;
+
+      const hitEls = document.elementsFromPoint(e.clientX, e.clientY);
+      const card = hitEls.find(el => el.classList && el.classList.contains('week-card')) || null;
+
+      if (dragCtx.hoverCard && dragCtx.hoverCard !== card) {
+        dragCtx.hoverCard.classList.remove('drop-target');
+      }
+      if (card && Number(card.dataset.weekIdx) !== dragCtx.fromIdx) {
+        card.classList.add('drop-target');
+        dragCtx.hoverCard = card;
+      } else {
+        dragCtx.hoverCard = null;
+      }
+    }, { passive: false });
+
+    document.addEventListener('pointerup', e => {
+      if (!dragCtx || e.pointerId !== dragCtx.pointerId) return;
+      const wasActive = dragCtx.active;
+      const fromIdx = dragCtx.fromIdx;
+      const modIdx = dragCtx.modIdx;
+      let targetCard = dragCtx.hoverCard;
+      if (!targetCard && wasActive) {
+        const hitEls = document.elementsFromPoint(e.clientX, e.clientY);
+        targetCard = hitEls.find(el => el.classList && el.classList.contains('week-card')) || null;
+      }
+      const targetIdx = targetCard ? Number(targetCard.dataset.weekIdx) : -1;
+      clearDragState();
+      if (wasActive && targetIdx >= 0 && targetIdx !== fromIdx) {
+        moveSessionToWeek(fromIdx, modIdx, targetIdx);
+      }
+    });
+
+    document.addEventListener('pointercancel', clearDragState);
 
     function removeSessionFromWeek(weekIdx, modIdx) {
       ensureCustomWeeks();
@@ -4024,14 +4229,20 @@
       weekGridEl.innerHTML = schedule.map(slot => {
         const isPR1 = slot.week === pr1;
         const isPR2 = slot.week === pr2;
+        const canDrag = !state.patientView;
         const pills = slot.items.length
           ? slot.items.map(it => {
+              const dragAttrs = (canDrag && !it.fixed)
+                ? `data-week-idx="${slot.weekIdx}" data-mod-idx="${it.modIdx}" data-label="${escapeHTML(it.short)}" data-color="${it.color}" title="Drag to move to another week"`
+                : '';
+              const dragClass = (canDrag && !it.fixed) ? 'draggable' : '';
+              const gripHTML = (canDrag && !it.fixed) ? '<span class="drag-grip" aria-hidden="true">⋮⋮</span>' : '';
               if (isEditing && !it.fixed) {
                 const canLeft = slot.weekIdx > 0;
                 const canRight = slot.weekIdx < state.weeks - 1;
                 return `
-                  <div class="sess-pill editable">
-                    <span class="sess-pill-main"><span class="sess-dot" style="background:${it.color};"></span>${it.short}</span>
+                  <div class="sess-pill editable ${dragClass}" ${dragAttrs}>
+                    <span class="sess-pill-main">${gripHTML}<span class="sess-dot" style="background:${it.color};"></span>${it.short}</span>
                     <span class="pill-act-group">
                       <button type="button" class="pill-act-btn" title="Move to Week ${slot.week - 1}" aria-label="Move ${it.short} earlier" ${canLeft ? '' : 'disabled'} onclick="moveSessionWeek(${slot.weekIdx}, ${it.modIdx}, -1)">←</button>
                       <button type="button" class="pill-act-btn" title="Move to Week ${slot.week + 1}" aria-label="Move ${it.short} later" ${canRight ? '' : 'disabled'} onclick="moveSessionWeek(${slot.weekIdx}, ${it.modIdx}, 1)">→</button>
@@ -4040,7 +4251,7 @@
                   </div>
                 `;
               }
-              return `<div class="sess-pill"><span class="sess-pill-main"><span class="sess-dot" style="background:${it.color};"></span>${it.short}</span></div>`;
+              return `<div class="sess-pill ${dragClass}" ${dragAttrs}><span class="sess-pill-main">${gripHTML}<span class="sess-dot" style="background:${it.color};"></span>${it.short}</span></div>`;
             }).join('')
           : '<div class="rest-txt">Wellness / Home Care</div>';
         const avoidHTML = slot.blocked.length
@@ -4050,7 +4261,7 @@
           ? `<button type="button" class="week-add-btn" onclick="addSessionToWeek(${slot.weekIdx})">+ Add ${quickModMeta.short}</button>`
           : '';
         return `
-          <div class="week-card ${isPR1 || isPR2 ? 'is-pr' : ''}">
+          <div class="week-card ${isPR1 || isPR2 ? 'is-pr' : ''}" data-week-idx="${slot.weekIdx}">
             <div>
               <div class="week-top">
                 <span class="week-label">Wk ${slot.week} <span class="week-date">• ${fmtDDMMM(slot.startDate)}</span></span>
