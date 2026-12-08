@@ -4,164 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care-Plan Visualiser v3</title>
+  <link rel="stylesheet" href="shared-theme.css" />
   <style>
     /* =========================================================================
-       HIGH-CONTRAST WARM-CLINICAL DESIGN TOKENS (Zero External Dependencies)
-       Strict RAM-only state: no localStorage, sessionStorage, cookies, or CDNs.
+       CARE-PLAN VISUALISER PAGE-SPECIFIC STYLES
+       Shared Option A tokens, base reset, header chrome & side drawer live in
+       shared-theme.css (100% offline, zero CDNs). Strict RAM-only state.
        ========================================================================= */
-    :root {
-      --bg-canvas: #eef1ec;
-      --bg-card: #ffffff;
-      --bg-subtle: #e2e8e3;
-      --bg-hover: #d2dcd4;
-      --border: #c5d0c7;
-      --border-strong: #94a599;
-
-      /* Primary Clinical Trust — Deep Clinical Teal */
-      --teal: #0b5254;
-      --teal-hover: #073d3f;
-      --teal-tint: #dff2f1;
-      --teal-border: #6cb3b3;
-
-      /* Recovery, Milestones & Savings — Vitality Emerald */
-      --sage: #047857;
-      --sage-dark: #065f46;
-      --sage-tint: #d1fae5;
-      --sage-border: #34d399;
-
-      /* Risk / Pain / Capacity Gap / Blackouts — Warm Clinical Coral-Amber */
-      --amber: #b45309;
-      --terracotta: #c2410c;
-      --amber-dark: #7c2d12;
-      --amber-tint: #fef3c7;
-      --amber-border: #f59e0b;
-
-      /* High-Contrast Typography Neutrals (WCAG AAA) */
-      --text-main: #0f172a;
-      --text-muted: #293548;
-      --text-soft: #475569;
-      --text-faint: #64748b;
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 2px 5px rgba(15, 23, 42, 0.08);
-      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.11);
-      --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.28);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-main);
-      line-height: 1.48;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button, input, a {
-      font-family: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* =========================================================================
-       TOP BAR & SLIDE-OUT SIDE MENU DRAWER
-       ========================================================================= */
-    .app-header {
-      background: var(--bg-card);
-      border-bottom: 2px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .header-top {
-      max-width: 1520px;
-      margin: 0 auto;
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      flex-wrap: wrap;
-    }
-
-    .btn-menu {
-      min-height: 40px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      border: 1.5px solid var(--border-strong);
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.15s;
-    }
-    .btn-menu:hover {
-      background: var(--teal-tint);
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--teal) 0%, var(--sage) 100%);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow-sm);
-      flex-shrink: 0;
-    }
-
     .brand-title-row {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.015em;
     }
 
     .ephemeral-badge {
@@ -244,106 +98,6 @@
       font-weight: 700;
     }
     .btn-secondary:hover { background: var(--bg-subtle); }
-
-    /* Slide-Out Side Menu Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(2px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 295px;
-      max-width: 86vw;
-      z-index: 75;
-      background: var(--bg-card);
-      border-right: 2px solid var(--border);
-      box-shadow: var(--shadow-lg);
-      transform: translateX(-100%);
-      visibility: hidden;
-      transition: transform 0.22s ease, visibility 0.22s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .side-drawer.open {
-      transform: translateX(0);
-      visibility: visible;
-    }
-
-    .drawer-head {
-      padding: 15px 16px;
-      border-bottom: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .drawer-nav {
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .drawer-section-label {
-      margin: 8px 8px 2px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-soft);
-    }
-
-    .drawer-link {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 13px;
-      border-radius: 11px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-      background: var(--bg-canvas);
-      border: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-      transition: all 0.15s;
-    }
-    .drawer-link:hover {
-      background: var(--teal-tint);
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-    .drawer-link.active {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #ffffff;
-    }
-
-    .drawer-foot {
-      padding: 12px 16px;
-      border-top: 1.5px solid var(--border);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--sage-dark);
-      background: var(--sage-tint);
-    }
 
     /* =========================================================================
        2-COLUMN IPAD LANDSCAPE WORKSPACE (LEFT 42% / RIGHT 58%)
@@ -596,6 +350,128 @@
       line-height: 1.35;
     }
     .dur-pr strong { color: var(--teal); }
+
+    /* Customizable PR1 & PR2 Review Week Steppers */
+    .pr-reset-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-tint);
+      border: 1px solid var(--teal-border);
+      transition: all 0.15s ease;
+    }
+    .pr-reset-btn:hover {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .pr-custom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pr-stepper-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .pr-stepper-card.is-custom.pr1 {
+      border-color: var(--amber-border);
+      background: #fffbeb;
+    }
+    .pr-stepper-card.is-custom.pr2 {
+      border-color: var(--sage-border);
+      background: #ecfdf5;
+    }
+
+    .pr-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .pr-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      font-size: 9.8px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pr-tag.pr1 {
+      background: var(--amber-tint);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+    }
+    .pr-tag.pr2 {
+      background: var(--sage-tint);
+      color: var(--sage-dark);
+      border: 1px solid var(--sage-border);
+    }
+
+    .pr-date-lbl {
+      font-size: 10.2px;
+      font-weight: 600;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pr-ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pr-mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+    .pr-mini-btn:hover:not(:disabled) {
+      background: var(--teal-tint);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .pr-mini-btn:active:not(:disabled) { transform: scale(0.95); }
+    .pr-mini-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .pr-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      flex: 1;
+    }
 
     /* Pool Badges & Modality Steppers */
     .pool-badge {
@@ -1672,6 +1548,14 @@
       color: #ffffff;
       box-shadow: 0 2px 6px rgba(4, 120, 87, 0.24);
     }
+    .opt-value-note {
+      margin: -2px 0 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
     .opt-bullets {
       list-style: none;
       margin: 0;
@@ -2211,10 +2095,11 @@
           </div>
         </div>
 
-        <!-- 2. Flexible Duration Stepper (1–24 Weeks) -->
+        <!-- 2. Flexible Duration Stepper (1–24 Weeks) & Review Milestones -->
         <div class="card">
           <div class="card-head" style="margin-bottom:8px;">
             <p class="kicker">2. Supervised Clinic Plan Duration (1–24 Weeks)</p>
+            <button type="button" id="btn-reset-pr" class="pr-reset-btn" style="display:none;" onclick="resetPRWeeks()" title="Restore default midpoint PR1 and end-of-plan PR2">↺ Reset PRs</button>
           </div>
           <div class="duration-bar">
             <div class="dur-stepper">
@@ -2225,6 +2110,30 @@
             <div id="dur-pr" class="dur-pr">
               <div><strong>PR1:</strong> Week 4</div>
               <div><strong>PR2:</strong> Week 8</div>
+            </div>
+          </div>
+          <div class="pr-custom-row" aria-label="Customise progress review weeks">
+            <div id="pr1-stepper-card" class="pr-stepper-card pr1">
+              <div class="pr-head-row">
+                <span class="pr-tag pr1">PR1 Review</span>
+                <span id="pr1-date-label" class="pr-date-lbl">—</span>
+              </div>
+              <div class="pr-ctrl-row">
+                <button type="button" id="btn-pr1-minus" class="pr-mini-btn" aria-label="Move PR1 earlier" onclick="stepPR('pr1', -1)">−</button>
+                <span id="val-pr1" class="pr-val">Wk 4</span>
+                <button type="button" id="btn-pr1-plus" class="pr-mini-btn" aria-label="Move PR1 later" onclick="stepPR('pr1', 1)">+</button>
+              </div>
+            </div>
+            <div id="pr2-stepper-card" class="pr-stepper-card pr2">
+              <div class="pr-head-row">
+                <span class="pr-tag pr2">PR2 Review</span>
+                <span id="pr2-date-label" class="pr-date-lbl">—</span>
+              </div>
+              <div class="pr-ctrl-row">
+                <button type="button" id="btn-pr2-minus" class="pr-mini-btn" aria-label="Move PR2 earlier" onclick="stepPR('pr2', -1)">−</button>
+                <span id="val-pr2" class="pr-val">Wk 8</span>
+                <button type="button" id="btn-pr2-plus" class="pr-mini-btn" aria-label="Move PR2 later" onclick="stepPR('pr2', 1)">+</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2576,6 +2485,7 @@
                 </div>
                 <p id="opt3-weekly" class="opt-weekly">£0 / week</p>
                 <span id="opt3-save" class="save-pill" style="display:none;">You save £0</span>
+                <p id="opt3-value-note" class="opt-value-note" style="display:none;"></p>
                 <ul class="opt-bullets">
                   <li id="opt3-summary-bullet">✓ Full configured plan</li>
                   <li>✓ Protected by PR1 &amp; PR2 reviews — continue, taper, or pause</li>
@@ -2840,6 +2750,8 @@
       planFocus: '',
       planDate: toISODate(todayDate),
       weeks: 8,
+      pr1WeekOverride: null,      // null = smart midpoint default, else 1..pr2Week
+      pr2WeekOverride: null,      // null = end-of-plan default, else 1..weeks
       counts: { adjustments: 10, rehab30: 6, decompression: 0, massage60: 0, shockwave: 0, stimpod: 0 },
       orthotics: 'none',
       startDate: toISODate(defaultStart),
@@ -3009,18 +2921,35 @@
     // DATE WINDOW & WEEKLY SCHEDULE DISTRIBUTION
     // -------------------------------------------------------------------------
     function getPlanDates(overrideWeeks) {
-      const wks = overrideWeeks || state.weeks;
+      const useCustomPr = overrideWeeks === undefined || overrideWeeks === null;
+      const wks = useCustomPr ? state.weeks : overrideWeeks;
       const start = parseISO(state.startDate);
       const end = addDays(start, wks * 7 - 1);
-      const pr1Week = Math.max(1, Math.floor(wks / 2));
-      const pr2Week = wks;
+      const defaultPr1 = Math.max(1, Math.floor(wks / 2));
+      const defaultPr2 = wks;
+      let pr2Week = defaultPr2;
+      let pr1Week = defaultPr1;
+      if (useCustomPr) {
+        if (state.pr2WeekOverride !== null) {
+          pr2Week = Math.max(1, Math.min(wks, state.pr2WeekOverride));
+        }
+        if (state.pr1WeekOverride !== null) {
+          pr1Week = Math.max(1, Math.min(pr2Week, state.pr1WeekOverride));
+        } else {
+          pr1Week = Math.min(defaultPr1, pr2Week);
+        }
+      }
+      const isPr1Custom = useCustomPr && pr1Week !== defaultPr1;
+      const isPr2Custom = useCustomPr && pr2Week !== defaultPr2;
+      const isPrCustom = isPr1Custom || isPr2Custom;
       const pr1Date = addDays(start, (pr1Week - 1) * 7);
       const pr2Date = addDays(start, (pr2Week - 1) * 7);
       return {
         start, end,
         startISO: toISODate(start),
         endISO: toISODate(end),
-        pr1Week, pr2Week, pr1Date, pr2Date
+        pr1Week, pr2Week, pr1Date, pr2Date,
+        defaultPr1, defaultPr2, isPr1Custom, isPr2Custom, isPrCustom
       };
     }
 
@@ -3239,7 +3168,7 @@
     function generateDualLayerSVG(prefix, opts = {}) {
       const starterMode = Boolean(opts.starterMode);
       const weeks = starterMode ? 4 : state.weeks;
-      const dates = getPlanDates(weeks);
+      const dates = starterMode ? getPlanDates(4) : getPlanDates();
       const pr1 = starterMode ? 4 : dates.pr1Week;
       const pr2 = dates.pr2Week;
       const overlay = state.roadmapOverlay;
@@ -3636,7 +3565,7 @@
           <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="6.5" fill="#047857" stroke="#ffffff" stroke-width="2.2" />
           <g transform="translate(${pr2BoxX.toFixed(1)}, 36)">
             <rect x="0" y="0" width="${pr2W}" height="34" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6" />
-            <text x="${pr2W / 2}" y="13.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#065f46">${starterMode ? 'Starter Review • Wk 4' : `Plan Review (PR2) • Wk ${pr2}`}</text>
+            <text x="${pr2W / 2}" y="13.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#065f46">${starterMode ? 'Starter Review • Wk 4' : (pr1 === pr2 ? `PR1 &amp; PR2 Review • Wk ${pr2}` : `Plan Review (PR2) • Wk ${pr2}`)}</text>
             <text x="${pr2W / 2}" y="25.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">${fmtDDMMM(dates.pr2Date)} • ${starterMode ? 'Continue, Taper or Pause' : 'Review &amp; Handover'}</text>
           </g>
 
@@ -3986,6 +3915,36 @@
         }
       }
       state.weeks = nextWeeks;
+      if (state.pr2WeekOverride !== null && state.pr2WeekOverride > nextWeeks) {
+        state.pr2WeekOverride = nextWeeks;
+      }
+      const effPr2 = state.pr2WeekOverride !== null ? state.pr2WeekOverride : nextWeeks;
+      if (state.pr1WeekOverride !== null && state.pr1WeekOverride > effPr2) {
+        state.pr1WeekOverride = effPr2;
+      }
+      render();
+    }
+
+    function stepPR(which, delta) {
+      const dates = getPlanDates();
+      if (which === 'pr1') {
+        const nextPr1 = Math.max(1, Math.min(dates.pr2Week, dates.pr1Week + delta));
+        if (nextPr1 === dates.pr1Week) return;
+        state.pr1WeekOverride = nextPr1 === dates.defaultPr1 ? null : nextPr1;
+      } else if (which === 'pr2') {
+        const nextPr2 = Math.max(1, Math.min(state.weeks, dates.pr2Week + delta));
+        if (nextPr2 === dates.pr2Week) return;
+        state.pr2WeekOverride = nextPr2 === dates.defaultPr2 ? null : nextPr2;
+        if (state.pr1WeekOverride !== null && state.pr1WeekOverride > nextPr2) {
+          state.pr1WeekOverride = nextPr2;
+        }
+      }
+      render();
+    }
+
+    function resetPRWeeks() {
+      state.pr1WeekOverride = null;
+      state.pr2WeekOverride = null;
       render();
     }
 
@@ -4139,12 +4098,24 @@
       document.getElementById('plan-focus-input').value = state.planFocus;
       document.getElementById('plan-date-input').value = state.planDate;
 
-      // Duration Stepper
+      // Duration Stepper & Custom PR1/PR2 Review Steppers
       document.getElementById('val-weeks').textContent = `${state.weeks} week${state.weeks === 1 ? '' : 's'}`;
       document.getElementById('dur-pr').innerHTML = `
-        <div><strong>PR1:</strong> Wk ${pr1} (${fmtDDMMM(dates.pr1Date)})</div>
-        <div><strong>PR2:</strong> Wk ${pr2} (${fmtDDMMM(dates.pr2Date)})</div>
+        <div><strong>Window:</strong> ${fmtDDMMM(dates.start)} – ${fmtDDMMM(dates.end)}</div>
+        <div>${dates.isPrCustom ? 'Custom review weeks set' : 'Auto midpoint &amp; end reviews'}</div>
       `;
+
+      document.getElementById('val-pr1').textContent = `Wk ${pr1}`;
+      document.getElementById('val-pr2').textContent = `Wk ${pr2}`;
+      document.getElementById('pr1-date-label').textContent = `w/c ${fmtDDMMM(dates.pr1Date)}`;
+      document.getElementById('pr2-date-label').textContent = `w/c ${fmtDDMMM(dates.pr2Date)}`;
+      document.getElementById('btn-pr1-minus').disabled = pr1 <= 1;
+      document.getElementById('btn-pr1-plus').disabled = pr1 >= pr2;
+      document.getElementById('btn-pr2-minus').disabled = pr2 <= 1;
+      document.getElementById('btn-pr2-plus').disabled = pr2 >= state.weeks;
+      document.getElementById('pr1-stepper-card').classList.toggle('is-custom', dates.isPr1Custom);
+      document.getElementById('pr2-stepper-card').classList.toggle('is-custom', dates.isPr2Custom);
+      document.getElementById('btn-reset-pr').style.display = dates.isPrCustom ? 'inline-flex' : 'none';
 
       // Modality Steppers & Pool Badges
       Object.keys(MODALITIES).forEach(k => {
@@ -4355,7 +4326,7 @@
               <div class="week-top">
                 <span class="week-label">Wk ${slot.week} <span class="week-date">• ${fmtDDMMM(slot.startDate)}</span></span>
                 ${isPR1 && !isPR2 ? '<span class="pr-chip pr1">PR1</span>' : ''}
-                ${isPR2 ? '<span class="pr-chip pr2">PR2</span>' : ''}
+                ${isPR2 ? `<span class="pr-chip pr2">${isPR1 ? 'PR1 · PR2' : 'PR2'}</span>` : ''}
               </div>
               <div class="pill-list">${pills}${avoidHTML}</div>
             </div>
@@ -4408,6 +4379,28 @@
       } else {
         strikeEl.style.display = 'none';
         saveEl.style.display = 'none';
+      }
+
+      const valueNoteEl = document.getElementById('opt3-value-note');
+      const sessionVisits = p.poolACount + p.poolBCount;
+      if (valueNoteEl) {
+        if (sessionVisits > 0) {
+          const sessionPkg = p.poolAPkg + p.poolBPkg;
+          const sessionPayg = p.poolAPayg + p.poolBPayg;
+          const effRate = sessionPkg / sessionVisits;
+          const effRateStr = gbp(Number(effRate.toFixed(2)));
+          const avgPaygRate = sessionPayg / sessionVisits;
+          if (p.totalSaving > 0 && avgPaygRate > 0) {
+            const equivVisits = p.totalSaving / avgPaygRate;
+            const equivStr = equivVisits.toFixed(1).replace(/\.0$/, '');
+            valueNoteEl.textContent = `${effRateStr} / visit effective • saves ~${equivStr} PAYG ${equivStr === '1' ? 'visit' : 'visits'}`;
+          } else {
+            valueNoteEl.textContent = `${effRateStr} / visit effective rate`;
+          }
+          valueNoteEl.style.display = 'block';
+        } else {
+          valueNoteEl.style.display = 'none';
+        }
       }
 
       document.getElementById('opt3-summary-bullet').textContent = `✓ All ${p.totalVisits} visit${p.totalVisits === 1 ? '' : 's'} over ${state.weeks} week${state.weeks === 1 ? '' : 's'}`;
