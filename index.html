@@ -1709,12 +1709,15 @@
     }
     .inst-pills {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 4px;
       background: #ffffff;
       padding: 3px;
       border-radius: 9px;
       border: 1.5px solid var(--border);
+    }
+    .inst-pills.has-four {
+      grid-template-columns: repeat(3, 1fr);
     }
     .inst-btn {
       min-height: 34px;
@@ -1726,6 +1729,7 @@
       white-space: nowrap;
       transition: all 0.15s;
     }
+    .inst-btn.hidden { display: none; }
     .inst-btn.active {
       background: var(--sage);
       color: #ffffff;
@@ -2581,10 +2585,10 @@
 
               <!-- Inline Instalment Split Selector -->
               <div class="inst-wrap" onclick="event.stopPropagation()">
-                <div class="inst-pills" role="group" aria-label="Payment split">
+                <div id="inst-pills" class="inst-pills" role="group" aria-label="Payment split">
                   <button type="button" class="inst-btn active" data-inst="1" onclick="setInstalments(1)">Upfront</button>
                   <button type="button" class="inst-btn" data-inst="2" onclick="setInstalments(2)">2× Split</button>
-                  <button type="button" class="inst-btn" data-inst="4" onclick="setInstalments(4)">4× Split</button>
+                  <button type="button" id="inst-btn-4" class="inst-btn hidden" data-inst="4" onclick="setInstalments(4)">4× Split</button>
                 </div>
                 <p id="opt3-inst-detail" class="inst-detail">Single upfront payment of £0</p>
               </div>
@@ -4115,6 +4119,7 @@
     }
 
     function setInstalments(n) {
+      if (n === 4 && calcPricing().totalPkg <= 1000) return;
       state.instalments = n;
       state.selectedOption = 'full';
       render();
@@ -4407,6 +4412,15 @@
 
       document.getElementById('opt3-summary-bullet').textContent = `✓ All ${p.totalVisits} visit${p.totalVisits === 1 ? '' : 's'} over ${state.weeks} week${state.weeks === 1 ? '' : 's'}`;
 
+      const allowFourInst = p.totalPkg > 1000;
+      if (!allowFourInst && state.instalments === 4) {
+        state.instalments = 2;
+      }
+      const instPills = document.getElementById('inst-pills');
+      const instBtn4 = document.getElementById('inst-btn-4');
+      if (instPills) instPills.classList.toggle('has-four', allowFourInst);
+      if (instBtn4) instBtn4.classList.toggle('hidden', !allowFourInst);
+
       document.querySelectorAll('.inst-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.inst) === state.instalments);
       });
@@ -4524,9 +4538,10 @@
         if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Pool B Specialist (${p.poolBCount} × £${p.poolBRate})</span><strong>${gbp(p.poolBPkg)}</strong></div>`);
         if (state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${p.orth.label})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
         if (p.totalSaving > 0) saveMsg = `You save ${gbp(p.totalSaving)} vs. PAYG (${gbp(p.totalPayg)})`;
-        instMsg = state.instalments === 1
+        const effectiveInst = (state.instalments === 4 && p.totalPkg <= 1000) ? 2 : state.instalments;
+        instMsg = effectiveInst === 1
           ? `Payment: Upfront (${gbp(p.totalPkg)})`
-          : `Payment: ${state.instalments} × ${gbp(p.totalPkg / state.instalments)} instalments`;
+          : `Payment: ${effectiveInst} × ${gbp(p.totalPkg / effectiveInst)} instalments`;
       }
 
       document.getElementById('p-selected-opt').textContent = optLabel;
