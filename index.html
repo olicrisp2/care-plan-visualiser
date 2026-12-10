@@ -28,7 +28,7 @@
       font-weight: 700;
       background: var(--sage-tint);
       color: var(--sage-dark);
-      border: 1.5px solid var(--sage-border);
+      border: 1px solid var(--sage-border);
     }
 
     .header-actions {
@@ -47,6 +47,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      box-shadow: var(--shadow-sm);
       transition: all 0.15s ease;
     }
     .btn-header:active { transform: scale(0.98); }
@@ -54,9 +55,9 @@
     .btn-present {
       background: var(--sage-tint);
       color: var(--sage-dark);
-      border: 1.5px solid var(--sage-border);
+      border: 1px solid var(--sage-border);
     }
-    .btn-present:hover { background: #cbe7d7; }
+    .btn-present:hover { background: #dcfce7; }
     .btn-present.active {
       background: var(--sage);
       color: #ffffff;
@@ -66,9 +67,9 @@
     .btn-clear {
       background: var(--amber-tint);
       color: var(--amber-dark);
-      border: 1.5px solid var(--amber-border);
+      border: 1px solid var(--amber-border);
     }
-    .btn-clear:hover { background: #fcd88c; }
+    .btn-clear:hover { background: #fef3c7; }
 
     .btn-primary {
       min-height: 42px;
@@ -93,11 +94,12 @@
       border-radius: 10px;
       background: #ffffff;
       color: var(--text-main);
-      border: 1.5px solid var(--border-strong);
+      border: 1px solid var(--border);
       font-size: 12.5px;
       font-weight: 700;
+      box-shadow: var(--shadow-sm);
     }
-    .btn-secondary:hover { background: var(--bg-subtle); }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
 
     /* =========================================================================
        2-COLUMN IPAD LANDSCAPE WORKSPACE (LEFT 42% / RIGHT 58%)
@@ -210,7 +212,7 @@
        ========================================================================= */
     .card {
       background: var(--bg-card);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
       padding: 15px 16px;
@@ -249,7 +251,7 @@
     }
 
     .divider {
-      height: 1.5px;
+      height: 1px;
       background: var(--border);
       margin: 12px 0;
     }
@@ -279,20 +281,21 @@
       min-height: 40px;
       padding: 8px 11px;
       border-radius: 10px;
-      border: 1.5px solid var(--border-strong);
-      background: #f8faf8;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
       color: var(--text-main);
       font-size: 13.5px;
       font-weight: 600;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
     .text-input::placeholder {
       color: var(--text-faint);
       font-weight: 500;
     }
     .text-input:focus, .date-input:focus {
-      outline: 2px solid var(--teal);
+      outline: none;
       border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-tint);
       background: #ffffff;
     }
 
@@ -304,7 +307,7 @@
       font-weight: 700;
       color: var(--text-main);
       background: var(--bg-subtle);
-      border: 1.5px solid var(--border-strong);
+      border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -312,7 +315,7 @@
     }
     .btn-chip:hover {
       background: var(--teal-tint);
-      border-color: var(--teal);
+      border-color: var(--teal-border);
       color: var(--teal);
     }
 
@@ -443,7 +446,7 @@
       height: 30px;
       border-radius: 8px;
       background: #ffffff;
-      border: 1.5px solid var(--border-strong);
+      border: 1px solid var(--border-strong);
       color: var(--text-main);
       font-size: 16px;
       font-weight: 800;
@@ -610,9 +613,10 @@
 
     .nudge-card {
       background: var(--amber-tint);
-      border: 1.5px solid var(--amber-border);
+      border: 1px solid var(--amber-border);
       border-radius: var(--radius-md);
       padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
       color: var(--amber-dark);
       display: flex;
       align-items: center;
@@ -901,6 +905,22 @@
     .switch.on-teal { background: var(--teal); }
     .switch.on-teal::after { transform: translateX(14px); }
 
+    .toggle-pill.compact {
+      min-height: 36px;
+      padding: 4px 10px;
+      gap: 7px;
+      font-size: 11.5px;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .visual-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
     .visual-controls {
       display: flex;
       align-items: center;
@@ -933,7 +953,7 @@
     }
     .overlay-btn:hover {
       color: var(--teal);
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.72);
     }
     .overlay-btn.active {
       background: var(--teal);
@@ -957,10 +977,11 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
+      box-shadow: var(--shadow-sm);
       transition: all 0.15s;
     }
     .btn-expand:hover {
-      background: #d4e9e9;
+      background: #ccfbf1;
     }
 
     .svg-frame {
@@ -978,7 +999,7 @@
     }
     .svg-frame.expandable:hover {
       border-color: var(--teal-border);
-      box-shadow: 0 2px 10px rgba(15, 92, 92, 0.08);
+      box-shadow: 0 2px 10px rgba(15, 118, 110, 0.08);
     }
     .svg-frame svg {
       display: block;
@@ -1027,7 +1048,7 @@
     .cadence-group {
       display: inline-flex;
       background: var(--bg-subtle);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 3px;
       gap: 3px;
@@ -1051,7 +1072,7 @@
     .cadence-btn.active {
       background: var(--teal);
       color: #ffffff;
-      box-shadow: 0 1px 3px rgba(11, 79, 79, 0.28);
+      box-shadow: var(--shadow-sm);
     }
     .sched-actions {
       display: flex;
@@ -1068,7 +1089,7 @@
       font-weight: 800;
       background: var(--amber-tint);
       color: var(--amber-dark);
-      border: 1.5px solid var(--amber-border);
+      border: 1px solid var(--amber-border);
     }
     .sched-custom-badge.show { display: inline-flex; }
     .btn-edit-weeks {
@@ -1079,10 +1100,11 @@
       font-weight: 800;
       background: #ffffff;
       color: var(--teal);
-      border: 1.5px solid var(--teal-border);
+      border: 1px solid var(--teal-border);
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      box-shadow: var(--shadow-sm);
       transition: all 0.14s;
     }
     .btn-edit-weeks:hover { background: var(--teal-tint); }
@@ -1098,7 +1120,7 @@
       padding: 9px 11px;
       border-radius: 11px;
       background: var(--teal-tint);
-      border: 1.5px solid var(--teal-border);
+      border: 1px solid var(--teal-border);
       flex-direction: column;
       gap: 7px;
     }
@@ -1111,7 +1133,7 @@
       flex-wrap: wrap;
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--teal-dark);
+      color: var(--teal-hover);
     }
     .quick-mod-row {
       display: flex;
@@ -1126,7 +1148,7 @@
       font-weight: 700;
       background: #ffffff;
       color: var(--text-main);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -1172,7 +1194,7 @@
 
     .week-card {
       background: var(--bg-canvas);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px;
       min-height: 74px;
@@ -1180,6 +1202,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 5px;
+      box-shadow: var(--shadow-sm);
     }
     .week-card.is-pr {
       background: var(--sage-tint);
@@ -1397,10 +1420,11 @@
     .opt-card {
       position: relative;
       overflow: hidden;
-      border: 2px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 15px 15px 14px;
       background: #ffffff;
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -1408,12 +1432,12 @@
       transition: all 0.16s ease;
     }
     .opt-card.opt-payg {
-      background: #f9faf9;
+      background: #F8FAFC;
     }
     .opt-card.opt-recommended {
       border-color: var(--teal-border);
-      background: linear-gradient(180deg, #f3fbf8 0%, #ffffff 42%);
-      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.10);
+      background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 42%);
+      box-shadow: 0 3px 12px rgba(15, 118, 110, 0.08);
       padding-top: 19px;
     }
     .opt-card.opt-recommended::before {
@@ -1427,14 +1451,14 @@
     }
     .opt-card:hover { border-color: var(--border-strong); }
     .opt-card.selected {
-      border-color: var(--teal);
+      border: 2px solid var(--teal);
       background: var(--teal-tint);
-      box-shadow: 0 0 0 1px var(--teal), 0 8px 20px rgba(11, 82, 84, 0.14);
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.12);
     }
     .opt-card.opt-recommended.selected {
-      border-color: var(--sage);
-      background: linear-gradient(180deg, #e7f8f2 0%, #f4fbf8 100%);
-      box-shadow: 0 0 0 1px var(--sage), 0 10px 24px rgba(4, 120, 87, 0.17);
+      border: 2px solid var(--sage);
+      background: linear-gradient(180deg, #F0FDF4 0%, #F0FDFA 100%);
+      box-shadow: 0 8px 22px rgba(21, 128, 61, 0.14);
     }
     .opt-card.hidden-card { display: none; }
 
@@ -1598,7 +1622,7 @@
       background: #ffffff;
       padding: 3px;
       border-radius: 9px;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
     }
     .inst-pills.has-four {
       grid-template-columns: repeat(3, 1fr);
@@ -1873,7 +1897,7 @@
     .explainers-bar {
       flex-shrink: 0;
       background: var(--bg-card);
-      border-bottom: 2px solid var(--border);
+      border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
       padding: 10px 18px;
       display: flex;
@@ -1928,12 +1952,13 @@
       border-radius: 10px;
       background: #ffffff;
       color: var(--teal);
-      border: 1.5px solid var(--teal-border);
+      border: 1px solid var(--teal-border);
       font-size: 12.5px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      box-shadow: var(--shadow-sm);
       transition: all 0.15s;
     }
     .btn-exp-pdf:hover {
@@ -1974,7 +1999,7 @@
        PIN-LOCKED CLINIC SETTINGS MODAL (ZERO-PHI CONFIG ONLY)
        ========================================================================= */
     .settings-dialog {
-      max-width: 780px;
+      max-width: 820px;
     }
 
     .settings-body {
@@ -1990,7 +2015,8 @@
       padding: 20px 18px;
       border-radius: var(--radius-md);
       background: var(--bg-canvas);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -2004,7 +2030,7 @@
       border-radius: 12px;
       background: var(--teal-tint);
       color: var(--teal);
-      border: 1.5px solid var(--teal-border);
+      border: 1px solid var(--teal-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2033,7 +2059,7 @@
       letter-spacing: 0.35em;
       padding: 8px 12px 8px 18px;
       border-radius: 10px;
-      border: 2px solid var(--border-strong);
+      border: 1px solid var(--border-strong);
       background: #ffffff;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
@@ -2108,7 +2134,7 @@
       min-height: 36px;
       padding: 6px 9px;
       border-radius: 8px;
-      border: 1.5px solid var(--border-strong);
+      border: 1px solid var(--border-strong);
       background: #ffffff;
       color: var(--text-main);
       font-size: 13px;
@@ -2131,7 +2157,7 @@
     .settings-mod-head,
     .settings-mod-row {
       display: grid;
-      grid-template-columns: 18px 1.6fr 1.15fr 0.75fr;
+      grid-template-columns: 18px 1.5fr 1.1fr 0.65fr 92px;
       gap: 8px;
       align-items: center;
     }
@@ -2150,7 +2176,7 @@
       min-height: 35px;
       padding: 5px 8px;
       border-radius: 8px;
-      border: 1.5px solid var(--border-strong);
+      border: 1px solid var(--border-strong);
       background: #ffffff;
       color: var(--text-main);
       font-size: 12.5px;
@@ -2160,6 +2186,45 @@
       outline: none;
       border-color: var(--teal);
       box-shadow: 0 0 0 2px var(--teal-tint);
+    }
+    .settings-mod-row.is-disabled input {
+      opacity: 0.5;
+      background: var(--bg-subtle);
+    }
+
+    .svc-toggle-btn {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-soft);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .svc-toggle-btn.is-on {
+      background: var(--sage-tint);
+      border-color: var(--sage-border);
+      color: var(--sage-dark);
+    }
+    .svc-toggle-btn .svc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-faint);
+    }
+    .svc-toggle-btn.is-on .svc-dot {
+      background: var(--sage);
+    }
+
+    .orth-rates-wrap.is-disabled {
+      opacity: 0.5;
     }
 
     .settings-sync-row {
@@ -2202,8 +2267,8 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding-top: 6px;
-      border-top: 1.5px solid var(--border);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
     }
 
     .btn-danger-soft {
@@ -2212,13 +2277,13 @@
       border-radius: 9px;
       background: var(--amber-tint);
       color: var(--amber-dark);
-      border: 1.5px solid var(--amber-border);
+      border: 1px solid var(--amber-border);
       font-size: 12.2px;
       font-weight: 700;
     }
-    .btn-danger-soft:hover { background: #fcd88c; }
+    .btn-danger-soft:hover { background: #fef3c7; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .settings-body { padding: 14px 12px 18px; }
       .settings-rates-grid,
       .settings-rates-grid.cols-2 {
@@ -2234,6 +2299,9 @@
       }
       .settings-mod-row .mod-inp-name {
         grid-column: 2 / span 2;
+      }
+      .settings-mod-row .svc-toggle-btn {
+        grid-column: 1 / span 3;
       }
     }
 
@@ -2540,129 +2608,139 @@
         </div>
 
         <!-- 4. Modality Steppers & Pricing Pools -->
-        <div class="card">
-          <div class="card-head">
+        <div id="pools-card" class="card">
+          <div id="pool-a-section">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Pool A — Core (Mixable)</h2>
+                <p id="pool-a-sub" class="card-sub"></p>
+              </div>
+              <span id="pool-a-badge" class="pool-badge">0 sessions</span>
+            </div>
+
             <div>
-              <h2 class="card-title">Pool A — Core (Mixable)</h2>
-              <p id="pool-a-sub" class="card-sub"></p>
-            </div>
-            <span id="pool-a-badge" class="pool-badge">0 sessions</span>
-          </div>
-
-          <div>
-            <div class="mod-row">
-              <div class="mod-info">
-                <span class="dot" style="background:#0f5c5c;"></span>
-                <div>
-                  <p id="mod-name-adjustments" class="mod-name">Adjustments</p>
-                  <p id="mod-sub-adjustments" class="mod-sub">15m appointment</p>
+              <div id="mod-row-adjustments" class="mod-row">
+                <div class="mod-info">
+                  <span class="dot" style="background:#0F766E;"></span>
+                  <div>
+                    <p id="mod-name-adjustments" class="mod-name">Adjustments</p>
+                    <p id="mod-sub-adjustments" class="mod-sub">15m appointment</p>
+                  </div>
+                </div>
+                <div class="stepper">
+                  <button type="button" id="btn-minus-adjustments" class="step-btn step-minus" aria-label="Decrease Adjustments" onclick="stepMod('adjustments', -1)">−</button>
+                  <span id="val-adjustments" class="step-val">0</span>
+                  <button type="button" id="btn-plus-adjustments" class="step-btn step-plus" aria-label="Increase Adjustments" onclick="stepMod('adjustments', 1)">+</button>
                 </div>
               </div>
-              <div class="stepper">
-                <button type="button" id="btn-minus-adjustments" class="step-btn step-minus" aria-label="Decrease Adjustments" onclick="stepMod('adjustments', -1)">−</button>
-                <span id="val-adjustments" class="step-val">0</span>
-                <button type="button" id="btn-plus-adjustments" class="step-btn step-plus" aria-label="Increase Adjustments" onclick="stepMod('adjustments', 1)">+</button>
-              </div>
-            </div>
 
-            <div class="mod-row">
-              <div class="mod-info">
-                <span class="dot" style="background:#2d6a4f;"></span>
-                <div>
-                  <p id="mod-name-rehab30" class="mod-name">Massage &amp; Sports Rehab</p>
-                  <p id="mod-sub-rehab30" class="mod-sub">30m appointment</p>
+              <div id="mod-row-rehab30" class="mod-row">
+                <div class="mod-info">
+                  <span class="dot" style="background:#15803D;"></span>
+                  <div>
+                    <p id="mod-name-rehab30" class="mod-name">Massage &amp; Sports Rehab</p>
+                    <p id="mod-sub-rehab30" class="mod-sub">30m appointment</p>
+                  </div>
+                </div>
+                <div class="stepper">
+                  <button type="button" id="btn-minus-rehab30" class="step-btn step-minus" aria-label="Decrease Massage &amp; Sports Rehab" onclick="stepMod('rehab30', -1)">−</button>
+                  <span id="val-rehab30" class="step-val">0</span>
+                  <button type="button" id="btn-plus-rehab30" class="step-btn step-plus" aria-label="Increase Massage &amp; Sports Rehab" onclick="stepMod('rehab30', 1)">+</button>
                 </div>
               </div>
-              <div class="stepper">
-                <button type="button" id="btn-minus-rehab30" class="step-btn step-minus" aria-label="Decrease Massage &amp; Sports Rehab" onclick="stepMod('rehab30', -1)">−</button>
-                <span id="val-rehab30" class="step-val">0</span>
-                <button type="button" id="btn-plus-rehab30" class="step-btn step-plus" aria-label="Increase Massage &amp; Sports Rehab" onclick="stepMod('rehab30', 1)">+</button>
-              </div>
-            </div>
 
-            <div class="mod-row">
-              <div class="mod-info">
-                <span class="dot" style="background:#3b6e8c;"></span>
-                <div>
-                  <p id="mod-name-decompression" class="mod-name">Decompression</p>
-                  <p id="mod-sub-decompression" class="mod-sub">30m appointment</p>
+              <div id="mod-row-decompression" class="mod-row">
+                <div class="mod-info">
+                  <span class="dot" style="background:#3b6e8c;"></span>
+                  <div>
+                    <p id="mod-name-decompression" class="mod-name">Decompression</p>
+                    <p id="mod-sub-decompression" class="mod-sub">30m appointment</p>
+                  </div>
                 </div>
-              </div>
-              <div class="stepper">
-                <button type="button" id="btn-minus-decompression" class="step-btn step-minus" aria-label="Decrease Decompression" onclick="stepMod('decompression', -1)">−</button>
-                <span id="val-decompression" class="step-val">0</span>
-                <button type="button" id="btn-plus-decompression" class="step-btn step-plus" aria-label="Increase Decompression" onclick="stepMod('decompression', 1)">+</button>
+                <div class="stepper">
+                  <button type="button" id="btn-minus-decompression" class="step-btn step-minus" aria-label="Decrease Decompression" onclick="stepMod('decompression', -1)">−</button>
+                  <span id="val-decompression" class="step-val">0</span>
+                  <button type="button" id="btn-plus-decompression" class="step-btn step-plus" aria-label="Increase Decompression" onclick="stepMod('decompression', 1)">+</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="divider"></div>
+          <div id="pool-divider-ab" class="divider"></div>
 
-          <div class="card-head">
+          <div id="pool-b-section">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Pool B — Specialist (Mixable)</h2>
+                <p id="pool-b-sub" class="card-sub"></p>
+              </div>
+              <span id="pool-b-badge" class="pool-badge">0 sessions</span>
+            </div>
+
             <div>
-              <h2 class="card-title">Pool B — Specialist (Mixable)</h2>
-              <p id="pool-b-sub" class="card-sub"></p>
-            </div>
-            <span id="pool-b-badge" class="pool-badge">0 sessions</span>
-          </div>
-
-          <div>
-            <div class="mod-row">
-              <div class="mod-info">
-                <span class="dot" style="background:#9c5a6c;"></span>
-                <div>
-                  <p id="mod-name-massage60" class="mod-name">60m Sports Massage</p>
-                  <p id="mod-sub-massage60" class="mod-sub">60m appointment</p>
+              <div id="mod-row-massage60" class="mod-row">
+                <div class="mod-info">
+                  <span class="dot" style="background:#9c5a6c;"></span>
+                  <div>
+                    <p id="mod-name-massage60" class="mod-name">60m Sports Massage</p>
+                    <p id="mod-sub-massage60" class="mod-sub">60m appointment</p>
+                  </div>
+                </div>
+                <div class="stepper">
+                  <button type="button" id="btn-minus-massage60" class="step-btn step-minus" aria-label="Decrease 60m Sports Massage" onclick="stepMod('massage60', -1)">−</button>
+                  <span id="val-massage60" class="step-val">0</span>
+                  <button type="button" id="btn-plus-massage60" class="step-btn step-plus" aria-label="Increase 60m Sports Massage" onclick="stepMod('massage60', 1)">+</button>
                 </div>
               </div>
-              <div class="stepper">
-                <button type="button" id="btn-minus-massage60" class="step-btn step-minus" aria-label="Decrease 60m Sports Massage" onclick="stepMod('massage60', -1)">−</button>
-                <span id="val-massage60" class="step-val">0</span>
-                <button type="button" id="btn-plus-massage60" class="step-btn step-plus" aria-label="Increase 60m Sports Massage" onclick="stepMod('massage60', 1)">+</button>
-              </div>
-            </div>
 
-            <div class="mod-row">
-              <div class="mod-info">
-                <span class="dot" style="background:#c26d2d;"></span>
-                <div>
-                  <p id="mod-name-shockwave" class="mod-name">Shockwave Therapy</p>
-                  <p id="mod-sub-shockwave" class="mod-sub">30m appointment</p>
+              <div id="mod-row-shockwave" class="mod-row">
+                <div class="mod-info">
+                  <span class="dot" style="background:#c26d2d;"></span>
+                  <div>
+                    <p id="mod-name-shockwave" class="mod-name">Shockwave Therapy</p>
+                    <p id="mod-sub-shockwave" class="mod-sub">30m appointment</p>
+                  </div>
+                </div>
+                <div class="stepper">
+                  <button type="button" id="btn-minus-shockwave" class="step-btn step-minus" aria-label="Decrease Shockwave Therapy" onclick="stepMod('shockwave', -1)">−</button>
+                  <span id="val-shockwave" class="step-val">0</span>
+                  <button type="button" id="btn-plus-shockwave" class="step-btn step-plus" aria-label="Increase Shockwave Therapy" onclick="stepMod('shockwave', 1)">+</button>
                 </div>
               </div>
-              <div class="stepper">
-                <button type="button" id="btn-minus-shockwave" class="step-btn step-minus" aria-label="Decrease Shockwave Therapy" onclick="stepMod('shockwave', -1)">−</button>
-                <span id="val-shockwave" class="step-val">0</span>
-                <button type="button" id="btn-plus-shockwave" class="step-btn step-plus" aria-label="Increase Shockwave Therapy" onclick="stepMod('shockwave', 1)">+</button>
-              </div>
-            </div>
 
-            <div class="mod-row">
-              <div class="mod-info">
-                <span class="dot" style="background:#6d597a;"></span>
-                <div>
-                  <p id="mod-name-stimpod" class="mod-name">Stimpod</p>
-                  <p id="mod-sub-stimpod" class="mod-sub">30m appointment</p>
+              <div id="mod-row-stimpod" class="mod-row">
+                <div class="mod-info">
+                  <span class="dot" style="background:#6d597a;"></span>
+                  <div>
+                    <p id="mod-name-stimpod" class="mod-name">Stimpod</p>
+                    <p id="mod-sub-stimpod" class="mod-sub">30m appointment</p>
+                  </div>
                 </div>
-              </div>
-              <div class="stepper">
-                <button type="button" id="btn-minus-stimpod" class="step-btn step-minus" aria-label="Decrease Stimpod" onclick="stepMod('stimpod', -1)">−</button>
-                <span id="val-stimpod" class="step-val">0</span>
-                <button type="button" id="btn-plus-stimpod" class="step-btn step-plus" aria-label="Increase Stimpod" onclick="stepMod('stimpod', 1)">+</button>
+                <div class="stepper">
+                  <button type="button" id="btn-minus-stimpod" class="step-btn step-minus" aria-label="Decrease Stimpod" onclick="stepMod('stimpod', -1)">−</button>
+                  <span id="val-stimpod" class="step-val">0</span>
+                  <button type="button" id="btn-plus-stimpod" class="step-btn step-plus" aria-label="Increase Stimpod" onclick="stepMod('stimpod', 1)">+</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="divider"></div>
+          <div id="pool-divider-bc" class="divider"></div>
 
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">Pool C — Orthotics (Fixed)</h2>
-              <p id="pool-c-sub" class="card-sub"></p>
+          <div id="pool-c-section">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Pool C — Orthotics (Fixed)</h2>
+                <p id="pool-c-sub" class="card-sub"></p>
+              </div>
+              <span id="pool-c-badge" class="pool-badge">£0</span>
             </div>
-            <span id="pool-c-badge" class="pool-badge">£0</span>
+            <div id="orthotics-buttons" class="orth-grid"></div>
           </div>
-          <div id="orthotics-buttons" class="orth-grid"></div>
+
+          <p id="all-services-disabled-note" style="display:none; margin:4px 0; font-size:12.5px; color:var(--text-soft); text-align:center;">
+            All services are currently disabled in Clinic Settings. Open Menu → Clinic Settings to re-enable services.
+          </p>
 
           <!-- Smart Pricing-Cliff Nudge Banners -->
           <div id="nudge-stack" class="nudge-stack" aria-live="polite"></div>
@@ -2750,19 +2828,26 @@
             <div class="visual-controls">
               <div class="overlay-seg" role="radiogroup" aria-label="Roadmap clinical overlay">
                 <button type="button" class="overlay-btn active" data-overlay="standard" role="radio" aria-checked="true" onclick="setRoadmapOverlay('standard')">Standard</button>
-                <button type="button" class="overlay-btn" data-overlay="capacity" role="radio" aria-checked="false" onclick="setRoadmapOverlay('capacity')">Capacity Gap &amp; Phases</button>
+                <button type="button" class="overlay-btn" data-overlay="capacity" role="radio" aria-checked="false" onclick="setRoadmapOverlay('capacity')">Capacity Gap</button>
                 <button type="button" class="overlay-btn mode-amber" data-overlay="boombust" role="radio" aria-checked="false" onclick="setRoadmapOverlay('boombust')">Boom–Bust</button>
               </div>
 
-              <button type="button" class="btn-expand" onclick="openRoadmapModal()" aria-label="Expand roadmap chart">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="15 3 21 3 21 9"/>
-                  <polyline points="9 21 3 21 3 15"/>
-                  <line x1="21" y1="3" x2="14" y2="10"/>
-                  <line x1="3" y1="21" x2="10" y2="14"/>
-                </svg>
-                Expand View
-              </button>
+              <div class="visual-controls-right">
+                <div id="pr-labels-toggle-main" class="toggle-pill compact" role="switch" aria-checked="true" tabindex="0" onclick="togglePrLabels()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePrLabels();}">
+                  <span class="toggle-text">Show PR1/PR2 Labels</span>
+                  <span class="switch on-teal pr-labels-switch"></span>
+                </div>
+
+                <button type="button" class="btn-expand" onclick="openRoadmapModal()" aria-label="Expand roadmap chart">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"/>
+                    <polyline points="9 21 3 21 3 15"/>
+                    <line x1="21" y1="3" x2="14" y2="10"/>
+                    <line x1="3" y1="21" x2="10" y2="14"/>
+                  </svg>
+                  Expand View
+                </button>
+              </div>
             </div>
           </div>
 
@@ -2939,10 +3024,16 @@
         <div class="roadmap-modal-bar">
           <div class="overlay-seg" role="radiogroup" aria-label="Expanded roadmap overlay">
             <button type="button" class="overlay-btn active" data-overlay="standard" role="radio" aria-checked="true" onclick="setRoadmapOverlay('standard')">Standard</button>
-            <button type="button" class="overlay-btn" data-overlay="capacity" role="radio" aria-checked="false" onclick="setRoadmapOverlay('capacity')">Capacity Gap &amp; Phases</button>
+            <button type="button" class="overlay-btn" data-overlay="capacity" role="radio" aria-checked="false" onclick="setRoadmapOverlay('capacity')">Capacity Gap</button>
             <button type="button" class="overlay-btn mode-amber" data-overlay="boombust" role="radio" aria-checked="false" onclick="setRoadmapOverlay('boombust')">Boom–Bust</button>
           </div>
-          <span class="roadmap-pan-hint">Swipe chart sideways or tap Zoom for detail</span>
+          <div class="visual-controls-right">
+            <div id="pr-labels-toggle-modal" class="toggle-pill compact" role="switch" aria-checked="true" tabindex="0" onclick="togglePrLabels()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePrLabels();}">
+              <span class="toggle-text">Show PR1/PR2 Labels</span>
+              <span class="switch on-teal pr-labels-switch"></span>
+            </div>
+            <span class="roadmap-pan-hint">Swipe chart sideways or tap Zoom for detail</span>
+          </div>
         </div>
 
         <div id="rm-modal-stage" class="roadmap-modal-stage"></div>
@@ -3052,7 +3143,10 @@
           <div class="settings-sec">
             <div class="settings-sec-head">
               <h3 class="settings-sec-title">2. Pool B — Specialist &amp; Pool C — Orthotics Rates (£)</h3>
-              <p class="settings-sec-sub">Updates all Specialist tiers, Orthotics buttons, and printouts</p>
+              <button type="button" id="cfg-poolC-toggle" class="svc-toggle-btn is-on" role="switch" aria-checked="true" onclick="toggleSettingsOrthotics()">
+                <span class="svc-dot"></span>
+                <span id="cfg-poolC-toggle-lbl">Orthotics: Enabled</span>
+              </button>
             </div>
             <div class="settings-rates-grid cols-2">
               <div class="settings-field">
@@ -3064,7 +3158,7 @@
                 <input id="cfg-poolB-tier1" type="number" min="0" step="0.5" inputmode="decimal" />
               </div>
             </div>
-            <div class="settings-rates-grid">
+            <div id="cfg-orth-rates-wrap" class="settings-rates-grid orth-rates-wrap">
               <div class="settings-field">
                 <label for="cfg-poolC-fitting">Orthotics: Fitting Only £</label>
                 <input id="cfg-poolC-fitting" type="number" min="0" step="1" inputmode="decimal" />
@@ -3084,7 +3178,7 @@
           <div class="settings-sec">
             <div class="settings-sec-head">
               <h3 class="settings-sec-title">3. Services &amp; Modalities (Pool A &amp; Pool B)</h3>
-              <p class="settings-sec-sub">Edit display name, schedule pill short label, and appointment duration</p>
+              <p class="settings-sec-sub">Edit names/durations or toggle any service Enabled / Disabled (reversible)</p>
             </div>
             <div class="settings-mod-table">
               <div class="settings-mod-head">
@@ -3092,6 +3186,7 @@
                 <span>Service Name</span>
                 <span>Short Pill Label</span>
                 <span>Duration</span>
+                <span>Status</span>
               </div>
               <div id="settings-modalities-list" style="display:flex; flex-direction:column; gap:8px;"></div>
             </div>
@@ -3316,8 +3411,8 @@
     const CLINIC_CONFIG_KEY = 'west_clinic_config_v1';
 
     const MODALITY_META = {
-      adjustments:   { key: 'adjustments',   pool: 'A', color: '#0f5c5c' },
-      rehab30:       { key: 'rehab30',       pool: 'A', color: '#2d6a4f' },
+      adjustments:   { key: 'adjustments',   pool: 'A', color: '#0F766E' },
+      rehab30:       { key: 'rehab30',       pool: 'A', color: '#15803D' },
       decompression: { key: 'decompression', pool: 'A', color: '#3b6e8c' },
       massage60:     { key: 'massage60',     pool: 'B', color: '#9c5a6c' },
       shockwave:     { key: 'shockwave',     pool: 'B', color: '#c26d2d' },
@@ -3328,17 +3423,16 @@
       pin: '2026',
       poolA: { payg: 70, tier1: 60, tier2: 50 },
       poolB: { payg: 100, tier1: 80 },
-      poolC: { fitting: 20, pair1: 350, pair2: 500 },
+      poolC: { enabled: true, fitting: 20, pair1: 350, pair2: 500 },
       modalities: {
-        adjustments:   { name: 'Adjustments',            short: 'Adj (15m)',     dur: '15m' },
-        rehab30:       { name: 'Massage & Sports Rehab', short: 'Rehab (30m)',   dur: '30m' },
-        decompression: { name: 'Decompression',          short: 'Decomp (30m)',  dur: '30m' },
-        massage60:     { name: '60m Sports Massage',     short: 'Massage (60m)', dur: '60m' },
-        shockwave:     { name: 'Shockwave Therapy',      short: 'rESWT (30m)',   dur: '30m' },
-        stimpod:       { key: 'stimpod', name: 'Stimpod', short: 'Stimpod (30m)', dur: '30m' }
+        adjustments:   { name: 'Adjustments',            short: 'Adj (15m)',     dur: '15m', enabled: true },
+        rehab30:       { name: 'Massage & Sports Rehab', short: 'Rehab (30m)',   dur: '30m', enabled: true },
+        decompression: { name: 'Decompression',          short: 'Decomp (30m)',  dur: '30m', enabled: true },
+        massage60:     { name: '60m Sports Massage',     short: 'Massage (60m)', dur: '60m', enabled: true },
+        shockwave:     { name: 'Shockwave Therapy',      short: 'rESWT (30m)',   dur: '30m', enabled: true },
+        stimpod:       { name: 'Stimpod',                short: 'Stimpod (30m)', dur: '30m', enabled: true }
       }
     };
-    delete DEFAULT_CLINIC_CONFIG.modalities.stimpod.key;
 
     function cloneDefaultClinicConfig() {
       return JSON.parse(JSON.stringify(DEFAULT_CLINIC_CONFIG));
@@ -3373,6 +3467,7 @@
         base.poolB.tier1 = parseNonNegRate(raw.poolB.tier1, base.poolB.tier1);
       }
       if (raw.poolC && typeof raw.poolC === 'object') {
+        if (typeof raw.poolC.enabled === 'boolean') base.poolC.enabled = raw.poolC.enabled;
         base.poolC.fitting = parseNonNegRate(raw.poolC.fitting, base.poolC.fitting);
         base.poolC.pair1   = parseNonNegRate(raw.poolC.pair1,   base.poolC.pair1);
         base.poolC.pair2   = parseNonNegRate(raw.poolC.pair2,   base.poolC.pair2);
@@ -3384,6 +3479,9 @@
             base.modalities[k].name  = parseCleanStr(src.name,  base.modalities[k].name,  48);
             base.modalities[k].short = parseCleanStr(src.short, base.modalities[k].short, 28);
             base.modalities[k].dur   = parseCleanStr(src.dur,   base.modalities[k].dur,   24);
+            if (typeof src.enabled === 'boolean') {
+              base.modalities[k].enabled = src.enabled;
+            }
           }
         });
       }
@@ -3425,6 +3523,7 @@
           name: mCfg.name,
           short: mCfg.short,
           dur: mCfg.dur,
+          enabled: mCfg.enabled !== false,
           pool: meta.pool,
           payg: paygRate,
           color: meta.color
@@ -3435,8 +3534,8 @@
       const waivedText = fit > 0 ? ` (${gbp(fit)} waived)` : '';
       ORTHOTICS.length = 0;
       ORTHOTICS.push(
-        { id: 'none',    label: 'None',         priceText: gbp(0),           price: 0,               desc: 'None' },
-        { id: 'fitting', label: 'Fitting Only', priceText: gbp(fit),         price: fit,             desc: `Orthotics Fitting Only (30m) — ${gbp(fit)}` },
+        { id: 'none',    label: 'None',         priceText: gbp(0),               price: 0,               desc: 'None' },
+        { id: 'fitting', label: 'Fitting Only', priceText: gbp(fit),             price: fit,             desc: `Orthotics Fitting Only (30m) — ${gbp(fit)}` },
         { id: 'pair1',   label: '1 Pair',       priceText: gbp(cfg.poolC.pair1), price: cfg.poolC.pair1, desc: `Orthotics Fitting + 1 Pair (30m) — ${gbp(cfg.poolC.pair1)}${waivedText}` },
         { id: 'pair2',   label: '2 Pairs',      priceText: gbp(cfg.poolC.pair2), price: cfg.poolC.pair2, desc: `Orthotics Fitting + 2 Pairs (30m) — ${gbp(cfg.poolC.pair2)}${waivedText}` }
       );
@@ -3477,6 +3576,7 @@
       scheduleEditOpen: false,
       quickAddMod: 'adjustments',
       roadmapOverlay: 'standard', // 'standard' | 'capacity' | 'boombust'
+      showPrLabels: true,         // ON by default; synced across main, lightbox & A4 print
       roadmapModalOpen: false,
       roadmapZoomed: false,
       patientView: false,
@@ -3484,6 +3584,40 @@
       selectedOption: 'full', // 'payg' | 'starter' | 'full'
       instalments: 1          // 1 | 2 | 4
     };
+
+    function getEnabledModalities(pool) {
+      return Object.values(MODALITIES).filter(m => m.enabled && (!pool || m.pool === pool));
+    }
+
+    function sanitizeStateAgainstConfig() {
+      Object.keys(MODALITY_META).forEach(k => {
+        if (!MODALITIES[k] || !MODALITIES[k].enabled) {
+          state.counts[k] = 0;
+        }
+      });
+
+      if (Array.isArray(state.customWeeks)) {
+        state.customWeeks = state.customWeeks.map(wkArr =>
+          wkArr.filter(modKey => MODALITIES[modKey] && MODALITIES[modKey].enabled)
+        );
+      }
+
+      if (!clinicConfig.poolC.enabled) {
+        state.orthotics = 'none';
+      }
+
+      const enabledAll = getEnabledModalities();
+      if (!state.quickAddMod || !MODALITIES[state.quickAddMod] || !MODALITIES[state.quickAddMod].enabled) {
+        state.quickAddMod = enabledAll.length ? enabledAll[0].key : null;
+      }
+
+      if (enabledAll.length === 0 && state.selectedOption === 'starter') {
+        state.selectedOption = 'full';
+        state.showStarter = false;
+      }
+    }
+
+    sanitizeStateAgainstConfig();
 
     let toastTimer = null;
     let lastWipedSnapshot = null;
@@ -3525,7 +3659,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // DYNAMIC PRICING ENGINE (100% DRIVEN BY ACTIVE CLINIC CONFIG)
+    // DYNAMIC PRICING ENGINE (100% DRIVEN BY ACTIVE CLINIC CONFIG & ENABLED SERVICES)
     // -------------------------------------------------------------------------
     function calcPricing() {
       const c = state.counts;
@@ -3535,33 +3669,42 @@
       const rB0 = clinicConfig.poolB.payg;
       const rB1 = clinicConfig.poolB.tier1;
 
-      const poolACount = c.adjustments + c.rehab30 + c.decompression;
+      const enabledA = getEnabledModalities('A');
+      const enabledB = getEnabledModalities('B');
+      const hasPoolA = enabledA.length > 0;
+      const hasPoolB = enabledB.length > 0;
+      const hasPoolC = clinicConfig.poolC.enabled !== false;
+
+      const poolACount = enabledA.reduce((sum, m) => sum + (c[m.key] || 0), 0);
       const poolARate = poolACount >= 16 ? rA2 : (poolACount >= 6 ? rA1 : rA0);
       const poolAPayg = poolACount * rA0;
       const poolAPkg = poolACount * poolARate;
 
-      const poolBCount = c.massage60 + c.shockwave + c.stimpod;
+      const poolBCount = enabledB.reduce((sum, m) => sum + (c[m.key] || 0), 0);
       const poolBRate = poolBCount >= 6 ? rB1 : rB0;
       const poolBPayg = poolBCount * rB0;
       const poolBPkg = poolBCount * poolBRate;
 
-      const orth = ORTHOTICS.find(o => o.id === state.orthotics) || ORTHOTICS[0];
-      const poolCPrice = orth.price;
+      const effectiveOrthId = hasPoolC ? state.orthotics : 'none';
+      const orth = ORTHOTICS.find(o => o.id === effectiveOrthId) || ORTHOTICS[0];
+      const poolCPrice = hasPoolC ? orth.price : 0;
 
-      const totalVisits = poolACount + poolBCount + (state.orthotics !== 'none' ? 1 : 0);
+      const totalVisits = poolACount + poolBCount + (effectiveOrthId !== 'none' ? 1 : 0);
       const totalPayg = poolAPayg + poolBPayg + poolCPrice;
       const totalPkg = poolAPkg + poolBPkg + poolCPrice;
       const totalSaving = Math.max(0, totalPayg - totalPkg);
 
-      // Dynamic 6-Session Starter Block based on primary pool in the plan
-      const starterPool = poolBCount > poolACount ? 'B' : 'A';
+      // Dynamic 6-Session Starter Block respecting enabled pools only
+      const starterAvailable = hasPoolA || hasPoolB;
+      const starterPool = (hasPoolB && (!hasPoolA || poolBCount > poolACount)) ? 'B' : 'A';
       const starterPaygRate = starterPool === 'B' ? rB0 : rA0;
       const starterRate = starterPool === 'B' ? rB1 : rA1;
-      const starterPayg = 6 * starterPaygRate;
-      const starterTotal = 6 * starterRate;
+      const starterPayg = starterAvailable ? 6 * starterPaygRate : 0;
+      const starterTotal = starterAvailable ? 6 * starterRate : 0;
       const starterSave = Math.max(0, starterPayg - starterTotal);
 
       return {
+        hasPoolA, hasPoolB, hasPoolC, starterAvailable,
         poolACount, poolARate, poolAPayg, poolAPkg,
         poolAPaygRate: rA0, poolATier1Rate: rA1, poolATier2Rate: rA2,
         poolBCount, poolBRate, poolBPayg, poolBPkg,
@@ -3573,10 +3716,9 @@
     }
 
     function getPrimaryModality(pool) {
-      const keys = pool === 'A'
-        ? ['adjustments', 'rehab30', 'decompression']
-        : ['shockwave', 'stimpod', 'massage60'];
-      return keys.reduce((best, k) => state.counts[k] > state.counts[best] ? k : best, keys[0]);
+      const enabledKeys = getEnabledModalities(pool).map(m => m.key);
+      if (!enabledKeys.length) return null;
+      return enabledKeys.reduce((best, k) => state.counts[k] > state.counts[best] ? k : best, enabledKeys[0]);
     }
 
     function getPlanHeadingLabel() {
@@ -3884,7 +4026,10 @@
     }
 
     // -------------------------------------------------------------------------
-    // DUAL-LAYER BIOLOGICAL GUIDED RECOVERY ROADMAP SVG (ZERO-OVERLAP SWIMLANES)
+    // DE-CLUTTERED 3-LAYER GUIDED RECOVERY ROADMAP SVG (viewBox="0 0 760 285")
+    // Layer 1: Always-visible 3 Phases of Healing tint bands & top phase pills
+    // Layer 2: Clean recovery curve (#0F766E -> dashed #15803D) + overlays + toggleable PR1/PR2
+    // Layer 3: Unified linear Weeks X-axis + sleek single Clinic Plan span bar
     // -------------------------------------------------------------------------
     function generateDualLayerSVG(prefix, opts = {}) {
       const starterMode = Boolean(opts.starterMode);
@@ -3893,8 +4038,9 @@
       const pr1 = starterMode ? 4 : dates.pr1Week;
       const pr2 = dates.pr2Week;
       const overlay = state.roadmapOverlay;
+      const showPrLabels = state.showPrLabels !== false;
 
-      // Single consistent linear Weeks X-axis across Standard, Capacity Gap & Phases, and Boom-Bust
+      // Single consistent linear Weeks X-axis across Standard, Capacity Gap, and Boom-Bust
       let axisMaxWeeks = 16;
       if (starterMode || weeks <= 2) {
         axisMaxWeeks = 12;
@@ -3907,7 +4053,7 @@
       }
 
       const xStart = 96;
-      const xEnd = 732;
+      const xEnd = 736;
       const spanW = xEnd - xStart;
 
       function fracOfWeek(wk) {
@@ -3918,18 +4064,18 @@
       const xClinicEnd = xStart + clinicFrac * spanW;
       const clinicBarW = xClinicEnd - xStart;
 
-      // Curve Plot Band C lives strictly within y = 98 .. 214 (never enters Milestone Lane y <= 70)
+      // Curve plot band strictly in y = 94 .. 212 (clear of Phase pills y=6..26 and PR1/PR2 lane y=34..68)
       function ptAt(frac) {
         const x = xStart + frac * spanW;
         const s = 1 / (1 + Math.exp(-4.6 * (frac - 0.42)));
         const s0 = 1 / (1 + Math.exp(-4.6 * (0 - 0.42)));
         const s1 = 1 / (1 + Math.exp(-4.6 * (1 - 0.42)));
         const norm = (s - s0) / (s1 - s0);
-        const y = 212 - norm * 114;
+        const y = 210 - norm * 114;
         return { x, y };
       }
 
-      // Pain settles early across Wks 1-5 on the real Weeks axis (steepest drop by Wk 3-4)
+      // Pain settles early across Wks 1-5 on the real Weeks axis
       function painPtAt(frac) {
         const wk = frac * axisMaxWeeks;
         const x = xStart + frac * spanW;
@@ -3937,70 +4083,63 @@
         const r0 = 1 / (1 + Math.exp(0.68 * (0 - 3.1)));
         const r1 = 1 / (1 + Math.exp(0.68 * (axisMaxWeeks - 3.1)));
         const norm = (raw - r1) / (r0 - r1);
-        const y = 214 - norm * 112;
+        const y = 212 - norm * 112;
         return { x, y };
       }
 
-      // Full biological adaptation curve (dashed sage beyond PR2 into Wellness Care)
-      let bioCurveD = '';
-      for (let i = 0; i <= 60; i++) {
-        const pt = ptAt(i / 60);
-        bioCurveD += (i === 0 ? `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}` : ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
-      }
+      // Layer 1 (Always Visible): 3 Phases of Healing (Wks 1-3, 3-8, 8+)
+      const xP1 = xStart + fracOfWeek(3) * spanW;
+      const xP2 = xStart + fracOfWeek(8) * spanW;
+      const p1W = Math.max(20, xP1 - xStart - 3);
+      const p2W = Math.max(20, xP2 - xP1 - 4);
+      const p3W = Math.max(20, xEnd - xP2 - 1);
 
-      // Supervised Clinic Plan curve (solid Deep Teal from Start to PR2)
+      const p1Label = p1W < 104 ? '1. Calm (1–3)' : '1. Calm &amp; Settle (Wks 1–3)';
+      const p2Label = p2W < 126 ? '2. Rebuild (3–8)' : '2. Rebuild &amp; Load (Wks 3–8)';
+      const p3Label = p3W < 164 ? '3. Strengthen (8+)' : '3. Strengthen &amp; Maintain (Wks 8+)';
+
+      const phaseBandsSVG = `
+        <rect x="${xStart}" y="30" width="${(xP1 - xStart).toFixed(1)}" height="190" fill="#FFFBEB" opacity="0.82" />
+        <rect x="${xP1.toFixed(1)}" y="30" width="${(xP2 - xP1).toFixed(1)}" height="190" fill="#F0FDFA" opacity="0.72" />
+        <rect x="${xP2.toFixed(1)}" y="30" width="${(xEnd - xP2).toFixed(1)}" height="190" fill="#F0FDF4" opacity="0.78" />
+        <line x1="${xP1.toFixed(1)}" y1="30" x2="${xP1.toFixed(1)}" y2="220" stroke="#FCD34D" stroke-width="1" opacity="0.85" />
+        <line x1="${xP2.toFixed(1)}" y1="30" x2="${xP2.toFixed(1)}" y2="220" stroke="#99F6E4" stroke-width="1" opacity="0.90" />
+
+        <rect x="${xStart}" y="6" width="${p1W.toFixed(1)}" height="20" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1" />
+        <text x="${(xStart + p1W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#7C2D12">${p1Label}</text>
+
+        <rect x="${(xP1 + 2).toFixed(1)}" y="6" width="${p2W.toFixed(1)}" height="20" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+        <text x="${(xP1 + 2 + p2W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0F766E">${p2Label}</text>
+
+        <rect x="${(xP2 + 2).toFixed(1)}" y="6" width="${p3W.toFixed(1)}" height="20" rx="6" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1" />
+        <text x="${(xP2 + 2 + p3W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#166534">${p3Label}</text>
+      `;
+
+      // Layer 2: Single clean recovery curve (solid #0F766E -> dashed #15803D)
       let clinicCurveD = '';
       for (let i = 0; i <= 36; i++) {
         const pt = ptAt((i / 36) * clinicFrac);
         clinicCurveD += (i === 0 ? `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}` : ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
       }
 
-      // Shaded supervised clinic window
-      let shadeD = `M ${xStart} 222`;
+      let adaptCurveD = '';
+      const adaptSteps = 32;
+      for (let i = 0; i <= adaptSteps; i++) {
+        const f = clinicFrac + (i / adaptSteps) * (1 - clinicFrac);
+        const pt = ptAt(f);
+        adaptCurveD += (i === 0 ? `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}` : ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
+      }
+
+      let shadeD = `M ${xStart} 220`;
       for (let i = 0; i <= 24; i++) {
         const pt = ptAt((i / 24) * clinicFrac);
         shadeD += ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
       }
-      shadeD += ` L ${xClinicEnd.toFixed(1)} 222 Z`;
+      shadeD += ` L ${xClinicEnd.toFixed(1)} 220 Z`;
 
-      // Band A: Top Strip (Healing Phases anchored to exact weeks: Wks 1-3, 3-8, 8+)
-      let topStripSVG = '';
-      let phaseTintSVG = '';
-      let capacityCurveSVG = '';
-
+      // Optional Overlays (Capacity Gap / Boom-Bust) rendered cleanly on top of the 3 phases
+      let overlaySVG = '';
       if (overlay === 'capacity') {
-        const p1EndWk = 3;
-        const p2EndWk = 8;
-        const xP1 = xStart + fracOfWeek(p1EndWk) * spanW;
-        const xP2 = xStart + fracOfWeek(p2EndWk) * spanW;
-        const p1W = xP1 - xStart - 3;
-        const p2W = xP2 - xP1 - 4;
-        const p3W = xEnd - xP2 + 3;
-
-        const p1Label = p1W < 92 ? '1. Calm' : '1. Calm &amp; Settle';
-        const p2Label = p2W < 105 ? '2. Rebuild' : '2. Rebuild &amp; Move';
-        const p3Label = p3W < 140 ? '3. Strengthen' : '3. Strengthen &amp; Bulletproof';
-
-        phaseTintSVG = `
-          <rect x="${xStart}" y="28" width="${(xP1 - xStart).toFixed(1)}" height="194" fill="#fde7b3" opacity="0.24" />
-          <rect x="${xP1.toFixed(1)}" y="28" width="${(xP2 - xP1).toFixed(1)}" height="194" fill="#dceeee" opacity="0.30" />
-          <rect x="${xP2.toFixed(1)}" y="28" width="${(xEnd - xP2 + 4).toFixed(1)}" height="194" fill="#d1fae5" opacity="0.30" />
-          <line x1="${xP1.toFixed(1)}" y1="28" x2="${xP1.toFixed(1)}" y2="222" stroke="#d9953b" stroke-width="1" opacity="0.50" />
-          <line x1="${xP2.toFixed(1)}" y1="28" x2="${xP2.toFixed(1)}" y2="222" stroke="#76b0b0" stroke-width="1" opacity="0.50" />
-        `;
-
-        topStripSVG = `
-          <rect x="${xStart}" y="6" width="${p1W.toFixed(1)}" height="20" rx="6" fill="#fde7b3" stroke="#d9953b" stroke-width="1.1" />
-          <text x="${(xStart + p1W / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#6b2904">${p1Label}</text>
-
-          <rect x="${(xP1 + 1).toFixed(1)}" y="6" width="${p2W.toFixed(1)}" height="20" rx="6" fill="#dceeee" stroke="#76b0b0" stroke-width="1.1" />
-          <text x="${(xP1 + 1 + p2W / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0b4f4f">${p2Label}</text>
-
-          <rect x="${(xP2 + 1).toFixed(1)}" y="6" width="${p3W.toFixed(1)}" height="20" rx="6" fill="#d1fae5" stroke="#34d399" stroke-width="1.1" />
-          <text x="${(xP2 + 1 + p3W / 2).toFixed(1)}" y="19.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#065f46">${p3Label}</text>
-        `;
-
-        // Smooth SOLID coral-amber Pain & Symptoms curve + shaded Capacity Gap lens (anchored to exact crossover -> Wk 12)
         let painD = '';
         let crossFrac = fracOfWeek(4);
         let prevDiff = null;
@@ -4008,10 +4147,8 @@
           const f = i / 60;
           const pt = painPtAt(f);
           const capPt = ptAt(f);
-          const diff = pt.y - capPt.y; // pain y starts smaller (higher), becomes larger (lower) after crossover
-          if (prevDiff !== null && prevDiff <= 0 && diff > 0) {
-            crossFrac = f;
-          }
+          const diff = pt.y - capPt.y;
+          if (prevDiff !== null && prevDiff <= 0 && diff > 0) crossFrac = f;
           prevDiff = diff;
           painD += (i === 0 ? `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}` : ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
         }
@@ -4031,77 +4168,117 @@
         }
         gapD += ' Z';
 
-        capacityCurveSVG = `
-          <path d="${gapD}" fill="#fde7b3" opacity="0.72" />
-          <path d="${painD}" fill="none" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round" />
-          <text x="${xStart + 4}" y="93" font-size="9.4" font-weight="800" fill="#9a3f06">Pain &amp; Symptoms ↓</text>
+        const gapMidF = (gapStart + gapEnd) / 2;
+        const gapMidX = xStart + gapMidF * spanW;
+        const gapMidY = (ptAt(gapMidF).y + painPtAt(gapMidF).y) / 2 + 3;
+
+        overlaySVG = `
+          <path d="${gapD}" fill="#FCD34D" opacity="0.40" />
+          <path d="${painD}" fill="none" stroke="#C2410C" stroke-width="3" stroke-linecap="round" />
+          <text x="${xStart + 6}" y="90" font-size="9.2" font-weight="800" fill="#B45309">Pain &amp; Symptoms ↓</text>
+          <text x="${gapMidX.toFixed(1)}" y="${gapMidY.toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="#7C2D12">Capacity Gap</text>
         `;
-      } else {
-        topStripSVG = `
-          <g font-size="9.6" font-weight="700" fill="#334155">
-            <line x1="${xStart}" y1="16" x2="${xStart + 20}" y2="16" stroke="#0b4f4f" stroke-width="3.8" stroke-linecap="round" />
-            <text x="${xStart + 26}" y="19.5" fill="#0b4f4f">Supervised Clinic Visits</text>
-
-            <line x1="${xStart + 162}" y1="16" x2="${xStart + 184}" y2="16" stroke="#047857" stroke-width="3.2" stroke-dasharray="5 4" stroke-linecap="round" />
-            <text x="${xStart + 190}" y="19.5" fill="#047857">Wellness Care &amp; Adaptation</text>
-
-            ${overlay === 'boombust' ? `
-              <line x1="${xStart + 356}" y1="16" x2="${xStart + 378}" y2="16" stroke="#c2410c" stroke-width="3" stroke-linecap="round" />
-              <text x="${xStart + 384}" y="19.5" fill="#9a3f06">Stopping Early (Flare-Up Cycle)</text>
-            ` : `
-              <circle cx="${xStart + 364}" cy="16" r="5" fill="#047857" />
-              <path d="M ${xStart + 361.5} 16 L ${xStart + 363.2} 17.8 L ${xStart + 366.8} 14.2" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="${xStart + 374}" y="19.5" fill="#047857">Long-Term Resilience Goal</text>
-            `}
-          </g>
+      } else if (overlay === 'boombust') {
+        const ptRef = ptAt(fracOfWeek(pr1));
+        const bx = ptRef.x;
+        const by = ptRef.y;
+        const peak1X = Math.min(bx + 174, 645);
+        const peak2X = Math.min(bx + 344, 704);
+        const curveYAtPeak1 = ptAt(Math.max(0, Math.min(1, (peak1X - xStart) / spanW))).y;
+        const curveYAtPeak2 = ptAt(Math.max(0, Math.min(1, (peak2X - xStart) / spanW))).y;
+        const peak1Y = Math.min(188, Math.max(170, curveYAtPeak1 + 24));
+        const peak2Y = Math.min(186, Math.max(166, curveYAtPeak2 + 24));
+        const boomBustD = `
+          M ${bx.toFixed(1)} ${by.toFixed(1)}
+          C ${(bx + 26).toFixed(1)} ${(by - 2).toFixed(1)}, ${(bx + 44).toFixed(1)} 212, ${(bx + 84).toFixed(1)} 210
+          C ${(bx + 118).toFixed(1)} 208, ${(bx + 134).toFixed(1)} ${peak1Y.toFixed(1)}, ${peak1X.toFixed(1)} ${peak1Y.toFixed(1)}
+          C ${(peak1X + 38).toFixed(1)} ${peak1Y.toFixed(1)}, ${(peak1X + 50).toFixed(1)} 210, ${(peak1X + 86).toFixed(1)} 210
+          C ${(peak1X + 120).toFixed(1)} 210, ${(peak1X + 136).toFixed(1)} ${peak2Y.toFixed(1)}, ${peak2X.toFixed(1)} ${peak2Y.toFixed(1)}
+          C ${(peak2X + 30).toFixed(1)} ${peak2Y.toFixed(1)}, ${(peak2X + 50).toFixed(1)} 204, 732 204
+        `;
+        overlaySVG = `
+          <path d="${boomBustD}" fill="none" stroke="#C2410C" stroke-width="2.8" opacity="0.92" stroke-linecap="round" />
+          ${peak1X < 620 ? `<text x="${peak1X.toFixed(1)}" y="${(peak1Y - 6).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#B45309">Flare</text>` : ''}
+          ${peak2X < 690 && peak2X > peak1X + 90 ? `<text x="${peak2X.toFixed(1)}" y="${(peak2Y - 6).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#B45309">Stopping Early (Boom–Bust)</text>` : ''}
         `;
       }
 
       const ptStart = ptAt(0);
+      const ptClinicEnd = ptAt(clinicFrac);
       const ptPR1 = ptAt(fracOfWeek(pr1));
       const ptPR2 = ptAt(fracOfWeek(pr2));
       const ptGoal = ptAt(1);
 
-      // Session dots along supervised curve (aligned to exact week positions on the Weeks X-axis)
-      let dots = '';
-      if (starterMode) {
-        const dotCount = 6;
-        for (let i = 0; i < dotCount; i++) {
-          const f = ((i + 0.5) / dotCount) * clinicFrac;
-          const pt = ptAt(f);
-          dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.3" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.9" />`;
+      // Optional PR1 & PR2 Milestone Pins & Callout Cards (toggled by state.showPrLabels)
+      let prMilestonesSVG = '';
+      if (showPrLabels) {
+        const pr1W = 148;
+        const pr2W = 160;
+        const goalX = 640;
+
+        let pr1BoxX = Math.max(xStart, Math.min(ptPR1.x - pr1W / 2, 304));
+        let pr2BoxX = Math.max(xStart, Math.min(ptPR2.x - pr2W / 2, goalX - pr2W - 10));
+
+        if (pr1 !== pr2 && pr2BoxX < pr1BoxX + pr1W + 10) {
+          const needed = (pr1BoxX + pr1W + 10) - pr2BoxX;
+          const shiftLeft = Math.min(needed / 2, pr1BoxX - xStart);
+          pr1BoxX -= shiftLeft;
+          pr2BoxX = pr1BoxX + pr1W + 10;
         }
-      } else {
-        const modWeeks = getScheduledModalityWeeks();
-        const dotFracs = [];
-        for (let w = 0; w < weeks; w++) {
-          const wkVisits = (modWeeks[w] ? modWeeks[w].length : 0) + (w === 0 && state.orthotics !== 'none' ? 1 : 0);
-          if (wkVisits <= 0) continue;
-          const capInWk = Math.min(wkVisits, 3);
-          for (let j = 0; j < capInWk; j++) {
-            const subOffset = capInWk === 1 ? 0.5 : (j + 0.5) / capInWk;
-            const f = fracOfWeek(w + subOffset);
-            dotFracs.push(f);
+
+        const pr1PinTopX = Math.max(pr1BoxX + 16, Math.min(pr1BoxX + pr1W - 16, ptPR1.x));
+        const pr2PinTopX = Math.max(pr2BoxX + 16, Math.min(pr2BoxX + pr2W - 16, ptPR2.x));
+
+        function pinPath(dotX, dotY, topX) {
+          const startY = dotY - 7;
+          const topY = 68;
+          if (Math.abs(dotX - topX) < 3) {
+            return `M ${dotX.toFixed(1)} ${startY.toFixed(1)} L ${dotX.toFixed(1)} ${topY}`;
           }
+          const midY = 80;
+          return `M ${dotX.toFixed(1)} ${startY.toFixed(1)} L ${dotX.toFixed(1)} ${midY} L ${topX.toFixed(1)} ${topY}`;
         }
-        const stride = dotFracs.length > 24 ? dotFracs.length / 24 : 1;
-        const maxDots = Math.min(dotFracs.length, 24);
-        for (let i = 0; i < maxDots; i++) {
-          const f = dotFracs[Math.min(dotFracs.length - 1, Math.floor(i * stride))];
-          const pt = ptAt(f);
-          dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.3" fill="#ffffff" stroke="#0b4f4f" stroke-width="1.9" />`;
-        }
+
+        prMilestonesSVG = `
+          ${pr1 !== pr2 ? `
+            <path d="${pinPath(ptPR1.x, ptPR1.y, pr1PinTopX)}" fill="none" stroke="#94A3B8" stroke-width="1.2" />
+            <circle cx="${ptPR1.x.toFixed(1)}" cy="${ptPR1.y.toFixed(1)}" r="5.8" fill="#B45309" stroke="#FFFFFF" stroke-width="2" />
+            <g transform="translate(${pr1BoxX.toFixed(1)}, 35)">
+              <rect x="0" y="0" width="${pr1W}" height="33" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2" />
+              <text x="${pr1W / 2}" y="13.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#B45309">Check-In 1 (PR1) • Wk ${pr1}</text>
+              <text x="${pr1W / 2}" y="25" text-anchor="middle" font-size="8.6" font-weight="600" fill="#334155">${fmtDDMMM(dates.pr1Date)} • Symptom &amp; Load</text>
+            </g>
+          ` : ''}
+
+          <path d="${pinPath(ptPR2.x, ptPR2.y, pr2PinTopX)}" fill="none" stroke="#94A3B8" stroke-width="1.2" />
+          <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="5.8" fill="#15803D" stroke="#FFFFFF" stroke-width="2" />
+          <g transform="translate(${pr2BoxX.toFixed(1)}, 35)">
+            <rect x="0" y="0" width="${pr2W}" height="33" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2" />
+            <text x="${pr2W / 2}" y="13.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#166534">${starterMode ? 'Starter Review • Wk 4' : (pr1 === pr2 ? `PR1 &amp; PR2 Review • Wk ${pr2}` : `Plan Review (PR2) • Wk ${pr2}`)}</text>
+            <text x="${pr2W / 2}" y="25" text-anchor="middle" font-size="8.6" font-weight="600" fill="#334155">${fmtDDMMM(dates.pr2Date)} • ${starterMode ? 'Continue, Taper or Pause' : 'Review &amp; Handover'}</text>
+          </g>
+        `;
       }
 
-      // Consistent Weeks X-Axis Ticks & Labels along y = 222 .. 241
+      // Left Y-Axis Labels
+      const yAxisLabelsSVG = overlay === 'capacity' ? `
+        <text x="86" y="100" text-anchor="end" font-size="10" font-weight="800" fill="#0F172A">High</text>
+        <text x="86" y="159" text-anchor="end" font-size="10" font-weight="700" fill="#64748B">Mid</text>
+        <text x="86" y="215" text-anchor="end" font-size="10" font-weight="800" fill="#0F172A">Low</text>
+      ` : `
+        <text x="12" y="94" font-size="9.6" font-weight="800" fill="#15803D">Resilience &amp;</text>
+        <text x="12" y="106" font-size="9.6" font-weight="800" fill="#15803D">Wellness</text>
+        <text x="12" y="153" font-size="9.6" font-weight="800" fill="#0F766E">Load</text>
+        <text x="12" y="165" font-size="9.6" font-weight="800" fill="#0F766E">Tolerance</text>
+        <text x="12" y="204" font-size="9.6" font-weight="800" fill="#B45309">Relief &amp;</text>
+        <text x="12" y="216" font-size="9.6" font-weight="800" fill="#B45309">Calming</text>
+      `;
+
+      // Layer 3: Unified Linear Weeks X-Axis (y = 220 .. 239)
       const tickStep = axisMaxWeeks <= 18 ? 2 : 4;
       const tickWeeks = [0];
-      for (let wk = tickStep; wk <= axisMaxWeeks; wk += tickStep) {
-        tickWeeks.push(wk);
-      }
-      if (tickWeeks[tickWeeks.length - 1] !== axisMaxWeeks) {
-        tickWeeks.push(axisMaxWeeks);
-      }
+      for (let wk = tickStep; wk <= axisMaxWeeks; wk += tickStep) tickWeeks.push(wk);
+      if (tickWeeks[tickWeeks.length - 1] !== axisMaxWeeks) tickWeeks.push(axisMaxWeeks);
 
       const xAxisTicksSVG = tickWeeks.map(wk => {
         const tx = xStart + fracOfWeek(wk) * spanW;
@@ -4109,220 +4286,91 @@
         const label = wk === 0 ? 'Start' : `Wk ${wk}`;
         const anchor = wk === 0 ? 'start' : (wk === axisMaxWeeks ? 'end' : 'middle');
         return `
-          <line x1="${tx.toFixed(1)}" y1="222" x2="${tx.toFixed(1)}" y2="227" stroke="${isPlanEnd ? '#0b4f4f' : '#64748b'}" stroke-width="${isPlanEnd ? '1.8' : '1.2'}" />
-          <text x="${tx.toFixed(1)}" y="238" text-anchor="${anchor}" font-size="9.2" font-weight="${isPlanEnd ? '800' : '700'}" fill="${isPlanEnd ? '#0b4f4f' : '#334155'}">${label}</text>
+          <line x1="${tx.toFixed(1)}" y1="220" x2="${tx.toFixed(1)}" y2="225" stroke="${isPlanEnd ? '#0F766E' : '#94A3B8'}" stroke-width="${isPlanEnd ? '1.6' : '1'}" />
+          <text x="${tx.toFixed(1)}" y="236" text-anchor="${anchor}" font-size="9" font-weight="${isPlanEnd ? '800' : '600'}" fill="${isPlanEnd ? '#0F766E' : '#64748B'}">${label}</text>
         `;
       }).join('');
 
-      // Optional Boom-Bust Flare Pattern — clean SOLID warm coral wave (guaranteed below main curve)
-      const bx = ptPR1.x;
-      const by = ptPR1.y;
-      const peak1X = Math.min(bx + 174, 645);
-      const peak2X = Math.min(bx + 344, 700);
-      const curveYAtPeak1 = ptAt(Math.max(0, Math.min(1, (peak1X - xStart) / spanW))).y;
-      const curveYAtPeak2 = ptAt(Math.max(0, Math.min(1, (peak2X - xStart) / spanW))).y;
-      const peak1Y = Math.min(190, Math.max(172, curveYAtPeak1 + 24));
-      const peak2Y = Math.min(188, Math.max(168, curveYAtPeak2 + 24));
-      const boomBustD = `
-        M ${bx.toFixed(1)} ${by.toFixed(1)}
-        C ${(bx + 26).toFixed(1)} ${(by - 2).toFixed(1)}, ${(bx + 44).toFixed(1)} 214, ${(bx + 84).toFixed(1)} 212
-        C ${(bx + 118).toFixed(1)} 210, ${(bx + 134).toFixed(1)} ${peak1Y.toFixed(1)}, ${peak1X.toFixed(1)} ${peak1Y.toFixed(1)}
-        C ${(peak1X + 38).toFixed(1)} ${peak1Y.toFixed(1)}, ${(peak1X + 50).toFixed(1)} 212, ${(peak1X + 86).toFixed(1)} 212
-        C ${(peak1X + 120).toFixed(1)} 212, ${(peak1X + 136).toFixed(1)} ${peak2Y.toFixed(1)}, ${peak2X.toFixed(1)} ${peak2Y.toFixed(1)}
-        C ${(peak2X + 30).toFixed(1)} ${peak2Y.toFixed(1)}, ${(peak2X + 50).toFixed(1)} 206, 728 206
-      `;
-
-      // Band B: Collision-Free Milestone Cards (all live strictly in y = 36 .. 70)
-      const pr1W = 152;
-      const pr2W = 164;
-      const goalX = 640;
-      const goalW = 96;
-
-      let pr1BoxX = Math.max(xStart, Math.min(ptPR1.x - pr1W / 2, 304));
-      let pr2BoxX = Math.max(xStart, Math.min(ptPR2.x - pr2W / 2, goalX - pr2W - 10));
-
-      if (pr1 !== pr2 && pr2BoxX < pr1BoxX + pr1W + 10) {
-        const needed = (pr1BoxX + pr1W + 10) - pr2BoxX;
-        const shiftLeft = Math.min(needed / 2, pr1BoxX - xStart);
-        pr1BoxX -= shiftLeft;
-        pr2BoxX = pr1BoxX + pr1W + 10;
-      }
-
-      const pr1PinTopX = Math.max(pr1BoxX + 16, Math.min(pr1BoxX + pr1W - 16, ptPR1.x));
-      const pr2PinTopX = Math.max(pr2BoxX + 16, Math.min(pr2BoxX + pr2W - 16, ptPR2.x));
-
-      function pinPath(dotX, dotY, topX) {
-        const startY = dotY - 8;
-        const topY = 70;
-        if (Math.abs(dotX - topX) < 3) {
-          return `M ${dotX.toFixed(1)} ${startY.toFixed(1)} L ${dotX.toFixed(1)} ${topY}`;
-        }
-        const midY = 82;
-        return `M ${dotX.toFixed(1)} ${startY.toFixed(1)} L ${dotX.toFixed(1)} ${midY} L ${topX.toFixed(1)} ${topY}`;
-      }
-
-      // Left Y-Axis Labels (adapts logically to High/Mid/Low when showing Pain + Capacity together)
-      const yAxisLabelsSVG = overlay === 'capacity' ? `
-        <text x="84" y="102" text-anchor="end" font-size="10.5" font-weight="800" fill="#0f172a">High</text>
-        <text x="84" y="161" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">Mid</text>
-        <text x="84" y="217" text-anchor="end" font-size="10.5" font-weight="800" fill="#0f172a">Low</text>
-      ` : `
-        <text x="12" y="95" font-size="10" font-weight="800" fill="#047857">Resilience &amp;</text>
-        <text x="12" y="107" font-size="10" font-weight="800" fill="#047857">Wellness</text>
-        <text x="12" y="155" font-size="10" font-weight="800" fill="#0b4f4f">Load</text>
-        <text x="12" y="167" font-size="10" font-weight="800" fill="#0b4f4f">Tolerance</text>
-        <text x="12" y="206" font-size="10" font-weight="800" fill="#9a3f06">Relief &amp;</text>
-        <text x="12" y="218" font-size="10" font-weight="800" fill="#9a3f06">Calming</text>
-      `;
-
-      // Band D: Overlay Context Strip (lives cleanly below Weeks X-axis y = 247)
-      let contextStripSVG = '';
-      if (overlay === 'capacity') {
-        contextStripSVG = `
-          <rect x="${xStart}" y="247" width="${spanW + 4}" height="23" rx="6" fill="#fffbeb" stroke="#d9953b" stroke-width="1.1" />
-          <line x1="${xStart + 10}" y1="258.5" x2="${xStart + 26}" y2="258.5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" />
-          <text x="${xStart + 32}" y="261.8" font-size="9.3" font-weight="800" fill="#6b2904">Pain drops early</text>
-          <line x1="${xStart + 118}" y1="258.5" x2="${xStart + 134}" y2="258.5" stroke="#0b4f4f" stroke-width="3" stroke-linecap="round" />
-          <text x="${xStart + 140}" y="261.8" font-size="9.3" font-weight="800" fill="#0b4f4f">Strength builds steadily</text>
-          <rect x="${xStart + 266}" y="253.5" width="11" height="10" rx="2" fill="#fde7b3" stroke="#c2410c" stroke-width="1" />
-          <text x="${xStart + 283}" y="261.8" font-size="9.3" font-weight="800" fill="#6b2904">Capacity Gap: <tspan font-weight="600" fill="#9a3f06">feeling better ≠ resilient yet</tspan></text>
-        `;
-      } else if (overlay === 'boombust') {
-        contextStripSVG = `
-          <rect x="${xStart}" y="247" width="${spanW + 4}" height="23" rx="6" fill="#fffbeb" stroke="#d9953b" stroke-width="1.1" />
-          <line x1="${xStart + 10}" y1="258.5" x2="${xStart + 28}" y2="258.5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" />
-          <text x="${xStart + 35}" y="261.8" font-size="9.4" font-weight="800" fill="#6b2904">Stopping Early (Boom–Bust): <tspan font-weight="600" fill="#9a3f06">pausing care as soon as pain drops often leaves tissue under-loaded and invites flare-ups</tspan></text>
-        `;
-      } else {
-        contextStripSVG = `
-          <rect x="${xStart}" y="247" width="${spanW + 4}" height="23" rx="6" fill="#f3f5f1" stroke="#c2cbc0" stroke-width="1.1" />
-          <circle cx="${xStart + 15}" cy="258.5" r="4" fill="#0b4f4f" stroke="#dceeee" stroke-width="2" />
-          <text x="${xStart + 25}" y="261.8" font-size="9.4" font-weight="800" fill="#0f172a">Start: <tspan font-weight="600" fill="#293548">${fmtDDMMM(dates.start)} — hands-on relief + graded movement builds strength steadily into long-term Wellness Care</tspan></text>
-        `;
-      }
-
-      // Adaptive bar text so 1-week & short plans never overflow the teal pill
-      const visClinicBarW = Math.max(54, clinicBarW);
+      // Single Sleek Clinic Plan Span Bar underneath X-Axis (y = 248 .. 274)
+      const visClinicBarW = Math.max(64, clinicBarW);
+      const dateSpanLabel = `${fmtDDMMM(dates.start)} – ${fmtDDMMM(dates.end)}`;
       let clinicBarText = '';
-      let clinicBarFont = '10.1';
       if (starterMode) {
-        clinicBarText = visClinicBarW < 180 ? 'Starter: Wks 1–4' : `Starter Trial: Wks 1–4 (${fmtDDMMM(dates.start)}–${fmtDDMMM(dates.end)})`;
-        clinicBarFont = '9.6';
-      } else if (visClinicBarW < 88) {
-        clinicBarText = weeks === 1 ? 'Wk 1' : `Wks 1–${weeks}`;
-        clinicBarFont = '9.4';
-      } else if (visClinicBarW < 190) {
-        clinicBarText = `Clinic: Wks 1–${weeks}`;
-        clinicBarFont = '9.5';
-      } else if (visClinicBarW < 305) {
-        clinicBarText = `Clinic Plan: Wks 1–${weeks} (${fmtDDMMM(dates.start)}–${fmtDDMMM(dates.end)})`;
-        clinicBarFont = '9.5';
+        clinicBarText = visClinicBarW < 210 ? `4-Wk Starter • ${fmtDDMMM(dates.start)}` : `Your 4-Week Starter Plan • ${dateSpanLabel}`;
+      } else if (visClinicBarW < 120) {
+        clinicBarText = `${weeks}-Wk Plan`;
+      } else if (visClinicBarW < 245) {
+        clinicBarText = `Your ${weeks}-Wk Plan • ${fmtDDMMM(dates.start)}`;
       } else {
-        clinicBarText = `Supervised Clinic Plan: Wks 1–${weeks} (${fmtDDMMM(dates.start)} – ${fmtDDMMM(dates.end)})`;
+        clinicBarText = `Your ${weeks}-Week Clinic Plan • ${dateSpanLabel}`;
       }
-
-      const bioBarLead = weeks > DEFAULT_BIO_HORIZON.weeks
-        ? `Extended Supervised Plan (${weeks} wks) • Baseline Adaptation: `
-        : `Typical Biological Adaptation Window: `;
+      const remAfterBarW = xEnd - (xStart + visClinicBarW) - 6;
 
       return `
-        <svg viewBox="0 0 760 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-Layer Guided Recovery Roadmap">
+        <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guided Recovery Roadmap">
           <defs>
             <linearGradient id="${prefix}-shade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0b4f4f" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#0b4f4f" stop-opacity="0.02" />
+              <stop offset="0%" stop-color="#0F766E" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#0F766E" stop-opacity="0.01" />
             </linearGradient>
           </defs>
 
-          <!-- Band A & Background Phase Tints -->
-          ${phaseTintSVG}
-          ${topStripSVG}
+          <!-- Layer 1: Always-Visible 3 Phases of Healing -->
+          ${phaseBandsSVG}
 
-          <!-- Band C: Subtle Y-Axis Guides -->
-          <line x1="94" y1="98" x2="738" y2="98" stroke="#dce2db" stroke-width="1" />
-          <line x1="94" y1="158" x2="738" y2="158" stroke="#dce2db" stroke-width="1" />
-          <line x1="94" y1="222" x2="738" y2="222" stroke="#92a091" stroke-width="1.4" />
-
-          <!-- Left Axis Labels -->
+          <!-- Subtle Y-Axis Guides -->
+          <line x1="94" y1="96" x2="738" y2="96" stroke="#E2E8F0" stroke-width="1" />
+          <line x1="94" y1="156" x2="738" y2="156" stroke="#E2E8F0" stroke-width="1" />
+          <line x1="94" y1="220" x2="738" y2="220" stroke="#CBD5E1" stroke-width="1.2" />
           ${yAxisLabelsSVG}
 
-          <!-- Shaded Supervised Clinic Plan Area -->
+          <!-- Layer 2: Clean Recovery Curve + Active Clinical Overlay -->
           <path d="${shadeD}" fill="url(#${prefix}-shade)" />
-          <line x1="${xClinicEnd.toFixed(1)}" y1="74" x2="${xClinicEnd.toFixed(1)}" y2="222" stroke="#0b4f4f" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.48" />
+          <line x1="${xClinicEnd.toFixed(1)}" y1="70" x2="${xClinicEnd.toFixed(1)}" y2="220" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.42" />
 
-          <!-- Capacity Gap Shaded Lens & Solid Coral Pain Curve -->
-          ${capacityCurveSVG}
+          ${overlaySVG}
 
-          <!-- Full Biological Adaptation Curve (Sage Dashed beyond PR2 into Wellness Care) -->
-          <path d="${bioCurveD}" fill="none" stroke="#047857" stroke-width="4" stroke-dasharray="6 5" opacity="0.78" stroke-linecap="round" />
+          <!-- Ongoing Adaptation Curve (Dashed Emerald beyond Clinic Plan) -->
+          <path d="${adaptCurveD}" fill="none" stroke="#15803D" stroke-width="3.6" stroke-dasharray="6 5" opacity="0.82" stroke-linecap="round" />
 
-          <!-- Optional Boom-Bust Flare Curve (Solid Coral + Crisp Peak Tags) -->
-          ${overlay === 'boombust' ? `
-            <path d="${boomBustD}" fill="none" stroke="#c2410c" stroke-width="2.9" opacity="0.94" stroke-linecap="round" />
-            ${peak1X < 620 ? `<text x="${peak1X.toFixed(1)}" y="${(peak1Y - 6).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#9a3f06">Flare</text>` : ''}
-            ${peak2X < 690 && peak2X > peak1X + 90 ? `<text x="${peak2X.toFixed(1)}" y="${(peak2Y - 6).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#9a3f06">Flare</text>` : ''}
-          ` : ''}
+          <!-- Supervised Clinic Plan Curve (Solid Modern Medical Teal, dot-free) -->
+          <path d="${clinicCurveD}" fill="none" stroke="#0F766E" stroke-width="4.6" stroke-linecap="round" />
 
-          <!-- Supervised Clinic Plan Curve (Solid Deep Teal) -->
-          <path d="${clinicCurveD}" fill="none" stroke="#0b4f4f" stroke-width="5.2" stroke-linecap="round" />
-          ${dots}
+          <!-- Start Marker -->
+          <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="7" fill="#0F766E" opacity="0.18" />
+          <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="4.2" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.8" />
 
-          <!-- Start Halo Marker -->
-          <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="7.5" fill="#0b4f4f" opacity="0.2" />
-          <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="4.3" fill="#0b4f4f" stroke="#ffffff" stroke-width="1.8" />
+          <!-- End-of-Plan Marker (always crisp even when PR labels are hidden) -->
+          <circle cx="${ptClinicEnd.x.toFixed(1)}" cy="${ptClinicEnd.y.toFixed(1)}" r="5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2" />
 
-          <!-- Band B: Neutral Slate Pin Connectors & Collision-Free Milestone Cards -->
-          ${pr1 !== pr2 ? `
-            <path d="${pinPath(ptPR1.x, ptPR1.y, pr1PinTopX)}" fill="none" stroke="#64748b" stroke-width="1.3" opacity="0.72" />
-            <circle cx="${ptPR1.x.toFixed(1)}" cy="${ptPR1.y.toFixed(1)}" r="6.5" fill="#b84a14" stroke="#ffffff" stroke-width="2.2" />
-            <g transform="translate(${pr1BoxX.toFixed(1)}, 36)">
-              <rect x="0" y="0" width="${pr1W}" height="34" rx="8" fill="#ffffff" stroke="#b84a14" stroke-width="1.6" />
-              <text x="${pr1W / 2}" y="13.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#9a3f06">Check-In 1 (PR1) • Wk ${pr1}</text>
-              <text x="${pr1W / 2}" y="25.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">${fmtDDMMM(dates.pr1Date)} • Symptom &amp; Load</text>
-            </g>
-          ` : ''}
+          <!-- Toggleable PR1/PR2 Milestone Pins & Callout Boxes -->
+          ${prMilestonesSVG}
 
-          <path d="${pinPath(ptPR2.x, ptPR2.y, pr2PinTopX)}" fill="none" stroke="#64748b" stroke-width="1.3" opacity="0.72" />
-          <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="6.5" fill="#047857" stroke="#ffffff" stroke-width="2.2" />
-          <g transform="translate(${pr2BoxX.toFixed(1)}, 36)">
-            <rect x="0" y="0" width="${pr2W}" height="34" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6" />
-            <text x="${pr2W / 2}" y="13.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#065f46">${starterMode ? 'Starter Review • Wk 4' : (pr1 === pr2 ? `PR1 &amp; PR2 Review • Wk ${pr2}` : `Plan Review (PR2) • Wk ${pr2}`)}</text>
-            <text x="${pr2W / 2}" y="25.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">${fmtDDMMM(dates.pr2Date)} • ${starterMode ? 'Continue, Taper or Pause' : 'Review &amp; Handover'}</text>
+          <!-- Target Resilience Goal Marker & Pill -->
+          <line x1="${ptGoal.x.toFixed(1)}" y1="68" x2="${ptGoal.x.toFixed(1)}" y2="${(ptGoal.y - 8).toFixed(1)}" stroke="#94A3B8" stroke-width="1.2" />
+          <g transform="translate(642, 37)">
+            <rect x="0" y="0" width="94" height="30" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2" />
+            <text x="47" y="13" text-anchor="middle" font-size="8.8" font-weight="800" fill="#166534">Target Goal</text>
+            <text x="47" y="24" text-anchor="middle" font-size="8.4" font-weight="800" fill="#15803D">Resilient ✓</text>
           </g>
+          <circle cx="${ptGoal.x.toFixed(1)}" cy="${ptGoal.y.toFixed(1)}" r="6.8" fill="#15803D" stroke="#FFFFFF" stroke-width="2" />
+          <path d="M ${(ptGoal.x - 2.8).toFixed(1)} ${ptGoal.y.toFixed(1)} L ${(ptGoal.x - 0.7).toFixed(1)} ${(ptGoal.y + 2.2).toFixed(1)} L ${(ptGoal.x + 3.2).toFixed(1)} ${(ptGoal.y - 2.2).toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 
-          <!-- Target Resilience Goal Marker + Pill -->
-          <line x1="${ptGoal.x.toFixed(1)}" y1="68" x2="${ptGoal.x.toFixed(1)}" y2="${(ptGoal.y - 9).toFixed(1)}" stroke="#64748b" stroke-width="1.3" opacity="0.7" />
-          <g transform="translate(${goalX}, 38)">
-            <rect x="0" y="0" width="${goalW}" height="30" rx="8" fill="#d1fae5" stroke="#047857" stroke-width="1.5" />
-            <text x="${goalW / 2}" y="13" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">Target Goal</text>
-            <text x="${goalW / 2}" y="24" text-anchor="middle" font-size="8.6" font-weight="800" fill="#047857">Resilient ✓</text>
-          </g>
-          <circle cx="${ptGoal.x.toFixed(1)}" cy="${ptGoal.y.toFixed(1)}" r="7" fill="#047857" stroke="#ffffff" stroke-width="2" />
-          <path d="M ${(ptGoal.x - 3).toFixed(1)} ${ptGoal.y.toFixed(1)} L ${(ptGoal.x - 0.8).toFixed(1)} ${(ptGoal.y + 2.4).toFixed(1)} L ${(ptGoal.x + 3.4).toFixed(1)} ${(ptGoal.y - 2.4).toFixed(1)}" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-
-          <!-- Consistent Linear Weeks X-Axis -->
-          <text x="84" y="238" text-anchor="end" font-size="9.2" font-weight="800" fill="#475569">Weeks</text>
+          <!-- Layer 3: Unified Bottom Linear Weeks X-Axis + Single Sleek Clinic Plan Span Bar -->
+          <text x="86" y="236" text-anchor="end" font-size="9" font-weight="800" fill="#64748B">Weeks</text>
           ${xAxisTicksSVG}
 
-          <!-- Band D: Overlay Context Strip (Cleanly below Weeks X-axis) -->
-          ${contextStripSVG}
-
-          <!-- Band E: Synced Dual-Layer Horizon Bars -->
-          <rect x="${xStart}" y="277" width="${visClinicBarW.toFixed(1)}" height="24" rx="7" fill="#0b4f4f" />
-          <text x="${(xStart + visClinicBarW / 2).toFixed(1)}" y="292.5" text-anchor="middle" font-size="${clinicBarFont}" font-weight="700" fill="#ffffff">
+          <rect x="${xStart}" y="248" width="${visClinicBarW.toFixed(1)}" height="26" rx="8" fill="#0F766E" />
+          <text x="${(xStart + visClinicBarW / 2).toFixed(1)}" y="264.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">
             ${clinicBarText}
           </text>
 
-          <rect x="${(xStart + visClinicBarW + 6).toFixed(1)}" y="277" width="${Math.max(60, xEnd + 4 - (xStart + visClinicBarW) - 6).toFixed(1)}" height="24" rx="7" fill="#d1fae5" stroke="#34d399" stroke-width="1.2" />
-          <text x="${((xStart + visClinicBarW + 6 + xEnd + 4) / 2).toFixed(1)}" y="292.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">
-            Wellness Care →
-          </text>
-
-          <rect x="${xStart}" y="309" width="${spanW + 4}" height="28" rx="8" fill="#dfe4dd" stroke="#92a091" stroke-width="1.1" />
-          <rect x="${xStart}" y="309" width="12" height="28" rx="4" fill="#047857" />
-          <text x="${xStart + 22}" y="326.5" font-size="10.3" font-weight="800" fill="#0f172a">
-            ${escapeHTML(bioBarLead)}<tspan fill="#065f46">${escapeHTML(DEFAULT_BIO_HORIZON.label)}</tspan>
-          </text>
+          ${remAfterBarW >= 82 ? `
+            <rect x="${(xStart + visClinicBarW + 6).toFixed(1)}" y="248" width="${remAfterBarW.toFixed(1)}" height="26" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1" />
+            <text x="${(xStart + visClinicBarW + 6 + remAfterBarW / 2).toFixed(1)}" y="264.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#166534">
+              ${remAfterBarW < 155 ? 'Wellness →' : 'Ongoing Adaptation &amp; Wellness →'}
+            </text>
+          ` : ''}
         </svg>
       `;
     }
@@ -4610,7 +4658,7 @@
 
     function addSessionToWeek(weekIdx, modKey) {
       const k = modKey || state.quickAddMod;
-      if (!MODALITIES[k] || weekIdx < 0 || weekIdx >= state.weeks) return;
+      if (!MODALITIES[k] || !MODALITIES[k].enabled || weekIdx < 0 || weekIdx >= state.weeks) return;
       if (state.counts[k] >= 48) return;
       ensureCustomWeeks();
       state.customWeeks[weekIdx].push(k);
@@ -4670,6 +4718,7 @@
     }
 
     function stepMod(key, delta) {
+      if (!MODALITIES[key] || !MODALITIES[key].enabled) return;
       const prev = state.counts[key];
       const next = Math.max(0, Math.min(48, prev + delta));
       if (next === prev) return;
@@ -4701,7 +4750,11 @@
     }
 
     function setOrthotics(id) {
-      state.orthotics = id;
+      if (!clinicConfig.poolC.enabled) {
+        state.orthotics = 'none';
+      } else {
+        state.orthotics = id;
+      }
       render();
     }
 
@@ -4754,6 +4807,11 @@
 
     function setRoadmapOverlay(mode) {
       state.roadmapOverlay = mode;
+      render();
+    }
+
+    function togglePrLabels() {
+      state.showPrLabels = !state.showPrLabels;
       render();
     }
 
@@ -4855,6 +4913,8 @@
 
       Object.keys(MODALITIES).forEach(k => {
         const m = MODALITIES[k];
+        const rowEl = document.getElementById('mod-row-' + k);
+        if (rowEl) rowEl.style.display = m.enabled ? '' : 'none';
         document.getElementById('val-' + k).textContent = state.counts[k];
         const nameEl = document.getElementById('mod-name-' + k);
         const subEl = document.getElementById('mod-sub-' + k);
@@ -4869,6 +4929,20 @@
         if (minusEl) minusEl.setAttribute('aria-label', `Decrease ${m.name}`);
         if (plusEl) plusEl.setAttribute('aria-label', `Increase ${m.name}`);
       });
+
+      // Pool section & divider visibility (zero empty sections or orphan dividers)
+      const secA = document.getElementById('pool-a-section');
+      const secB = document.getElementById('pool-b-section');
+      const secC = document.getElementById('pool-c-section');
+      const divAB = document.getElementById('pool-divider-ab');
+      const divBC = document.getElementById('pool-divider-bc');
+      const noneNote = document.getElementById('all-services-disabled-note');
+      if (secA) secA.style.display = p.hasPoolA ? '' : 'none';
+      if (secB) secB.style.display = p.hasPoolB ? '' : 'none';
+      if (secC) secC.style.display = p.hasPoolC ? '' : 'none';
+      if (divAB) divAB.style.display = (p.hasPoolA && (p.hasPoolB || p.hasPoolC)) ? '' : 'none';
+      if (divBC) divBC.style.display = (p.hasPoolB && p.hasPoolC) ? '' : 'none';
+      if (noneNote) noneNote.style.display = (!p.hasPoolA && !p.hasPoolB && !p.hasPoolC) ? 'block' : 'none';
 
       const badgeA = document.getElementById('pool-a-badge');
       if (p.poolACount >= 16) {
@@ -4903,10 +4977,10 @@
         </button>
       `).join('');
 
-      // 100% Dynamic Smart Pricing-Cliff & Tier Nudges
+      // 100% Dynamic Smart Pricing-Cliff & Tier Nudges (enabled modalities only)
       const nudges = [];
       const primaryA = getPrimaryModality('A');
-      if (p.poolACount >= 1 && p.poolACount < 6 && rA1 < rA0) {
+      if (primaryA && p.poolACount >= 1 && p.poolACount < 6 && rA1 < rA0) {
         const add = 6 - p.poolACount;
         const cost6 = 6 * rA1;
         const delta = cost6 - p.poolAPkg;
@@ -4930,7 +5004,7 @@
             </div>
           `);
         }
-      } else if (p.poolACount >= 6 && p.poolACount < 16 && rA2 < rA1) {
+      } else if (primaryA && p.poolACount >= 6 && p.poolACount < 16 && rA2 < rA1) {
         const add = 16 - p.poolACount;
         const cost16 = 16 * rA2;
         const delta = cost16 - p.poolAPkg;
@@ -4956,11 +5030,11 @@
         }
       }
 
-      if (p.poolBCount >= 1 && p.poolBCount < 6 && rB1 < rB0) {
+      const primaryB = getPrimaryModality('B');
+      if (primaryB && p.poolBCount >= 1 && p.poolBCount < 6 && rB1 < rB0) {
         const add = 6 - p.poolBCount;
         const cost6 = 6 * rB1;
         const delta = cost6 - p.poolBPkg;
-        const primaryB = getPrimaryModality('B');
         if (delta <= 0) {
           const cmp = delta === 0 ? 'the same price as' : `<strong>${gbp(Math.abs(delta))} cheaper</strong> than`;
           nudges.push(`
@@ -4998,7 +5072,7 @@
 
       renderMiniCalendar();
 
-      // Right Column: Dual-Layer Guided Recovery Roadmap
+      // Right Column: De-Cluttered 3-Layer Guided Recovery Roadmap
       syncPatientPersonalisation();
       document.getElementById('visual-visits-chip').textContent = `${p.totalVisits} Visit${p.totalVisits === 1 ? '' : 's'}`;
 
@@ -5006,6 +5080,11 @@
         const isActive = btn.dataset.overlay === state.roadmapOverlay;
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-checked', String(isActive));
+      });
+
+      document.querySelectorAll('.pr-labels-switch').forEach(sw => {
+        sw.classList.toggle('on-teal', state.showPrLabels);
+        if (sw.parentElement) sw.parentElement.setAttribute('aria-checked', String(state.showPrLabels));
       });
 
       document.getElementById('roadmap-svg-host').innerHTML = generateDualLayerSVG('live');
@@ -5035,6 +5114,7 @@
       const editLbl = document.getElementById('sched-edit-label');
       const editBar = document.getElementById('sched-edit-bar');
       const weekGridEl = document.getElementById('week-grid');
+      const enabledMods = getEnabledModalities();
       const isEditing = state.scheduleEditOpen && !state.patientView;
       if (editBtn) {
         editBtn.classList.toggle('active', isEditing);
@@ -5045,21 +5125,23 @@
       if (weekGridEl) weekGridEl.classList.toggle('editing', isEditing);
 
       if (isEditing) {
-        document.getElementById('quick-mod-row').innerHTML = Object.values(MODALITIES).map(m => `
-          <button type="button" class="quick-mod-btn ${state.quickAddMod === m.key ? 'active' : ''}" onclick="setQuickAddMod('${m.key}')">
-            <span class="sess-dot" style="background:${state.quickAddMod === m.key ? '#ffffff' : m.color};"></span>
-            ${escapeHTML(m.short)}
-          </button>
-        `).join('');
+        document.getElementById('quick-mod-row').innerHTML = enabledMods.length
+          ? enabledMods.map(m => `
+              <button type="button" class="quick-mod-btn ${state.quickAddMod === m.key ? 'active' : ''}" onclick="setQuickAddMod('${m.key}')">
+                <span class="sess-dot" style="background:${state.quickAddMod === m.key ? '#ffffff' : m.color};"></span>
+                ${escapeHTML(m.short)}
+              </button>
+            `).join('')
+          : '<span style="font-size:11.5px; color:var(--text-soft);">No enabled session services available.</span>';
       }
 
       const legendItems = [];
-      Object.values(MODALITIES).forEach(m => {
+      enabledMods.forEach(m => {
         if (state.counts[m.key] > 0) {
           legendItems.push(`<span class="legend-item"><span class="dot" style="background:${m.color}; width:9px; height:9px;"></span>${state.counts[m.key]}× ${escapeHTML(m.name)}</span>`);
         }
       });
-      if (state.orthotics !== 'none') {
+      if (p.hasPoolC && state.orthotics !== 'none') {
         legendItems.push(`<span class="legend-item"><span class="dot" style="background:#475569; width:9px; height:9px;"></span>Orthotics (${escapeHTML(p.orth.label)})</span>`);
       }
       document.getElementById('legend-strip').innerHTML = legendItems.length
@@ -5067,7 +5149,9 @@
         : '<span style="color:var(--text-faint); font-style:italic;">Add sessions on the left or tap Edit Weeks to populate the schedule.</span>';
 
       const schedule = buildSchedule();
-      const quickModMeta = MODALITIES[state.quickAddMod] || MODALITIES.adjustments;
+      const quickModMeta = (state.quickAddMod && MODALITIES[state.quickAddMod] && MODALITIES[state.quickAddMod].enabled)
+        ? MODALITIES[state.quickAddMod]
+        : (enabledMods[0] || null);
       weekGridEl.innerHTML = schedule.map(slot => {
         const isPR1 = slot.week === pr1;
         const isPR2 = slot.week === pr2;
@@ -5100,7 +5184,7 @@
         const avoidHTML = slot.blocked.length
           ? `<div class="avoid-pill">Avoid: ${slot.blocked.map(iso => fmtDDMMM(parseISO(iso))).join(', ')}</div>`
           : '';
-        const addBtnHTML = isEditing
+        const addBtnHTML = (isEditing && quickModMeta)
           ? `<button type="button" class="week-add-btn" onclick="addSessionToWeek(${slot.weekIdx})">+ Add ${escapeHTML(quickModMeta.short)}</button>`
           : '';
         return `
@@ -5119,13 +5203,17 @@
       }).join('');
 
       // Shared Decision-Making Investment Cards
+      const showStarterNow = p.starterAvailable && state.showStarter;
       const stSw = document.getElementById('starter-switch');
-      stSw.classList.toggle('on-teal', state.showStarter);
-      stSw.parentElement.setAttribute('aria-checked', String(state.showStarter));
+      if (stSw && stSw.parentElement) {
+        stSw.parentElement.style.display = p.starterAvailable ? '' : 'none';
+        stSw.classList.toggle('on-teal', showStarterNow);
+        stSw.parentElement.setAttribute('aria-checked', String(showStarterNow));
+      }
 
       const optGrid = document.getElementById('option-grid');
-      optGrid.classList.toggle('three-col', state.showStarter);
-      document.getElementById('opt-card-starter').classList.toggle('hidden-card', !state.showStarter);
+      optGrid.classList.toggle('three-col', showStarterNow);
+      document.getElementById('opt-card-starter').classList.toggle('hidden-card', !showStarterNow);
 
       [
         ['opt-card-payg', 'payg'],
@@ -5243,7 +5331,7 @@
       // Block 2: Recommendations & Care-Plan Breakdown Table
       const rows = [];
       if (isStarter) {
-        const starterPoolMods = Object.values(MODALITIES).filter(m => m.pool === p.starterPool);
+        const starterPoolMods = getEnabledModalities(p.starterPool);
         const uniqueDurs = [...new Set(starterPoolMods.map(m => m.dur))].join(' / ');
         rows.push(`
           <tr>
@@ -5255,7 +5343,7 @@
         `);
       } else {
         const modWeeks = getScheduledModalityWeeks();
-        Object.values(MODALITIES).forEach(m => {
+        getEnabledModalities().forEach(m => {
           const cnt = state.counts[m.key];
           if (cnt > 0) {
             const cad = formatModalityCadence(m.key, modWeeks, state.weeks);
@@ -5269,7 +5357,7 @@
             `);
           }
         });
-        if (state.orthotics !== 'none') {
+        if (p.hasPoolC && state.orthotics !== 'none') {
           rows.push(`
             <tr>
               <td><strong>Orthotics — ${escapeHTML(p.orth.label)}</strong></td>
@@ -5310,7 +5398,7 @@
         finalTotal = p.totalPayg;
         if (p.poolACount > 0) costLines.push(`<div class="p-cost-line"><span>Pool A Core (${p.poolACount} × ${gbp(p.poolAPaygRate)})</span><strong>${gbp(p.poolAPayg)}</strong></div>`);
         if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Pool B Specialist (${p.poolBCount} × ${gbp(p.poolBPaygRate)})</span><strong>${gbp(p.poolBPayg)}</strong></div>`);
-        if (state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${escapeHTML(p.orth.label)})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
+        if (p.hasPoolC && state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${escapeHTML(p.orth.label)})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
         instMsg = 'Paid per visit at reception';
       } else if (isStarter) {
         optLabel = 'Selected Option: 6-Session Starter Block';
@@ -5323,7 +5411,7 @@
         finalTotal = p.totalPkg;
         if (p.poolACount > 0) costLines.push(`<div class="p-cost-line"><span>Pool A Core (${p.poolACount} × ${gbp(p.poolARate)})</span><strong>${gbp(p.poolAPkg)}</strong></div>`);
         if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Pool B Specialist (${p.poolBCount} × ${gbp(p.poolBRate)})</span><strong>${gbp(p.poolBPkg)}</strong></div>`);
-        if (state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${escapeHTML(p.orth.label)})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
+        if (p.hasPoolC && state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${escapeHTML(p.orth.label)})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
         if (p.totalSaving > 0) saveMsg = `You save ${gbp(p.totalSaving)} vs. PAYG (${gbp(p.totalPayg)})`;
         const effectiveInst = (state.instalments === 4 && p.totalPkg <= 1000) ? 2 : state.instalments;
         instMsg = effectiveInst === 1
@@ -5441,6 +5529,40 @@
       populateSettingsForm(clinicConfig);
     }
 
+    let settingsOrthEnabledDraft = true;
+    let settingsModEnabledDraft = {};
+
+    function syncSettingsOrthToggleUI() {
+      const btn = document.getElementById('cfg-poolC-toggle');
+      const lbl = document.getElementById('cfg-poolC-toggle-lbl');
+      const wrap = document.getElementById('cfg-orth-rates-wrap');
+      if (btn) {
+        btn.classList.toggle('is-on', settingsOrthEnabledDraft);
+        btn.setAttribute('aria-checked', String(settingsOrthEnabledDraft));
+      }
+      if (lbl) lbl.textContent = settingsOrthEnabledDraft ? 'Orthotics: Enabled' : 'Orthotics: Disabled';
+      if (wrap) wrap.classList.toggle('is-disabled', !settingsOrthEnabledDraft);
+    }
+
+    function toggleSettingsOrthotics() {
+      settingsOrthEnabledDraft = !settingsOrthEnabledDraft;
+      syncSettingsOrthToggleUI();
+    }
+
+    function toggleSettingsModality(key) {
+      settingsModEnabledDraft[key] = !settingsModEnabledDraft[key];
+      const on = Boolean(settingsModEnabledDraft[key]);
+      const row = document.getElementById(`cfg-mod-row-${key}`);
+      const btn = document.getElementById(`cfg-mod-toggle-${key}`);
+      const lbl = document.getElementById(`cfg-mod-toggle-lbl-${key}`);
+      if (row) row.classList.toggle('is-disabled', !on);
+      if (btn) {
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-checked', String(on));
+      }
+      if (lbl) lbl.textContent = on ? 'Enabled' : 'Disabled';
+    }
+
     function populateSettingsForm(cfg) {
       document.getElementById('cfg-poolA-payg').value = cfg.poolA.payg;
       document.getElementById('cfg-poolA-tier1').value = cfg.poolA.tier1;
@@ -5453,16 +5575,26 @@
       document.getElementById('cfg-pin').value = cfg.pin;
       document.getElementById('settings-save-error').textContent = '';
 
+      settingsOrthEnabledDraft = cfg.poolC.enabled !== false;
+      syncSettingsOrthToggleUI();
+
+      settingsModEnabledDraft = {};
       const listEl = document.getElementById('settings-modalities-list');
       listEl.innerHTML = Object.keys(MODALITY_META).map(k => {
         const meta = MODALITY_META[k];
         const m = cfg.modalities[k];
+        const isOn = m.enabled !== false;
+        settingsModEnabledDraft[k] = isOn;
         return `
-          <div class="settings-mod-row">
+          <div id="cfg-mod-row-${k}" class="settings-mod-row ${isOn ? '' : 'is-disabled'}">
             <span class="dot" style="background:${meta.color};" title="Pool ${meta.pool}"></span>
             <input type="text" id="cfg-mod-name-${k}" class="mod-inp-name" value="${escapeHTML(m.name)}" maxlength="48" aria-label="Service name for ${k}" placeholder="Service Name" />
             <input type="text" id="cfg-mod-short-${k}" value="${escapeHTML(m.short)}" maxlength="28" aria-label="Short pill label for ${k}" placeholder="Short Label" />
             <input type="text" id="cfg-mod-dur-${k}" value="${escapeHTML(m.dur)}" maxlength="24" aria-label="Duration for ${k}" placeholder="e.g. 30m" />
+            <button type="button" id="cfg-mod-toggle-${k}" class="svc-toggle-btn ${isOn ? 'is-on' : ''}" role="switch" aria-checked="${isOn}" aria-label="Enable or disable ${escapeHTML(m.name)}" onclick="toggleSettingsModality('${k}')">
+              <span class="svc-dot"></span>
+              <span id="cfg-mod-toggle-lbl-${k}">${isOn ? 'Enabled' : 'Disabled'}</span>
+            </button>
           </div>
         `;
       }).join('');
@@ -5502,7 +5634,12 @@
         if (!name || !short || !dur) {
           return { error: 'All service names, short labels, and durations must be filled in.' };
         }
-        modalities[k] = { name, short, dur };
+        modalities[k] = {
+          name,
+          short,
+          dur,
+          enabled: settingsModEnabledDraft[k] !== false
+        };
       }
 
       return {
@@ -5518,6 +5655,7 @@
             tier1: rates['cfg-poolB-tier1']
           },
           poolC: {
+            enabled: settingsOrthEnabledDraft !== false,
             fitting: rates['cfg-poolC-fitting'],
             pair1: rates['cfg-poolC-pair1'],
             pair2: rates['cfg-poolC-pair2']
@@ -5530,6 +5668,7 @@
     function applyClinicConfig(nextCfg, toastMsg) {
       clinicConfig = persistClinicConfig(nextCfg);
       syncRuntimeCatalogFromConfig(clinicConfig);
+      sanitizeStateAgainstConfig();
       render();
       if (toastMsg) showToast(toastMsg);
     }
