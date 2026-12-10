@@ -34,6 +34,16 @@
     }
     .btn-back:hover { background: var(--teal-hover); }
 
+    /* Embedded iframe mode (opened inside index.html overlay — parent provides bar) */
+    body.is-embedded .app-header,
+    body.is-embedded #drawer-backdrop,
+    body.is-embedded #side-drawer {
+      display: none !important;
+    }
+    body.is-embedded .stage {
+      padding-top: 14px;
+    }
+
     /* =========================================================================
        MAIN EXPLAINERS STAGE
        ========================================================================= */
@@ -377,6 +387,11 @@
   </style>
 </head>
 <body>
+  <script>
+    if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.body.classList.add('is-embedded');
+    }
+  </script>
   <header class="app-header">
     <div class="header-top">
       <div class="header-left">
@@ -1210,8 +1225,30 @@
       document.getElementById('menu-open-btn').setAttribute('aria-expanded', 'false');
     }
 
+    const isEmbeddedOverlay = document.body.classList.contains('is-embedded');
+
+    if (isEmbeddedOverlay) {
+      document.querySelectorAll('a[href="index.html"]').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          window.parent.postMessage({ type: 'close-explainers' }, '*');
+        });
+      });
+    }
+
+    window.addEventListener('message', e => {
+      if (e.data && e.data.type === 'print-explainer') {
+        printExplainerPDF();
+      }
+    });
+
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeDrawer();
+      if (e.key === 'Escape') {
+        closeDrawer();
+        if (isEmbeddedOverlay) {
+          window.parent.postMessage({ type: 'close-explainers' }, '*');
+        }
+      }
       if (e.key === 'ArrowRight') stepExplainer(1);
       if (e.key === 'ArrowLeft') stepExplainer(-1);
     });
