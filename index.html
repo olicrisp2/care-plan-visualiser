@@ -1856,7 +1856,7 @@
     .explainers-overlay {
       position: fixed;
       inset: 0;
-      z-index: 90;
+      z-index: 65;
       display: none;
       flex-direction: column;
       background: var(--bg-canvas);
@@ -1971,6 +1971,273 @@
     }
 
     /* =========================================================================
+       PIN-LOCKED CLINIC SETTINGS MODAL (ZERO-PHI CONFIG ONLY)
+       ========================================================================= */
+    .settings-dialog {
+      max-width: 780px;
+    }
+
+    .settings-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pin-gate {
+      max-width: 360px;
+      margin: 14px auto;
+      padding: 20px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pin-gate-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--teal-tint);
+      color: var(--teal);
+      border: 1.5px solid var(--teal-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-gate h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .pin-gate p {
+      margin: 0;
+      font-size: 12.2px;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+
+    .pin-input {
+      width: 170px;
+      min-height: 48px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      padding: 8px 12px 8px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+    .pin-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-tint);
+    }
+
+    .pin-error {
+      min-height: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .settings-sec {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .settings-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .settings-sec-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .settings-sec-sub {
+      margin: 0;
+      font-size: 11.2px;
+      color: var(--text-soft);
+    }
+
+    .settings-rates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .settings-rates-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .settings-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .settings-field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .settings-field input,
+    .settings-textarea {
+      width: 100%;
+      min-height: 36px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .settings-field input:focus,
+    .settings-textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal-tint);
+    }
+
+    .settings-mod-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .settings-mod-head,
+    .settings-mod-row {
+      display: grid;
+      grid-template-columns: 18px 1.6fr 1.15fr 0.75fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .settings-mod-head {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      padding: 0 2px;
+    }
+
+    .settings-mod-row input {
+      width: 100%;
+      min-height: 35px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .settings-mod-row input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal-tint);
+    }
+
+    .settings-sync-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .settings-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .import-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .import-box.open {
+      display: flex;
+    }
+
+    .settings-textarea {
+      min-height: 92px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      resize: vertical;
+    }
+
+    .settings-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .btn-danger-soft {
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--amber-tint);
+      color: var(--amber-dark);
+      border: 1.5px solid var(--amber-border);
+      font-size: 12.2px;
+      font-weight: 700;
+    }
+    .btn-danger-soft:hover { background: #fcd88c; }
+
+    @media (max-width: 640px) {
+      .settings-body { padding: 14px 12px 18px; }
+      .settings-rates-grid,
+      .settings-rates-grid.cols-2 {
+        grid-template-columns: 1fr;
+      }
+      .settings-mod-head { display: none; }
+      .settings-mod-row {
+        grid-template-columns: 14px 1fr 1fr;
+        background: #ffffff;
+        padding: 8px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+      }
+      .settings-mod-row .mod-inp-name {
+        grid-column: 2 / span 2;
+      }
+    }
+
+    /* =========================================================================
        TOAST NOTIFICATION (Replaces alert(), supports RAM-only Undo)
        ========================================================================= */
     .toast {
@@ -2027,7 +2294,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      #app-shell, #side-drawer, #drawer-backdrop, #roadmap-modal, #explainers-modal, .no-print, #toast {
+      #app-shell, #side-drawer, #drawer-backdrop, #roadmap-modal, #explainers-modal, #settings-modal, .no-print, #toast {
         display: none !important;
       }
       #print-modal {
@@ -2075,14 +2342,14 @@
         </svg>
         Care-Plan Visualiser
       </a>
-      <a href="explainers.html" id="drawer-explainers-link" class="drawer-link" onclick="event.preventDefault(); closeDrawer(); openExplainersModal();">
+      <button type="button" id="drawer-explainers-btn" class="drawer-link" onclick="closeDrawer(); openExplainersModal();">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="12" cy="12" r="10"/>
           <line x1="12" y1="16" x2="12" y2="12"/>
           <line x1="12" y1="8" x2="12.01" y2="8"/>
         </svg>
         60-Sec Explainers (14)
-      </a>
+      </button>
 
       <p class="drawer-section-label" style="margin-top:14px;">Quick Actions</p>
       <button type="button" class="drawer-link" onclick="closeDrawer(); togglePatientView();">
@@ -2100,9 +2367,18 @@
         </svg>
         Generate PDF / Print Summary
       </button>
+
+      <p class="drawer-section-label" style="margin-top:14px;">Administration</p>
+      <button type="button" id="drawer-settings-btn" class="drawer-link" onclick="closeDrawer(); openSettingsModal();">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Clinic Settings (PIN)
+      </button>
     </nav>
     <div class="drawer-foot">
-      100% Zero-Storage • RAM-Only Session
+      Patient Data: 100% RAM-Only • Zero PHI Stored
     </div>
   </aside>
 
@@ -2268,7 +2544,7 @@
           <div class="card-head">
             <div>
               <h2 class="card-title">Pool A — Core (Mixable)</h2>
-              <p class="card-sub">£70 PAYG (1–5) • £60/ea (6–15) • £50/ea (16+)</p>
+              <p id="pool-a-sub" class="card-sub"></p>
             </div>
             <span id="pool-a-badge" class="pool-badge">0 sessions</span>
           </div>
@@ -2278,14 +2554,14 @@
               <div class="mod-info">
                 <span class="dot" style="background:#0f5c5c;"></span>
                 <div>
-                  <p class="mod-name">Adjustments</p>
-                  <p class="mod-sub">15m (10m roller + 5m adj)</p>
+                  <p id="mod-name-adjustments" class="mod-name">Adjustments</p>
+                  <p id="mod-sub-adjustments" class="mod-sub">15m appointment</p>
                 </div>
               </div>
               <div class="stepper">
-                <button type="button" class="step-btn step-minus" aria-label="Decrease Adjustments" onclick="stepMod('adjustments', -1)">−</button>
+                <button type="button" id="btn-minus-adjustments" class="step-btn step-minus" aria-label="Decrease Adjustments" onclick="stepMod('adjustments', -1)">−</button>
                 <span id="val-adjustments" class="step-val">0</span>
-                <button type="button" class="step-btn step-plus" aria-label="Increase Adjustments" onclick="stepMod('adjustments', 1)">+</button>
+                <button type="button" id="btn-plus-adjustments" class="step-btn step-plus" aria-label="Increase Adjustments" onclick="stepMod('adjustments', 1)">+</button>
               </div>
             </div>
 
@@ -2293,14 +2569,14 @@
               <div class="mod-info">
                 <span class="dot" style="background:#2d6a4f;"></span>
                 <div>
-                  <p class="mod-name">Massage &amp; Sports Rehab</p>
-                  <p class="mod-sub">30m appointment</p>
+                  <p id="mod-name-rehab30" class="mod-name">Massage &amp; Sports Rehab</p>
+                  <p id="mod-sub-rehab30" class="mod-sub">30m appointment</p>
                 </div>
               </div>
               <div class="stepper">
-                <button type="button" class="step-btn step-minus" aria-label="Decrease 30m Rehab" onclick="stepMod('rehab30', -1)">−</button>
+                <button type="button" id="btn-minus-rehab30" class="step-btn step-minus" aria-label="Decrease Massage &amp; Sports Rehab" onclick="stepMod('rehab30', -1)">−</button>
                 <span id="val-rehab30" class="step-val">0</span>
-                <button type="button" class="step-btn step-plus" aria-label="Increase 30m Rehab" onclick="stepMod('rehab30', 1)">+</button>
+                <button type="button" id="btn-plus-rehab30" class="step-btn step-plus" aria-label="Increase Massage &amp; Sports Rehab" onclick="stepMod('rehab30', 1)">+</button>
               </div>
             </div>
 
@@ -2308,14 +2584,14 @@
               <div class="mod-info">
                 <span class="dot" style="background:#3b6e8c;"></span>
                 <div>
-                  <p class="mod-name">Decompression</p>
-                  <p class="mod-sub">30m appointment</p>
+                  <p id="mod-name-decompression" class="mod-name">Decompression</p>
+                  <p id="mod-sub-decompression" class="mod-sub">30m appointment</p>
                 </div>
               </div>
               <div class="stepper">
-                <button type="button" class="step-btn step-minus" aria-label="Decrease Decompression" onclick="stepMod('decompression', -1)">−</button>
+                <button type="button" id="btn-minus-decompression" class="step-btn step-minus" aria-label="Decrease Decompression" onclick="stepMod('decompression', -1)">−</button>
                 <span id="val-decompression" class="step-val">0</span>
-                <button type="button" class="step-btn step-plus" aria-label="Increase Decompression" onclick="stepMod('decompression', 1)">+</button>
+                <button type="button" id="btn-plus-decompression" class="step-btn step-plus" aria-label="Increase Decompression" onclick="stepMod('decompression', 1)">+</button>
               </div>
             </div>
           </div>
@@ -2325,7 +2601,7 @@
           <div class="card-head">
             <div>
               <h2 class="card-title">Pool B — Specialist (Mixable)</h2>
-              <p class="card-sub">£100 PAYG (1–5) • £80/ea (6+ combined)</p>
+              <p id="pool-b-sub" class="card-sub"></p>
             </div>
             <span id="pool-b-badge" class="pool-badge">0 sessions</span>
           </div>
@@ -2335,14 +2611,14 @@
               <div class="mod-info">
                 <span class="dot" style="background:#9c5a6c;"></span>
                 <div>
-                  <p class="mod-name">60m Sports Massage</p>
-                  <p class="mod-sub">60m appointment</p>
+                  <p id="mod-name-massage60" class="mod-name">60m Sports Massage</p>
+                  <p id="mod-sub-massage60" class="mod-sub">60m appointment</p>
                 </div>
               </div>
               <div class="stepper">
-                <button type="button" class="step-btn step-minus" aria-label="Decrease 60m Massage" onclick="stepMod('massage60', -1)">−</button>
+                <button type="button" id="btn-minus-massage60" class="step-btn step-minus" aria-label="Decrease 60m Sports Massage" onclick="stepMod('massage60', -1)">−</button>
                 <span id="val-massage60" class="step-val">0</span>
-                <button type="button" class="step-btn step-plus" aria-label="Increase 60m Massage" onclick="stepMod('massage60', 1)">+</button>
+                <button type="button" id="btn-plus-massage60" class="step-btn step-plus" aria-label="Increase 60m Sports Massage" onclick="stepMod('massage60', 1)">+</button>
               </div>
             </div>
 
@@ -2350,14 +2626,14 @@
               <div class="mod-info">
                 <span class="dot" style="background:#c26d2d;"></span>
                 <div>
-                  <p class="mod-name">Shockwave Therapy (rESWT)</p>
-                  <p class="mod-sub">30m appointment</p>
+                  <p id="mod-name-shockwave" class="mod-name">Shockwave Therapy</p>
+                  <p id="mod-sub-shockwave" class="mod-sub">30m appointment</p>
                 </div>
               </div>
               <div class="stepper">
-                <button type="button" class="step-btn step-minus" aria-label="Decrease Shockwave" onclick="stepMod('shockwave', -1)">−</button>
+                <button type="button" id="btn-minus-shockwave" class="step-btn step-minus" aria-label="Decrease Shockwave Therapy" onclick="stepMod('shockwave', -1)">−</button>
                 <span id="val-shockwave" class="step-val">0</span>
-                <button type="button" class="step-btn step-plus" aria-label="Increase Shockwave" onclick="stepMod('shockwave', 1)">+</button>
+                <button type="button" id="btn-plus-shockwave" class="step-btn step-plus" aria-label="Increase Shockwave Therapy" onclick="stepMod('shockwave', 1)">+</button>
               </div>
             </div>
 
@@ -2365,14 +2641,14 @@
               <div class="mod-info">
                 <span class="dot" style="background:#6d597a;"></span>
                 <div>
-                  <p class="mod-name">Stimpod</p>
-                  <p class="mod-sub">30m appointment</p>
+                  <p id="mod-name-stimpod" class="mod-name">Stimpod</p>
+                  <p id="mod-sub-stimpod" class="mod-sub">30m appointment</p>
                 </div>
               </div>
               <div class="stepper">
-                <button type="button" class="step-btn step-minus" aria-label="Decrease Stimpod" onclick="stepMod('stimpod', -1)">−</button>
+                <button type="button" id="btn-minus-stimpod" class="step-btn step-minus" aria-label="Decrease Stimpod" onclick="stepMod('stimpod', -1)">−</button>
                 <span id="val-stimpod" class="step-val">0</span>
-                <button type="button" class="step-btn step-plus" aria-label="Increase Stimpod" onclick="stepMod('stimpod', 1)">+</button>
+                <button type="button" id="btn-plus-stimpod" class="step-btn step-plus" aria-label="Increase Stimpod" onclick="stepMod('stimpod', 1)">+</button>
               </div>
             </div>
           </div>
@@ -2382,7 +2658,7 @@
           <div class="card-head">
             <div>
               <h2 class="card-title">Pool C — Orthotics (Fixed)</h2>
-              <p class="card-sub">30m fitting • £20 fee waived if custom pair purchased</p>
+              <p id="pool-c-sub" class="card-sub"></p>
             </div>
             <span id="pool-c-badge" class="pool-badge">£0</span>
           </div>
@@ -2580,13 +2856,13 @@
                 </div>
                 <h3 class="opt-name">6-Session Starter Block</h3>
                 <div class="opt-price-row">
-                  <span id="opt2-total" class="opt-price">£360</span>
-                  <span id="opt2-strike" class="opt-strike">£420</span>
+                  <span id="opt2-total" class="opt-price">£0</span>
+                  <span id="opt2-strike" class="opt-strike">£0</span>
                 </div>
-                <p id="opt2-weekly" class="opt-weekly">£90–£120 / week (3–4 wks)</p>
-                <span id="opt2-save" class="save-pill">You save £60</span>
+                <p id="opt2-weekly" class="opt-weekly">£0 / week (3–4 wks)</p>
+                <span id="opt2-save" class="save-pill">You save £0</span>
                 <ul class="opt-bullets">
-                  <li id="opt2-pool-note">• 6× Core sessions @ £60/ea</li>
+                  <li id="opt2-pool-note">• 6× Starter sessions</li>
                   <li>• Structured trial through PR1 check</li>
                   <li>• Decide to continue, taper, or pause</li>
                 </ul>
@@ -2702,6 +2978,168 @@
     </div>
     <div class="explainers-frame-wrap">
       <iframe id="explainers-iframe" class="explainers-iframe" title="60-Second Patient Explainers"></iframe>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       PIN-LOCKED CLINIC SETTINGS MODAL (ZERO-PHI CONFIG ONLY)
+       ======================================================================= -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Clinic Settings" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-dialog settings-dialog">
+      <div class="modal-toolbar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:14.5px; color:var(--text-main);">West Chiropractic — Clinic Settings</strong>
+          <span class="ephemeral-badge">Zero-PHI Config Only • Patient Data RAM-Only</span>
+        </div>
+        <button type="button" class="btn-secondary" style="min-height:36px; padding:6px 14px;" onclick="closeSettingsModal()">Close</button>
+      </div>
+
+      <div class="settings-body">
+        <!-- Step A: 4-Digit PIN Gate -->
+        <div id="settings-pin-gate" class="pin-gate">
+          <div class="pin-gate-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h3>Enter 4-Digit Clinic PIN</h3>
+          <p>Protected admin panel for updating service names, durations, and pricing tiers across clinic iPads.</p>
+          <form onsubmit="event.preventDefault(); unlockSettings();" style="display:flex; flex-direction:column; align-items:center; gap:10px; width:100%;">
+            <input
+              id="settings-pin-input"
+              class="pin-input"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="4"
+              autocomplete="off"
+              placeholder="••••"
+              aria-label="4-digit Clinic PIN"
+            />
+            <div id="settings-pin-error" class="pin-error" role="alert"></div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-secondary" onclick="closeSettingsModal()">Cancel</button>
+              <button type="submit" id="settings-unlock-btn" class="btn-primary">Unlock Settings</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step B: Unlocked Configuration Editor -->
+        <div id="settings-editor" style="display:none; flex-direction:column; gap:14px;">
+          <!-- Section 1: Pool A & Pool B Rates -->
+          <div class="settings-sec">
+            <div class="settings-sec-head">
+              <h3 class="settings-sec-title">1. Pool A — Core Rates (£ per session)</h3>
+              <p class="settings-sec-sub">Drives PAYG, Tier 1, Tier 2, Starter Block &amp; Pricing Cliffs live</p>
+            </div>
+            <div class="settings-rates-grid">
+              <div class="settings-field">
+                <label for="cfg-poolA-payg">PAYG (1–5 sessions) £</label>
+                <input id="cfg-poolA-payg" type="number" min="0" step="0.5" inputmode="decimal" />
+              </div>
+              <div class="settings-field">
+                <label for="cfg-poolA-tier1">Tier 1 (6–15 sessions) £</label>
+                <input id="cfg-poolA-tier1" type="number" min="0" step="0.5" inputmode="decimal" />
+              </div>
+              <div class="settings-field">
+                <label for="cfg-poolA-tier2">Tier 2 (16+ sessions) £</label>
+                <input id="cfg-poolA-tier2" type="number" min="0" step="0.5" inputmode="decimal" />
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-sec">
+            <div class="settings-sec-head">
+              <h3 class="settings-sec-title">2. Pool B — Specialist &amp; Pool C — Orthotics Rates (£)</h3>
+              <p class="settings-sec-sub">Updates all Specialist tiers, Orthotics buttons, and printouts</p>
+            </div>
+            <div class="settings-rates-grid cols-2">
+              <div class="settings-field">
+                <label for="cfg-poolB-payg">Pool B PAYG (1–5 sessions) £</label>
+                <input id="cfg-poolB-payg" type="number" min="0" step="0.5" inputmode="decimal" />
+              </div>
+              <div class="settings-field">
+                <label for="cfg-poolB-tier1">Pool B Tier 1 (6+ sessions) £</label>
+                <input id="cfg-poolB-tier1" type="number" min="0" step="0.5" inputmode="decimal" />
+              </div>
+            </div>
+            <div class="settings-rates-grid">
+              <div class="settings-field">
+                <label for="cfg-poolC-fitting">Orthotics: Fitting Only £</label>
+                <input id="cfg-poolC-fitting" type="number" min="0" step="1" inputmode="decimal" />
+              </div>
+              <div class="settings-field">
+                <label for="cfg-poolC-pair1">Orthotics: 1 Pair £</label>
+                <input id="cfg-poolC-pair1" type="number" min="0" step="1" inputmode="decimal" />
+              </div>
+              <div class="settings-field">
+                <label for="cfg-poolC-pair2">Orthotics: 2 Pairs £</label>
+                <input id="cfg-poolC-pair2" type="number" min="0" step="1" inputmode="decimal" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: 6 Modalities -->
+          <div class="settings-sec">
+            <div class="settings-sec-head">
+              <h3 class="settings-sec-title">3. Services &amp; Modalities (Pool A &amp; Pool B)</h3>
+              <p class="settings-sec-sub">Edit display name, schedule pill short label, and appointment duration</p>
+            </div>
+            <div class="settings-mod-table">
+              <div class="settings-mod-head">
+                <span></span>
+                <span>Service Name</span>
+                <span>Short Pill Label</span>
+                <span>Duration</span>
+              </div>
+              <div id="settings-modalities-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+
+          <!-- Section 4: Admin PIN & Multi-iPad Sync -->
+          <div class="settings-sec">
+            <div class="settings-sec-head">
+              <h3 class="settings-sec-title">4. Security PIN &amp; Multi-iPad Sync</h3>
+              <p class="settings-sec-sub">Copy &amp; paste JSON to sync other clinic iPads (zero patient data)</p>
+            </div>
+            <div class="settings-sync-row">
+              <div class="settings-field" style="width:150px;">
+                <label for="cfg-pin">4-Digit Clinic PIN</label>
+                <input id="cfg-pin" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" />
+              </div>
+              <div class="settings-btn-group">
+                <button type="button" id="btn-copy-config" class="btn-secondary" onclick="copyClinicConfig()">Copy Config</button>
+                <button type="button" id="btn-toggle-import" class="btn-secondary" onclick="toggleImportBox()">Import Config</button>
+              </div>
+            </div>
+
+            <div id="settings-import-box" class="import-box">
+              <label for="settings-import-json" style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Paste exported Clinic Config JSON below:</label>
+              <textarea id="settings-import-json" class="settings-textarea" placeholder='{"pin":"2026","poolA":{"payg":70,"tier1":60,"tier2":50},...}'></textarea>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <span id="settings-import-error" class="pin-error"></span>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn-secondary" style="min-height:34px; padding:5px 12px;" onclick="toggleImportBox(false)">Cancel</button>
+                  <button type="button" id="btn-apply-import" class="btn-primary" style="min-height:34px; padding:5px 14px;" onclick="applyImportedConfig()">Apply Imported Config</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="settings-footer">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btn-reset-defaults" class="btn-danger-soft" onclick="handleResetDefaultsClick()">Reset to Defaults</button>
+              <span id="settings-save-error" class="pin-error"></span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" onclick="closeSettingsModal()">Cancel</button>
+              <button type="button" id="btn-save-settings" class="btn-primary" onclick="saveClinicSettingsFromForm()">Save &amp; Apply</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2871,21 +3309,140 @@
       'Evening (5–8)'
     ];
 
-    const MODALITIES = {
-      adjustments:   { key: 'adjustments',   name: 'Adjustments',            short: 'Adj (15m)',     dur: '15m', pool: 'A', payg: 70,  color: '#0f5c5c' },
-      rehab30:       { key: 'rehab30',       name: 'Massage & Sports Rehab', short: 'Rehab (30m)',   dur: '30m', pool: 'A', payg: 70,  color: '#2d6a4f' },
-      decompression: { key: 'decompression', name: 'Decompression',          short: 'Decomp (30m)',  dur: '30m', pool: 'A', payg: 70,  color: '#3b6e8c' },
-      massage60:     { key: 'massage60',     name: '60m Sports Massage',     short: 'Massage (60m)', dur: '60m', pool: 'B', payg: 100, color: '#9c5a6c' },
-      shockwave:     { key: 'shockwave',     name: 'Shockwave Therapy',      short: 'rESWT (30m)',   dur: '30m', pool: 'B', payg: 100, color: '#c26d2d' },
-      stimpod:       { key: 'stimpod',       name: 'Stimpod',                short: 'Stimpod (30m)', dur: '30m', pool: 'B', payg: 100, color: '#6d597a' }
+    // -------------------------------------------------------------------------
+    // ZERO-PHI CLINIC CONFIGURATION (ONLY NON-PHI SERVICE/RATE CONFIG IN STORAGE)
+    // Patient fields (name, focus, dates, blackouts) remain 100% RAM-only.
+    // -------------------------------------------------------------------------
+    const CLINIC_CONFIG_KEY = 'west_clinic_config_v1';
+
+    const MODALITY_META = {
+      adjustments:   { key: 'adjustments',   pool: 'A', color: '#0f5c5c' },
+      rehab30:       { key: 'rehab30',       pool: 'A', color: '#2d6a4f' },
+      decompression: { key: 'decompression', pool: 'A', color: '#3b6e8c' },
+      massage60:     { key: 'massage60',     pool: 'B', color: '#9c5a6c' },
+      shockwave:     { key: 'shockwave',     pool: 'B', color: '#c26d2d' },
+      stimpod:       { key: 'stimpod',       pool: 'B', color: '#6d597a' }
     };
 
-    const ORTHOTICS = [
-      { id: 'none',    label: 'None',         priceText: '£0',   price: 0,   desc: 'None' },
-      { id: 'fitting', label: 'Fitting Only', priceText: '£20',  price: 20,  desc: 'Orthotics Fitting Only (30m) — £20' },
-      { id: 'pair1',   label: '1 Pair',       priceText: '£350', price: 350, desc: 'Orthotics Fitting + 1 Pair (30m) — £350 (£20 waived)' },
-      { id: 'pair2',   label: '2 Pairs',      priceText: '£500', price: 500, desc: 'Orthotics Fitting + 2 Pairs (30m) — £500 (£20 waived)' }
-    ];
+    const DEFAULT_CLINIC_CONFIG = {
+      pin: '2026',
+      poolA: { payg: 70, tier1: 60, tier2: 50 },
+      poolB: { payg: 100, tier1: 80 },
+      poolC: { fitting: 20, pair1: 350, pair2: 500 },
+      modalities: {
+        adjustments:   { name: 'Adjustments',            short: 'Adj (15m)',     dur: '15m' },
+        rehab30:       { name: 'Massage & Sports Rehab', short: 'Rehab (30m)',   dur: '30m' },
+        decompression: { name: 'Decompression',          short: 'Decomp (30m)',  dur: '30m' },
+        massage60:     { name: '60m Sports Massage',     short: 'Massage (60m)', dur: '60m' },
+        shockwave:     { name: 'Shockwave Therapy',      short: 'rESWT (30m)',   dur: '30m' },
+        stimpod:       { key: 'stimpod', name: 'Stimpod', short: 'Stimpod (30m)', dur: '30m' }
+      }
+    };
+    delete DEFAULT_CLINIC_CONFIG.modalities.stimpod.key;
+
+    function cloneDefaultClinicConfig() {
+      return JSON.parse(JSON.stringify(DEFAULT_CLINIC_CONFIG));
+    }
+
+    function parseNonNegRate(val, fallback) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n < 0) return fallback;
+      return Math.round(n * 100) / 100;
+    }
+
+    function parseCleanStr(val, fallback, maxLen) {
+      if (typeof val !== 'string') return fallback;
+      const trimmed = val.trim().slice(0, maxLen);
+      return trimmed || fallback;
+    }
+
+    function sanitizeClinicConfig(raw) {
+      const base = cloneDefaultClinicConfig();
+      if (!raw || typeof raw !== 'object') return base;
+
+      if (typeof raw.pin === 'string' && /^\d{4}$/.test(raw.pin.trim())) {
+        base.pin = raw.pin.trim();
+      }
+      if (raw.poolA && typeof raw.poolA === 'object') {
+        base.poolA.payg  = parseNonNegRate(raw.poolA.payg,  base.poolA.payg);
+        base.poolA.tier1 = parseNonNegRate(raw.poolA.tier1, base.poolA.tier1);
+        base.poolA.tier2 = parseNonNegRate(raw.poolA.tier2, base.poolA.tier2);
+      }
+      if (raw.poolB && typeof raw.poolB === 'object') {
+        base.poolB.payg  = parseNonNegRate(raw.poolB.payg,  base.poolB.payg);
+        base.poolB.tier1 = parseNonNegRate(raw.poolB.tier1, base.poolB.tier1);
+      }
+      if (raw.poolC && typeof raw.poolC === 'object') {
+        base.poolC.fitting = parseNonNegRate(raw.poolC.fitting, base.poolC.fitting);
+        base.poolC.pair1   = parseNonNegRate(raw.poolC.pair1,   base.poolC.pair1);
+        base.poolC.pair2   = parseNonNegRate(raw.poolC.pair2,   base.poolC.pair2);
+      }
+      if (raw.modalities && typeof raw.modalities === 'object') {
+        Object.keys(MODALITY_META).forEach(k => {
+          const src = raw.modalities[k];
+          if (src && typeof src === 'object') {
+            base.modalities[k].name  = parseCleanStr(src.name,  base.modalities[k].name,  48);
+            base.modalities[k].short = parseCleanStr(src.short, base.modalities[k].short, 28);
+            base.modalities[k].dur   = parseCleanStr(src.dur,   base.modalities[k].dur,   24);
+          }
+        });
+      }
+      return base;
+    }
+
+    function loadClinicConfig() {
+      try {
+        const stored = window.localStorage.getItem(CLINIC_CONFIG_KEY);
+        if (!stored) return cloneDefaultClinicConfig();
+        return sanitizeClinicConfig(JSON.parse(stored));
+      } catch (e) {
+        return cloneDefaultClinicConfig();
+      }
+    }
+
+    function persistClinicConfig(cfg) {
+      const clean = sanitizeClinicConfig(cfg);
+      try {
+        window.localStorage.setItem(CLINIC_CONFIG_KEY, JSON.stringify(clean));
+      } catch (e) {
+        // Gracefully continue in RAM if storage is blocked (e.g. private browsing)
+      }
+      return clean;
+    }
+
+    let clinicConfig = loadClinicConfig();
+
+    const MODALITIES = {};
+    const ORTHOTICS = [];
+
+    function syncRuntimeCatalogFromConfig(cfg) {
+      Object.keys(MODALITY_META).forEach(k => {
+        const meta = MODALITY_META[k];
+        const mCfg = cfg.modalities[k];
+        const paygRate = meta.pool === 'A' ? cfg.poolA.payg : cfg.poolB.payg;
+        MODALITIES[k] = {
+          key: k,
+          name: mCfg.name,
+          short: mCfg.short,
+          dur: mCfg.dur,
+          pool: meta.pool,
+          payg: paygRate,
+          color: meta.color
+        };
+      });
+
+      const fit = cfg.poolC.fitting;
+      const waivedText = fit > 0 ? ` (${gbp(fit)} waived)` : '';
+      ORTHOTICS.length = 0;
+      ORTHOTICS.push(
+        { id: 'none',    label: 'None',         priceText: gbp(0),           price: 0,               desc: 'None' },
+        { id: 'fitting', label: 'Fitting Only', priceText: gbp(fit),         price: fit,             desc: `Orthotics Fitting Only (30m) — ${gbp(fit)}` },
+        { id: 'pair1',   label: '1 Pair',       priceText: gbp(cfg.poolC.pair1), price: cfg.poolC.pair1, desc: `Orthotics Fitting + 1 Pair (30m) — ${gbp(cfg.poolC.pair1)}${waivedText}` },
+        { id: 'pair2',   label: '2 Pairs',      priceText: gbp(cfg.poolC.pair2), price: cfg.poolC.pair2, desc: `Orthotics Fitting + 2 Pairs (30m) — ${gbp(cfg.poolC.pair2)}${waivedText}` }
+      );
+    }
+
+    syncRuntimeCatalogFromConfig(clinicConfig);
 
     const DEFAULT_BIO_HORIZON = {
       label: '12–16 weeks (Symptom calming → graded load tolerance)',
@@ -2895,7 +3452,7 @@
     };
 
     // -------------------------------------------------------------------------
-    // EPHEMERAL RAM-ONLY STATE (NEVER PERSISTED TO STORAGE OR COOKIES)
+    // EPHEMERAL RAM-ONLY PATIENT STATE (NEVER PERSISTED TO STORAGE OR COOKIES)
     // -------------------------------------------------------------------------
     const todayDate = new Date();
     const defaultStart = getNextMondayOrToday();
@@ -2968,18 +3525,24 @@
     }
 
     // -------------------------------------------------------------------------
-    // PRICING ENGINE (EXACT 3 POOLS + SMART CLIFFS + STARTER BLOCK)
+    // DYNAMIC PRICING ENGINE (100% DRIVEN BY ACTIVE CLINIC CONFIG)
     // -------------------------------------------------------------------------
     function calcPricing() {
       const c = state.counts;
+      const rA0 = clinicConfig.poolA.payg;
+      const rA1 = clinicConfig.poolA.tier1;
+      const rA2 = clinicConfig.poolA.tier2;
+      const rB0 = clinicConfig.poolB.payg;
+      const rB1 = clinicConfig.poolB.tier1;
+
       const poolACount = c.adjustments + c.rehab30 + c.decompression;
-      const poolARate = poolACount >= 16 ? 50 : (poolACount >= 6 ? 60 : 70);
-      const poolAPayg = poolACount * 70;
+      const poolARate = poolACount >= 16 ? rA2 : (poolACount >= 6 ? rA1 : rA0);
+      const poolAPayg = poolACount * rA0;
       const poolAPkg = poolACount * poolARate;
 
       const poolBCount = c.massage60 + c.shockwave + c.stimpod;
-      const poolBRate = poolBCount >= 6 ? 80 : 100;
-      const poolBPayg = poolBCount * 100;
+      const poolBRate = poolBCount >= 6 ? rB1 : rB0;
+      const poolBPayg = poolBCount * rB0;
       const poolBPkg = poolBCount * poolBRate;
 
       const orth = ORTHOTICS.find(o => o.id === state.orthotics) || ORTHOTICS[0];
@@ -2992,17 +3555,20 @@
 
       // Dynamic 6-Session Starter Block based on primary pool in the plan
       const starterPool = poolBCount > poolACount ? 'B' : 'A';
-      const starterRate = starterPool === 'B' ? 80 : 60;
-      const starterPayg = starterPool === 'B' ? 600 : 420;
+      const starterPaygRate = starterPool === 'B' ? rB0 : rA0;
+      const starterRate = starterPool === 'B' ? rB1 : rA1;
+      const starterPayg = 6 * starterPaygRate;
       const starterTotal = 6 * starterRate;
-      const starterSave = starterPayg - starterTotal;
+      const starterSave = Math.max(0, starterPayg - starterTotal);
 
       return {
         poolACount, poolARate, poolAPayg, poolAPkg,
+        poolAPaygRate: rA0, poolATier1Rate: rA1, poolATier2Rate: rA2,
         poolBCount, poolBRate, poolBPayg, poolBPkg,
-        orth, poolCPrice, totalVisits,
-        totalPayg, totalPkg, totalSaving,
-        starterPool, starterRate, starterPayg, starterTotal, starterSave
+        poolBPaygRate: rB0, poolBTier1Rate: rB1,
+        orth, poolCPrice, orthFittingFee: clinicConfig.poolC.fitting,
+        totalVisits, totalPayg, totalPkg, totalSaving,
+        starterPool, starterRate, starterPaygRate, starterPayg, starterTotal, starterSave
       };
     }
 
@@ -4272,88 +4838,149 @@
       document.getElementById('pr2-stepper-card').classList.toggle('is-custom', dates.isPr2Custom);
       document.getElementById('btn-reset-pr').style.display = dates.isPrCustom ? 'inline-flex' : 'none';
 
-      // Modality Steppers & Pool Badges
+      // Modality Steppers, Dynamic Pool Headers & Pool Badges
+      const rA0 = p.poolAPaygRate;
+      const rA1 = p.poolATier1Rate;
+      const rA2 = p.poolATier2Rate;
+      const rB0 = p.poolBPaygRate;
+      const rB1 = p.poolBTier1Rate;
+
+      document.getElementById('pool-a-sub').textContent =
+        `${gbp(rA0)} PAYG (1–5) • ${gbp(rA1)}/ea (6–15) • ${gbp(rA2)}/ea (16+)`;
+      document.getElementById('pool-b-sub').textContent =
+        `${gbp(rB0)} PAYG (1–5) • ${gbp(rB1)}/ea (6+ combined)`;
+      document.getElementById('pool-c-sub').textContent = p.orthFittingFee > 0
+        ? `30m fitting • ${gbp(p.orthFittingFee)} fee waived if custom pair purchased`
+        : '30m fitting • custom orthotics packages';
+
       Object.keys(MODALITIES).forEach(k => {
+        const m = MODALITIES[k];
         document.getElementById('val-' + k).textContent = state.counts[k];
+        const nameEl = document.getElementById('mod-name-' + k);
+        const subEl = document.getElementById('mod-sub-' + k);
+        const minusEl = document.getElementById('btn-minus-' + k);
+        const plusEl = document.getElementById('btn-plus-' + k);
+        if (nameEl) nameEl.textContent = m.name;
+        if (subEl) {
+          subEl.textContent = (k === 'adjustments' && m.dur === '15m' && m.name === 'Adjustments')
+            ? '15m (10m roller + 5m adj)'
+            : `${m.dur} appointment`;
+        }
+        if (minusEl) minusEl.setAttribute('aria-label', `Decrease ${m.name}`);
+        if (plusEl) plusEl.setAttribute('aria-label', `Increase ${m.name}`);
       });
 
       const badgeA = document.getElementById('pool-a-badge');
       if (p.poolACount >= 16) {
-        badgeA.textContent = `Pool A: ${p.poolACount} • £50/ea unlocked`;
+        badgeA.textContent = `Pool A: ${p.poolACount} • ${gbp(rA2)}/ea unlocked`;
         badgeA.className = 'pool-badge t2';
       } else if (p.poolACount >= 6) {
-        badgeA.textContent = `Pool A: ${p.poolACount} • £60/ea (${16 - p.poolACount} for £50)`;
+        badgeA.textContent = `Pool A: ${p.poolACount} • ${gbp(rA1)}/ea (${16 - p.poolACount} for ${gbp(rA2)})`;
         badgeA.className = 'pool-badge t1';
       } else {
         badgeA.textContent = p.poolACount === 0
-          ? 'Pool A: 0 • £70 PAYG'
-          : `Pool A: ${p.poolACount} • ${6 - p.poolACount} more for £60`;
+          ? `Pool A: 0 • ${gbp(rA0)} PAYG`
+          : `Pool A: ${p.poolACount} • ${6 - p.poolACount} more for ${gbp(rA1)}`;
         badgeA.className = 'pool-badge';
       }
 
       const badgeB = document.getElementById('pool-b-badge');
       if (p.poolBCount >= 6) {
-        badgeB.textContent = `Pool B: ${p.poolBCount} • £80/ea unlocked`;
+        badgeB.textContent = `Pool B: ${p.poolBCount} • ${gbp(rB1)}/ea unlocked`;
         badgeB.className = 'pool-badge t2';
       } else {
         badgeB.textContent = p.poolBCount === 0
-          ? 'Pool B: 0 • £100 PAYG'
-          : `Pool B: ${p.poolBCount} • ${6 - p.poolBCount} more for £80`;
+          ? `Pool B: 0 • ${gbp(rB0)} PAYG`
+          : `Pool B: ${p.poolBCount} • ${6 - p.poolBCount} more for ${gbp(rB1)}`;
         badgeB.className = 'pool-badge';
       }
 
       document.getElementById('pool-c-badge').textContent = gbp(p.poolCPrice);
       document.getElementById('orthotics-buttons').innerHTML = ORTHOTICS.map(o => `
         <button type="button" class="orth-btn ${state.orthotics === o.id ? 'active' : ''}" onclick="setOrthotics('${o.id}')">
-          <span class="orth-name">${o.label}</span>
-          <span class="orth-price">${o.priceText}</span>
+          <span class="orth-name">${escapeHTML(o.label)}</span>
+          <span class="orth-price">${escapeHTML(o.priceText)}</span>
         </button>
       `).join('');
 
-      // Smart Pricing-Cliff Nudges
+      // 100% Dynamic Smart Pricing-Cliff & Tier Nudges
       const nudges = [];
       const primaryA = getPrimaryModality('A');
-      if (p.poolACount === 5) {
-        nudges.push(`
-          <div class="nudge-card">
-            <div class="nudge-text">
-              <strong>Tier-1 Nudge (Pool A):</strong> 6 Core sessions (£360) is only <strong>£10 more</strong> than 5 (£350) — unlocking £60/ea across all 6 visits.
+      if (p.poolACount >= 1 && p.poolACount < 6 && rA1 < rA0) {
+        const add = 6 - p.poolACount;
+        const cost6 = 6 * rA1;
+        const delta = cost6 - p.poolAPkg;
+        if (delta <= 0) {
+          const cmp = delta === 0 ? 'the same price as' : `<strong>${gbp(Math.abs(delta))} cheaper</strong> than`;
+          nudges.push(`
+            <div class="nudge-card">
+              <div class="nudge-text">
+                <strong>Pricing Cliff (Pool A):</strong> 6 Core sessions (${gbp(cost6)}) is ${cmp} ${p.poolACount} (${gbp(p.poolAPkg)}).
+              </div>
+              <button type="button" class="btn-nudge" onclick="stepMod('${primaryA}', ${add})">+Top up to 6</button>
             </div>
-            <button type="button" class="btn-nudge" onclick="stepMod('${primaryA}', 1)">+Top up to 6</button>
-          </div>
-        `);
-      } else if (p.poolACount === 14 || p.poolACount === 15) {
+          `);
+        } else if (delta <= rA1 * 0.5) {
+          nudges.push(`
+            <div class="nudge-card">
+              <div class="nudge-text">
+                <strong>Tier-1 Nudge (Pool A):</strong> 6 Core sessions (${gbp(cost6)}) is only <strong>${gbp(delta)} more</strong> than ${p.poolACount} (${gbp(p.poolAPkg)}) — unlocking ${gbp(rA1)}/ea across all 6 visits.
+              </div>
+              <button type="button" class="btn-nudge" onclick="stepMod('${primaryA}', ${add})">+Top up to 6</button>
+            </div>
+          `);
+        }
+      } else if (p.poolACount >= 6 && p.poolACount < 16 && rA2 < rA1) {
         const add = 16 - p.poolACount;
-        const cheaperBy = p.poolAPkg - 800;
-        nudges.push(`
-          <div class="nudge-card">
-            <div class="nudge-text">
-              <strong>Pricing Cliff (Pool A):</strong> 16 Core sessions (£800) is <strong>£${cheaperBy} cheaper</strong> than ${p.poolACount} (${gbp(p.poolAPkg)}).
+        const cost16 = 16 * rA2;
+        const delta = cost16 - p.poolAPkg;
+        if (delta <= 0) {
+          const cmp = delta === 0 ? 'the same price as' : `<strong>${gbp(Math.abs(delta))} cheaper</strong> than`;
+          nudges.push(`
+            <div class="nudge-card">
+              <div class="nudge-text">
+                <strong>Pricing Cliff (Pool A):</strong> 16 Core sessions (${gbp(cost16)}) is ${cmp} ${p.poolACount} (${gbp(p.poolAPkg)}).
+              </div>
+              <button type="button" class="btn-nudge" onclick="stepMod('${primaryA}', ${add})">+Top up to 16</button>
             </div>
-            <button type="button" class="btn-nudge" onclick="stepMod('${primaryA}', ${add})">+Top up to 16</button>
-          </div>
-        `);
-      } else if (p.poolACount === 13) {
-        nudges.push(`
-          <div class="nudge-card">
-            <div class="nudge-text">
-              <strong>Tier-2 Nudge (Pool A):</strong> 16 Core sessions (£800) is only <strong>£20 more</strong> than 13 (£780) — adding 3 extra sessions at £50/ea.
+          `);
+        } else if (delta <= rA2) {
+          nudges.push(`
+            <div class="nudge-card">
+              <div class="nudge-text">
+                <strong>Tier-2 Nudge (Pool A):</strong> 16 Core sessions (${gbp(cost16)}) is only <strong>${gbp(delta)} more</strong> than ${p.poolACount} (${gbp(p.poolAPkg)}) — adding ${add} extra session${add === 1 ? '' : 's'} at ${gbp(rA2)}/ea.
+              </div>
+              <button type="button" class="btn-nudge" onclick="stepMod('${primaryA}', ${add})">+Top up to 16</button>
             </div>
-            <button type="button" class="btn-nudge" onclick="stepMod('${primaryA}', 3)">+Top up to 16</button>
-          </div>
-        `);
+          `);
+        }
       }
 
-      if (p.poolBCount === 5) {
+      if (p.poolBCount >= 1 && p.poolBCount < 6 && rB1 < rB0) {
+        const add = 6 - p.poolBCount;
+        const cost6 = 6 * rB1;
+        const delta = cost6 - p.poolBPkg;
         const primaryB = getPrimaryModality('B');
-        nudges.push(`
-          <div class="nudge-card">
-            <div class="nudge-text">
-              <strong>Pricing Cliff (Pool B):</strong> 6 Specialist sessions (£480) is <strong>£20 cheaper</strong> than 5 (£500).
+        if (delta <= 0) {
+          const cmp = delta === 0 ? 'the same price as' : `<strong>${gbp(Math.abs(delta))} cheaper</strong> than`;
+          nudges.push(`
+            <div class="nudge-card">
+              <div class="nudge-text">
+                <strong>Pricing Cliff (Pool B):</strong> 6 Specialist sessions (${gbp(cost6)}) is ${cmp} ${p.poolBCount} (${gbp(p.poolBPkg)}).
+              </div>
+              <button type="button" class="btn-nudge" onclick="stepMod('${primaryB}', ${add})">+Top up to 6</button>
             </div>
-            <button type="button" class="btn-nudge" onclick="stepMod('${primaryB}', 1)">+Top up to 6</button>
-          </div>
-        `);
+          `);
+        } else if (delta <= rB1 * 0.5) {
+          nudges.push(`
+            <div class="nudge-card">
+              <div class="nudge-text">
+                <strong>Tier-1 Nudge (Pool B):</strong> 6 Specialist sessions (${gbp(cost6)}) is only <strong>${gbp(delta)} more</strong> than ${p.poolBCount} (${gbp(p.poolBPkg)}) — unlocking ${gbp(rB1)}/ea across all 6 visits.
+              </div>
+              <button type="button" class="btn-nudge" onclick="stepMod('${primaryB}', ${add})">+Top up to 6</button>
+            </div>
+          `);
+        }
       }
       document.getElementById('nudge-stack').innerHTML = nudges.join('');
 
@@ -4421,7 +5048,7 @@
         document.getElementById('quick-mod-row').innerHTML = Object.values(MODALITIES).map(m => `
           <button type="button" class="quick-mod-btn ${state.quickAddMod === m.key ? 'active' : ''}" onclick="setQuickAddMod('${m.key}')">
             <span class="sess-dot" style="background:${state.quickAddMod === m.key ? '#ffffff' : m.color};"></span>
-            ${m.short}
+            ${escapeHTML(m.short)}
           </button>
         `).join('');
       }
@@ -4429,11 +5056,11 @@
       const legendItems = [];
       Object.values(MODALITIES).forEach(m => {
         if (state.counts[m.key] > 0) {
-          legendItems.push(`<span class="legend-item"><span class="dot" style="background:${m.color}; width:9px; height:9px;"></span>${state.counts[m.key]}× ${m.name}</span>`);
+          legendItems.push(`<span class="legend-item"><span class="dot" style="background:${m.color}; width:9px; height:9px;"></span>${state.counts[m.key]}× ${escapeHTML(m.name)}</span>`);
         }
       });
       if (state.orthotics !== 'none') {
-        legendItems.push(`<span class="legend-item"><span class="dot" style="background:#475569; width:9px; height:9px;"></span>Orthotics (${p.orth.label})</span>`);
+        legendItems.push(`<span class="legend-item"><span class="dot" style="background:#475569; width:9px; height:9px;"></span>Orthotics (${escapeHTML(p.orth.label)})</span>`);
       }
       document.getElementById('legend-strip').innerHTML = legendItems.length
         ? legendItems.join('')
@@ -4447,8 +5074,9 @@
         const canDrag = !state.patientView;
         const pills = slot.items.length
           ? slot.items.map(it => {
+              const safeShort = escapeHTML(it.short);
               const dragAttrs = (canDrag && !it.fixed)
-                ? `data-week-idx="${slot.weekIdx}" data-mod-idx="${it.modIdx}" data-label="${escapeHTML(it.short)}" data-color="${it.color}" title="Drag to move to another week"`
+                ? `data-week-idx="${slot.weekIdx}" data-mod-idx="${it.modIdx}" data-label="${safeShort}" data-color="${it.color}" title="Drag to move to another week"`
                 : '';
               const dragClass = (canDrag && !it.fixed) ? 'draggable' : '';
               const gripHTML = (canDrag && !it.fixed) ? '<span class="drag-grip" aria-hidden="true">⋮⋮</span>' : '';
@@ -4457,23 +5085,23 @@
                 const canRight = slot.weekIdx < state.weeks - 1;
                 return `
                   <div class="sess-pill editable ${dragClass}" ${dragAttrs}>
-                    <span class="sess-pill-main">${gripHTML}<span class="sess-dot" style="background:${it.color};"></span>${it.short}</span>
+                    <span class="sess-pill-main">${gripHTML}<span class="sess-dot" style="background:${it.color};"></span>${safeShort}</span>
                     <span class="pill-act-group">
-                      <button type="button" class="pill-act-btn" title="Move to Week ${slot.week - 1}" aria-label="Move ${it.short} earlier" ${canLeft ? '' : 'disabled'} onclick="moveSessionWeek(${slot.weekIdx}, ${it.modIdx}, -1)">←</button>
-                      <button type="button" class="pill-act-btn" title="Move to Week ${slot.week + 1}" aria-label="Move ${it.short} later" ${canRight ? '' : 'disabled'} onclick="moveSessionWeek(${slot.weekIdx}, ${it.modIdx}, 1)">→</button>
-                      <button type="button" class="pill-act-btn del" title="Remove session" aria-label="Remove ${it.short}" onclick="removeSessionFromWeek(${slot.weekIdx}, ${it.modIdx})">×</button>
+                      <button type="button" class="pill-act-btn" title="Move to Week ${slot.week - 1}" aria-label="Move ${safeShort} earlier" ${canLeft ? '' : 'disabled'} onclick="moveSessionWeek(${slot.weekIdx}, ${it.modIdx}, -1)">←</button>
+                      <button type="button" class="pill-act-btn" title="Move to Week ${slot.week + 1}" aria-label="Move ${safeShort} later" ${canRight ? '' : 'disabled'} onclick="moveSessionWeek(${slot.weekIdx}, ${it.modIdx}, 1)">→</button>
+                      <button type="button" class="pill-act-btn del" title="Remove session" aria-label="Remove ${safeShort}" onclick="removeSessionFromWeek(${slot.weekIdx}, ${it.modIdx})">×</button>
                     </span>
                   </div>
                 `;
               }
-              return `<div class="sess-pill ${dragClass}" ${dragAttrs}><span class="sess-pill-main">${gripHTML}<span class="sess-dot" style="background:${it.color};"></span>${it.short}</span></div>`;
+              return `<div class="sess-pill ${dragClass}" ${dragAttrs}><span class="sess-pill-main">${gripHTML}<span class="sess-dot" style="background:${it.color};"></span>${safeShort}</span></div>`;
             }).join('')
           : '<div class="rest-txt">Wellness / Home Care</div>';
         const avoidHTML = slot.blocked.length
           ? `<div class="avoid-pill">Avoid: ${slot.blocked.map(iso => fmtDDMMM(parseISO(iso))).join(', ')}</div>`
           : '';
         const addBtnHTML = isEditing
-          ? `<button type="button" class="week-add-btn" onclick="addSessionToWeek(${slot.weekIdx})">+ Add ${quickModMeta.short}</button>`
+          ? `<button type="button" class="week-add-btn" onclick="addSessionToWeek(${slot.weekIdx})">+ Add ${escapeHTML(quickModMeta.short)}</button>`
           : '';
         return `
           <div class="week-card ${isPR1 || isPR2 ? 'is-pr' : ''}" data-week-idx="${slot.weekIdx}">
@@ -4514,12 +5142,21 @@
       document.getElementById('opt1-weekly').textContent = `${gbp(Math.round(p.totalPayg / state.weeks))} / week average`;
 
       document.getElementById('opt2-total').textContent = gbp(p.starterTotal);
-      document.getElementById('opt2-strike').textContent = gbp(p.starterPayg);
+      const opt2StrikeEl = document.getElementById('opt2-strike');
+      const opt2SaveEl = document.getElementById('opt2-save');
+      if (p.starterSave > 0) {
+        opt2StrikeEl.textContent = gbp(p.starterPayg);
+        opt2StrikeEl.style.display = 'inline';
+        opt2SaveEl.textContent = `You save ${gbp(p.starterSave)}`;
+        opt2SaveEl.style.display = 'inline-flex';
+      } else {
+        opt2StrikeEl.style.display = 'none';
+        opt2SaveEl.style.display = 'none';
+      }
       document.getElementById('opt2-weekly').textContent = `${gbp(Math.round(p.starterTotal / 4))}–${gbp(Math.round(p.starterTotal / 3))} / week (3–4 wks)`;
-      document.getElementById('opt2-save').textContent = `You save £${p.starterSave}`;
       document.getElementById('opt2-pool-note').textContent = p.starterPool === 'B'
-        ? '• 6× Specialist sessions @ £80/ea'
-        : '• 6× Core sessions @ £60/ea';
+        ? `• 6× Specialist sessions @ ${gbp(p.starterRate)}/ea`
+        : `• 6× Core sessions @ ${gbp(p.starterRate)}/ea`;
 
       document.getElementById('opt3-total').textContent = gbp(p.totalPkg);
       document.getElementById('opt3-weekly').textContent = `${gbp(Math.round(p.totalPkg / state.weeks))} / week over ${state.weeks} wk${state.weeks === 1 ? '' : 's'}`;
@@ -4606,11 +5243,13 @@
       // Block 2: Recommendations & Care-Plan Breakdown Table
       const rows = [];
       if (isStarter) {
+        const starterPoolMods = Object.values(MODALITIES).filter(m => m.pool === p.starterPool);
+        const uniqueDurs = [...new Set(starterPoolMods.map(m => m.dur))].join(' / ');
         rows.push(`
           <tr>
             <td><strong>6-Session Starter Block</strong> (${p.starterPool === 'B' ? 'Specialist Pool' : 'Core Pool'})</td>
             <td><strong>6</strong></td>
-            <td>${p.starterPool === 'B' ? '30m / 60m' : '15m / 30m'}</td>
+            <td>${escapeHTML(uniqueDurs || '30m')}</td>
             <td>1–2× weekly over 3–4 weeks</td>
           </tr>
         `);
@@ -4622,9 +5261,9 @@
             const cad = formatModalityCadence(m.key, modWeeks, state.weeks);
             rows.push(`
               <tr>
-                <td><strong>${m.name}</strong></td>
+                <td><strong>${escapeHTML(m.name)}</strong></td>
                 <td><strong>${cnt}</strong></td>
-                <td>${m.dur}</td>
+                <td>${escapeHTML(m.dur)}</td>
                 <td>${cad}</td>
               </tr>
             `);
@@ -4633,7 +5272,7 @@
         if (state.orthotics !== 'none') {
           rows.push(`
             <tr>
-              <td><strong>Orthotics — ${p.orth.label}</strong></td>
+              <td><strong>Orthotics — ${escapeHTML(p.orth.label)}</strong></td>
               <td><strong>1</strong></td>
               <td>30m</td>
               <td>Week 1 fitting appointment</td>
@@ -4659,7 +5298,7 @@
         boEl.innerHTML = state.blockedDates.map(iso => `<span class="blackout-badge">${fmtDayDDMMM(iso)}</span>`).join('');
       }
 
-      // Block 4: Costs Breakdown
+      // Block 4: Costs Breakdown (100% Dynamic from Active Clinic Config)
       const costLines = [];
       let optLabel = '';
       let finalTotal = 0;
@@ -4669,22 +5308,22 @@
       if (state.selectedOption === 'payg') {
         optLabel = 'Selected Option: Pay-As-You-Go (PAYG)';
         finalTotal = p.totalPayg;
-        if (p.poolACount > 0) costLines.push(`<div class="p-cost-line"><span>Pool A Core (${p.poolACount} × £70)</span><strong>${gbp(p.poolAPayg)}</strong></div>`);
-        if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Pool B Specialist (${p.poolBCount} × £100)</span><strong>${gbp(p.poolBPayg)}</strong></div>`);
-        if (state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${p.orth.label})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
+        if (p.poolACount > 0) costLines.push(`<div class="p-cost-line"><span>Pool A Core (${p.poolACount} × ${gbp(p.poolAPaygRate)})</span><strong>${gbp(p.poolAPayg)}</strong></div>`);
+        if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Pool B Specialist (${p.poolBCount} × ${gbp(p.poolBPaygRate)})</span><strong>${gbp(p.poolBPayg)}</strong></div>`);
+        if (state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${escapeHTML(p.orth.label)})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
         instMsg = 'Paid per visit at reception';
       } else if (isStarter) {
         optLabel = 'Selected Option: 6-Session Starter Block';
         finalTotal = p.starterTotal;
-        costLines.push(`<div class="p-cost-line"><span>Pool ${p.starterPool} Starter (6 × £${p.starterRate})</span><strong>${gbp(p.starterTotal)}</strong></div>`);
-        saveMsg = `You save £${p.starterSave} vs. PAYG (${gbp(p.starterPayg)})`;
+        costLines.push(`<div class="p-cost-line"><span>Pool ${p.starterPool} Starter (6 × ${gbp(p.starterRate)})</span><strong>${gbp(p.starterTotal)}</strong></div>`);
+        if (p.starterSave > 0) saveMsg = `You save ${gbp(p.starterSave)} vs. PAYG (${gbp(p.starterPayg)})`;
         instMsg = 'Single upfront block payment';
       } else {
         optLabel = 'Selected Option: Full Care Plan';
         finalTotal = p.totalPkg;
-        if (p.poolACount > 0) costLines.push(`<div class="p-cost-line"><span>Pool A Core (${p.poolACount} × £${p.poolARate})</span><strong>${gbp(p.poolAPkg)}</strong></div>`);
-        if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Pool B Specialist (${p.poolBCount} × £${p.poolBRate})</span><strong>${gbp(p.poolBPkg)}</strong></div>`);
-        if (state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${p.orth.label})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
+        if (p.poolACount > 0) costLines.push(`<div class="p-cost-line"><span>Pool A Core (${p.poolACount} × ${gbp(p.poolARate)})</span><strong>${gbp(p.poolAPkg)}</strong></div>`);
+        if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Pool B Specialist (${p.poolBCount} × ${gbp(p.poolBRate)})</span><strong>${gbp(p.poolBPkg)}</strong></div>`);
+        if (state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${escapeHTML(p.orth.label)})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
         if (p.totalSaving > 0) saveMsg = `You save ${gbp(p.totalSaving)} vs. PAYG (${gbp(p.totalPayg)})`;
         const effectiveInst = (state.instalments === 4 && p.totalPkg <= 1000) ? 2 : state.instalments;
         instMsg = effectiveInst === 1
@@ -4742,16 +5381,266 @@
       }
     });
 
+    // -------------------------------------------------------------------------
+    // PIN-LOCKED CLINIC SETTINGS MODAL (ZERO-PHI CONFIG ENGINE)
+    // -------------------------------------------------------------------------
+    let resetConfirmTimer = null;
+    let resetConfirmArmed = false;
+
+    function resetResetButtonState() {
+      resetConfirmArmed = false;
+      clearTimeout(resetConfirmTimer);
+      const btn = document.getElementById('btn-reset-defaults');
+      if (btn) btn.textContent = 'Reset to Defaults';
+    }
+
+    function openSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      const gate = document.getElementById('settings-pin-gate');
+      const editor = document.getElementById('settings-editor');
+      const pinInput = document.getElementById('settings-pin-input');
+      const pinErr = document.getElementById('settings-pin-error');
+
+      gate.style.display = 'flex';
+      editor.style.display = 'none';
+      pinInput.value = '';
+      pinErr.textContent = '';
+      document.getElementById('settings-save-error').textContent = '';
+      toggleImportBox(false);
+      resetResetButtonState();
+
+      modal.classList.add('open');
+      document.body.classList.add('overlay-locked');
+      setTimeout(() => pinInput.focus(), 40);
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      if (modal) modal.classList.remove('open');
+      if (!document.getElementById('explainers-modal').classList.contains('open')) {
+        document.body.classList.remove('overlay-locked');
+      }
+      const pinInput = document.getElementById('settings-pin-input');
+      if (pinInput) pinInput.value = '';
+      resetResetButtonState();
+    }
+
+    function unlockSettings() {
+      const pinInput = document.getElementById('settings-pin-input');
+      const pinErr = document.getElementById('settings-pin-error');
+      const entered = (pinInput.value || '').trim();
+      if (entered !== clinicConfig.pin) {
+        pinErr.textContent = 'Incorrect PIN. Please try again.';
+        pinInput.value = '';
+        pinInput.focus();
+        return;
+      }
+      pinErr.textContent = '';
+      document.getElementById('settings-pin-gate').style.display = 'none';
+      document.getElementById('settings-editor').style.display = 'flex';
+      populateSettingsForm(clinicConfig);
+    }
+
+    function populateSettingsForm(cfg) {
+      document.getElementById('cfg-poolA-payg').value = cfg.poolA.payg;
+      document.getElementById('cfg-poolA-tier1').value = cfg.poolA.tier1;
+      document.getElementById('cfg-poolA-tier2').value = cfg.poolA.tier2;
+      document.getElementById('cfg-poolB-payg').value = cfg.poolB.payg;
+      document.getElementById('cfg-poolB-tier1').value = cfg.poolB.tier1;
+      document.getElementById('cfg-poolC-fitting').value = cfg.poolC.fitting;
+      document.getElementById('cfg-poolC-pair1').value = cfg.poolC.pair1;
+      document.getElementById('cfg-poolC-pair2').value = cfg.poolC.pair2;
+      document.getElementById('cfg-pin').value = cfg.pin;
+      document.getElementById('settings-save-error').textContent = '';
+
+      const listEl = document.getElementById('settings-modalities-list');
+      listEl.innerHTML = Object.keys(MODALITY_META).map(k => {
+        const meta = MODALITY_META[k];
+        const m = cfg.modalities[k];
+        return `
+          <div class="settings-mod-row">
+            <span class="dot" style="background:${meta.color};" title="Pool ${meta.pool}"></span>
+            <input type="text" id="cfg-mod-name-${k}" class="mod-inp-name" value="${escapeHTML(m.name)}" maxlength="48" aria-label="Service name for ${k}" placeholder="Service Name" />
+            <input type="text" id="cfg-mod-short-${k}" value="${escapeHTML(m.short)}" maxlength="28" aria-label="Short pill label for ${k}" placeholder="Short Label" />
+            <input type="text" id="cfg-mod-dur-${k}" value="${escapeHTML(m.dur)}" maxlength="24" aria-label="Duration for ${k}" placeholder="e.g. 30m" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function readSettingsForm() {
+      const pinVal = (document.getElementById('cfg-pin').value || '').trim();
+      if (!/^\d{4}$/.test(pinVal)) {
+        return { error: 'Clinic PIN must be exactly 4 digits (0–9).' };
+      }
+
+      const rateFields = [
+        ['cfg-poolA-payg',    'Pool A PAYG rate'],
+        ['cfg-poolA-tier1',   'Pool A Tier 1 rate'],
+        ['cfg-poolA-tier2',   'Pool A Tier 2 rate'],
+        ['cfg-poolB-payg',    'Pool B PAYG rate'],
+        ['cfg-poolB-tier1',   'Pool B Tier 1 rate'],
+        ['cfg-poolC-fitting', 'Orthotics Fitting Only price'],
+        ['cfg-poolC-pair1',   'Orthotics 1 Pair price'],
+        ['cfg-poolC-pair2',   'Orthotics 2 Pairs price']
+      ];
+      const rates = {};
+      for (const [id, label] of rateFields) {
+        const raw = document.getElementById(id).value;
+        const num = Number(raw);
+        if (raw === '' || !Number.isFinite(num) || num < 0) {
+          return { error: `${label} must be a valid number (£0 or more).` };
+        }
+        rates[id] = Math.round(num * 100) / 100;
+      }
+
+      const modalities = {};
+      for (const k of Object.keys(MODALITY_META)) {
+        const name = (document.getElementById(`cfg-mod-name-${k}`).value || '').trim();
+        const short = (document.getElementById(`cfg-mod-short-${k}`).value || '').trim();
+        const dur = (document.getElementById(`cfg-mod-dur-${k}`).value || '').trim();
+        if (!name || !short || !dur) {
+          return { error: 'All service names, short labels, and durations must be filled in.' };
+        }
+        modalities[k] = { name, short, dur };
+      }
+
+      return {
+        config: {
+          pin: pinVal,
+          poolA: {
+            payg: rates['cfg-poolA-payg'],
+            tier1: rates['cfg-poolA-tier1'],
+            tier2: rates['cfg-poolA-tier2']
+          },
+          poolB: {
+            payg: rates['cfg-poolB-payg'],
+            tier1: rates['cfg-poolB-tier1']
+          },
+          poolC: {
+            fitting: rates['cfg-poolC-fitting'],
+            pair1: rates['cfg-poolC-pair1'],
+            pair2: rates['cfg-poolC-pair2']
+          },
+          modalities
+        }
+      };
+    }
+
+    function applyClinicConfig(nextCfg, toastMsg) {
+      clinicConfig = persistClinicConfig(nextCfg);
+      syncRuntimeCatalogFromConfig(clinicConfig);
+      render();
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function saveClinicSettingsFromForm() {
+      const errEl = document.getElementById('settings-save-error');
+      const parsed = readSettingsForm();
+      if (parsed.error) {
+        errEl.textContent = parsed.error;
+        return;
+      }
+      errEl.textContent = '';
+      applyClinicConfig(parsed.config, 'Clinic settings saved & applied (zero PHI stored).');
+      closeSettingsModal();
+    }
+
+    function copyClinicConfig() {
+      const parsed = readSettingsForm();
+      const cfgToCopy = parsed.error ? clinicConfig : sanitizeClinicConfig(parsed.config);
+      const jsonStr = JSON.stringify(cfgToCopy, null, 2);
+
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = jsonStr;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        showToast(ok ? 'Clinic config JSON copied to clipboard.' : 'Could not access clipboard — please copy from Import box.');
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).then(
+          () => showToast('Clinic config JSON copied to clipboard.'),
+          () => fallbackCopy()
+        );
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function toggleImportBox(forceState) {
+      const box = document.getElementById('settings-import-box');
+      const ta = document.getElementById('settings-import-json');
+      const errEl = document.getElementById('settings-import-error');
+      if (!box) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : !box.classList.contains('open');
+      box.classList.toggle('open', shouldOpen);
+      if (errEl) errEl.textContent = '';
+      if (shouldOpen && ta) {
+        ta.value = '';
+        setTimeout(() => ta.focus(), 30);
+      }
+    }
+
+    function applyImportedConfig() {
+      const ta = document.getElementById('settings-import-json');
+      const errEl = document.getElementById('settings-import-error');
+      const rawText = (ta.value || '').trim();
+      if (!rawText) {
+        errEl.textContent = 'Please paste a Clinic Config JSON object first.';
+        return;
+      }
+      let parsedObj;
+      try {
+        parsedObj = JSON.parse(rawText);
+      } catch (e) {
+        errEl.textContent = 'Invalid JSON format. Please copy the full config again.';
+        return;
+      }
+      if (!parsedObj || typeof parsedObj !== 'object' || (!parsedObj.poolA && !parsedObj.modalities)) {
+        errEl.textContent = 'JSON does not look like a valid West Chiropractic clinic config.';
+        return;
+      }
+      errEl.textContent = '';
+      applyClinicConfig(parsedObj, 'Imported clinic config applied & synced.');
+      populateSettingsForm(clinicConfig);
+      toggleImportBox(false);
+    }
+
+    function handleResetDefaultsClick() {
+      const btn = document.getElementById('btn-reset-defaults');
+      if (!resetConfirmArmed) {
+        resetConfirmArmed = true;
+        btn.textContent = 'Tap again to confirm reset';
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(resetResetButtonState, 5000);
+        return;
+      }
+      resetResetButtonState();
+      applyClinicConfig(cloneDefaultClinicConfig(), 'Clinic settings reset to West Chiropractic defaults.');
+      populateSettingsForm(clinicConfig);
+      toggleImportBox(false);
+    }
+
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         const anyOverlayOpen =
           document.getElementById('side-drawer').classList.contains('open') ||
           document.getElementById('roadmap-modal').classList.contains('open') ||
           document.getElementById('explainers-modal').classList.contains('open') ||
+          document.getElementById('settings-modal').classList.contains('open') ||
           document.getElementById('print-modal').classList.contains('open');
         closeDrawer();
         closeRoadmapModal();
         closeExplainersModal();
+        closeSettingsModal();
         closePrintModal();
         if (!anyOverlayOpen && state.patientView) {
           togglePatientView();
