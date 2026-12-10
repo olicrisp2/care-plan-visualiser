@@ -1,47 +1,47 @@
 /* =========================================================================
-   SHARED WARM-CLINICAL DESIGN TOKENS & NAVIGATION CHROME
-   Option A: Refined Clinical Teal & Vitality Emerald (100% Offline, Zero CDNs)
+   SHARED MODERN MEDICAL 60-30-10 DESIGN TOKENS & NAVIGATION CHROME
+   Crisp Jane App / Apple Health clinical aesthetic (100% Offline, Zero CDNs)
    Used by both index.html (Care-Plan Visualiser) and explainers.html.
    ========================================================================= */
 :root {
-  --bg-canvas: #eef1ec;
-  --bg-card: #ffffff;
-  --bg-subtle: #e2e8e3;
-  --bg-hover: #d2dcd4;
-  --border: #c5d0c7;
-  --border-strong: #94a599;
+  --bg-canvas: #F6F8FA;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-hover: #E2E8F0;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
 
-  /* Primary Clinical Trust — Deep Clinical Teal */
-  --teal: #0b5254;
-  --teal-hover: #073d3f;
-  --teal-tint: #dff2f1;
-  --teal-border: #6cb3b3;
+  /* Primary Clinical Trust — Modern Medical Teal */
+  --teal: #0F766E;
+  --teal-hover: #0D5E58;
+  --teal-tint: #F0FDFA;
+  --teal-border: #99F6E4;
 
-  /* Recovery, Milestones & Savings — Vitality Emerald */
-  --sage: #047857;
-  --sage-dark: #065f46;
-  --sage-tint: #d1fae5;
-  --sage-border: #34d399;
+  /* Recovery, Milestones & Savings — Clinical Emerald */
+  --sage: #15803D;
+  --sage-dark: #166534;
+  --sage-tint: #F0FDF4;
+  --sage-border: #86EFAC;
 
   /* Risk / Pain / Capacity Gap / Blackouts — Warm Clinical Coral-Amber */
-  --amber: #b45309;
-  --terracotta: #c2410c;
-  --amber-dark: #7c2d12;
-  --amber-tint: #fef3c7;
-  --amber-border: #f59e0b;
+  --amber: #B45309;
+  --terracotta: #C2410C;
+  --amber-dark: #7C2D12;
+  --amber-tint: #FFFBEB;
+  --amber-border: #FCD34D;
 
-  /* High-Contrast Typography Neutrals (WCAG AAA) */
-  --text-main: #0f172a;
-  --text-muted: #293548;
-  --text-soft: #475569;
-  --text-faint: #64748b;
+  /* High-Contrast Typography Neutrals */
+  --text-main: #0F172A;
+  --text-muted: #334155;
+  --text-soft: #64748B;
+  --text-faint: #94A3B8;
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --shadow-sm: 0 2px 5px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.11);
-  --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.28);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.22);
 }
 
 *, *::before, *::after {
@@ -79,7 +79,7 @@ a {
    ========================================================================= */
 .app-header {
   background: var(--bg-card);
-  border-bottom: 2px solid var(--border);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 30;
@@ -110,17 +110,18 @@ a {
   border-radius: 10px;
   background: var(--bg-subtle);
   color: var(--text-main);
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border);
   font-size: 13px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  box-shadow: var(--shadow-sm);
   transition: all 0.15s;
 }
 .btn-menu:hover {
   background: var(--teal-tint);
-  border-color: var(--teal);
+  border-color: var(--teal-border);
   color: var(--teal);
 }
 
@@ -155,7 +156,7 @@ a {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgba(15, 23, 42, 0.52);
+  background: rgba(15, 23, 42, 0.48);
   backdrop-filter: blur(2px);
   opacity: 0;
   pointer-events: none;
@@ -175,7 +176,7 @@ a {
   max-width: 86vw;
   z-index: 75;
   background: var(--bg-card);
-  border-right: 2px solid var(--border);
+  border-right: 1px solid var(--border);
   box-shadow: var(--shadow-lg);
   transform: translateX(-100%);
   visibility: hidden;
@@ -190,7 +191,7 @@ a {
 
 .drawer-head {
   padding: 15px 16px;
-  border-bottom: 1.5px solid var(--border);
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -223,7 +224,7 @@ a {
   font-weight: 700;
   color: var(--text-main);
   background: var(--bg-canvas);
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -232,7 +233,7 @@ a {
 }
 .drawer-link:hover {
   background: var(--teal-tint);
-  border-color: var(--teal);
+  border-color: var(--teal-border);
   color: var(--teal);
 }
 .drawer-link.active {
@@ -243,7 +244,7 @@ a {
 
 .drawer-foot {
   padding: 12px 16px;
-  border-top: 1.5px solid var(--border);
+  border-top: 1px solid var(--border);
   font-size: 11.5px;
   font-weight: 600;
   color: var(--sage-dark);
