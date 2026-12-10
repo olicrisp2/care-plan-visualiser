@@ -1845,6 +1845,131 @@
       .roadmap-pan-hint { display: block; }
     }
 
+    body.overlay-locked {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* =========================================================================
+       FULL-SCREEN 60-SEC EXPLAINERS OVERLAY (PRESERVES RAM CARE-PLAN STATE)
+       ========================================================================= */
+    .explainers-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-canvas);
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .explainers-overlay.open {
+      display: flex;
+    }
+
+    .explainers-bar {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .explainers-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .explainers-bar-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .explainers-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-exp-back {
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-exp-back:hover { background: var(--teal-hover); }
+    .btn-exp-back:active { transform: scale(0.98); }
+
+    .btn-exp-pdf {
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--teal);
+      border: 1.5px solid var(--teal-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-exp-pdf:hover {
+      background: var(--teal-tint);
+      border-color: var(--teal);
+    }
+
+    .explainers-frame-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: var(--bg-canvas);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .explainers-iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--bg-canvas);
+    }
+
+    @media (max-width: 640px) {
+      .explainers-bar {
+        padding: 9px 12px;
+        gap: 8px;
+      }
+      .explainers-bar-title { font-size: 14.5px; }
+      .btn-exp-back {
+        min-height: 40px;
+        padding: 7px 13px;
+        font-size: 13px;
+      }
+    }
+
     /* =========================================================================
        TOAST NOTIFICATION (Replaces alert(), supports RAM-only Undo)
        ========================================================================= */
@@ -1902,7 +2027,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      #app-shell, #side-drawer, #drawer-backdrop, #roadmap-modal, .no-print, #toast {
+      #app-shell, #side-drawer, #drawer-backdrop, #roadmap-modal, #explainers-modal, .no-print, #toast {
         display: none !important;
       }
       #print-modal {
@@ -1933,7 +2058,7 @@
 <body>
 
   <!-- =======================================================================
-       SLIDE-OUT SIDE NAVIGATION MENU (LINKS TO DEDICATED EXPLAINERS PAGE)
+       SLIDE-OUT SIDE NAVIGATION MENU (OPENS EXPLAINERS OVERLAY IN-PLACE)
        ======================================================================= -->
   <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
   <aside id="side-drawer" class="side-drawer" aria-label="Navigation Menu">
@@ -1943,14 +2068,14 @@
     </div>
     <nav class="drawer-nav">
       <p class="drawer-section-label">Pages</p>
-      <a href="index.html" class="drawer-link active" aria-current="page" onclick="closeDrawer()">
+      <a href="index.html" class="drawer-link active" aria-current="page" onclick="event.preventDefault(); closeDrawer();">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 17l6-6 4 4 8-8"/>
           <path d="M17 7h4v4"/>
         </svg>
         Care-Plan Visualiser
       </a>
-      <a href="explainers.html" class="drawer-link">
+      <a href="explainers.html" id="drawer-explainers-link" class="drawer-link" onclick="event.preventDefault(); closeDrawer(); openExplainersModal();">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="12" cy="12" r="10"/>
           <line x1="12" y1="16" x2="12" y2="12"/>
@@ -2547,6 +2672,36 @@
         <div id="rm-modal-stage" class="roadmap-modal-stage"></div>
         <div id="rm-modal-caption" class="bio-caption" style="margin-top:0;"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       FULL-SCREEN 60-SECOND EXPLAINERS OVERLAY (PRESERVES RAM-ONLY STATE)
+       ======================================================================= -->
+  <div id="explainers-modal" class="explainers-overlay" role="dialog" aria-modal="true" aria-label="60-Second Patient Explainers">
+    <div class="explainers-bar">
+      <div class="explainers-bar-left">
+        <button type="button" id="explainers-close-btn" class="btn-exp-back" onclick="closeExplainersModal()">
+          ← Back to Care Plan
+        </button>
+        <div class="brand-title-row">
+          <h2 class="explainers-bar-title">60-Second Patient Explainers</h2>
+          <span class="ephemeral-badge">Care Plan Active in RAM</span>
+        </div>
+      </div>
+      <div class="explainers-bar-actions">
+        <button type="button" id="explainers-print-btn" class="btn-exp-pdf" onclick="printEmbeddedExplainer()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          Save / Print PDF Handout
+        </button>
+      </div>
+    </div>
+    <div class="explainers-frame-wrap">
+      <iframe id="explainers-iframe" class="explainers-iframe" title="60-Second Patient Explainers"></iframe>
     </div>
   </div>
 
@@ -4553,14 +4708,50 @@
       document.getElementById('print-modal').classList.remove('open');
     }
 
+    let explainersLoaded = false;
+
+    function openExplainersModal() {
+      const overlay = document.getElementById('explainers-modal');
+      const frame = document.getElementById('explainers-iframe');
+      if (!explainersLoaded && frame) {
+        frame.src = 'explainers.html?embed=1';
+        explainersLoaded = true;
+      }
+      overlay.classList.add('open');
+      document.body.classList.add('overlay-locked');
+      const backBtn = document.getElementById('explainers-close-btn');
+      if (backBtn) backBtn.focus();
+    }
+
+    function closeExplainersModal() {
+      const overlay = document.getElementById('explainers-modal');
+      if (overlay) overlay.classList.remove('open');
+      document.body.classList.remove('overlay-locked');
+    }
+
+    function printEmbeddedExplainer() {
+      const frame = document.getElementById('explainers-iframe');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'print-explainer' }, '*');
+      }
+    }
+
+    window.addEventListener('message', e => {
+      if (e.data && e.data.type === 'close-explainers') {
+        closeExplainersModal();
+      }
+    });
+
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         const anyOverlayOpen =
           document.getElementById('side-drawer').classList.contains('open') ||
           document.getElementById('roadmap-modal').classList.contains('open') ||
+          document.getElementById('explainers-modal').classList.contains('open') ||
           document.getElementById('print-modal').classList.contains('open');
         closeDrawer();
         closeRoadmapModal();
+        closeExplainersModal();
         closePrintModal();
         if (!anyOverlayOpen && state.patientView) {
           togglePatientView();
