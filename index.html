@@ -195,6 +195,8 @@
     body.patient-view .col-left,
     body.patient-view .ephemeral-badge,
     body.patient-view .btn-clear,
+    body.patient-view .visual-controls,
+    body.patient-view .toggle-pill,
     body.patient-view .sched-toolbar,
     body.patient-view .sched-edit-bar,
     body.patient-view .pill-act-group,
@@ -215,6 +217,31 @@
     }
     body.patient-view .card {
       padding: 18px 20px;
+    }
+    /* 3-Foot iPad Typography Scale (Patient View Only) */
+    body.patient-view .visual-title,
+    body.patient-view .card-title {
+      font-size: 18px !important;
+    }
+    body.patient-view .card-sub,
+    body.patient-view .bio-caption,
+    body.patient-view .opt-bullets,
+    body.patient-view .opt-reassure {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    body.patient-view .opt-price {
+      font-size: 30px;
+    }
+    body.patient-view .opt-weekly,
+    body.patient-view .opt-value-note,
+    body.patient-view .save-pill,
+    body.patient-view .inst-detail {
+      font-size: 13.5px;
+    }
+    body.patient-view .week-label,
+    body.patient-view .sess-pill {
+      font-size: 13px;
     }
 
     /* =========================================================================
@@ -3185,7 +3212,7 @@
         <div class="card">
           <div class="card-head" style="margin-bottom:12px;">
             <div>
-              <h2 class="card-title" style="font-size:15.5px;">Shared Decision-Making — Compare Your Options</h2>
+              <h2 class="card-title" style="font-size:15.5px;">Compare Your Care Options</h2>
               <p class="card-sub">Compare Pay-As-You-Go alongside your structured care plan. Full autonomy at every step.</p>
             </div>
 
@@ -3203,7 +3230,7 @@
                   <span class="opt-kicker">Pay-As-You-Go</span>
                   <span class="opt-radio"></span>
                 </div>
-                <h3 class="opt-name">Pay Per Visit (PAYG)</h3>
+                <h3 class="opt-name">Pay Per Visit</h3>
                 <div class="opt-price-row">
                   <span id="opt1-total" class="opt-price">£0</span>
                 </div>
@@ -3258,7 +3285,7 @@
                 <p id="opt3-value-note" class="opt-value-note" style="display:none;"></p>
                 <ul class="opt-bullets">
                   <li id="opt3-summary-bullet">✓ Full configured plan</li>
-                  <li>✓ Protected by PR1 &amp; PR2 reviews — continue, taper, or pause</li>
+                  <li>✓ Protected by Midpoint &amp; End-of-Plan Reviews — continue, taper, or pause</li>
                   <li>✓ Progress reviews billed at standard session rate</li>
                 </ul>
               </div>
@@ -3557,10 +3584,10 @@
           <table class="p-table">
             <thead>
               <tr>
-                <th>Modality / Recommendation</th>
+                <th>Recommended Care</th>
                 <th>Sessions</th>
                 <th>Duration</th>
-                <th>Suggested Cadence</th>
+                <th>Visit Schedule</th>
               </tr>
             </thead>
             <tbody id="p-breakdown-body"></tbody>
@@ -3568,16 +3595,16 @@
           <div id="p-pr-strip" style="margin-top:5px; font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;"></div>
         </div>
 
-        <!-- Block 3 & 4: Scheduling Rules + Costs Breakdown -->
+        <!-- Block 3 & 4: Booking Preferences + Costs Breakdown -->
         <div class="p-two-col">
-          <!-- Block 3: Scheduling Rules (When to Book / When NOT to Book) -->
+          <!-- Block 3: Booking Preferences -->
           <div class="p-box">
-            <p class="p-section-title" style="margin-bottom:2px;">2. Scheduling Rules (Front Desk)</p>
+            <p class="p-section-title" style="margin-bottom:2px;">2. Your Booking Preferences</p>
             <div><strong>Plan Window:</strong> <span id="p-window-dates"></span></div>
             <div><strong>Preferred Days:</strong> <span id="p-pref-days">Any day</span></div>
             <div><strong>Preferred Times:</strong> <span id="p-pref-times">Any time</span></div>
             <div style="margin-top:3px; padding-top:5px; border-top:1px dashed var(--amber-border);">
-              <strong style="color:var(--amber-dark);">DO NOT BOOK (Unavailable Dates):</strong>
+              <strong style="color:var(--amber-dark);">Dates to Avoid (Unavailable):</strong>
               <div id="p-blackout-dates" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px;"></div>
             </div>
           </div>
@@ -5510,7 +5537,7 @@
       document.getElementById('roadmap-svg-host').innerHTML = generateDualLayerSVG('live');
       document.getElementById('bio-caption').innerHTML = `
         <span><strong>PR1 Midpoint Focus (Wk ${pr1}):</strong> ${escapeHTML(DEFAULT_BIO_HORIZON.pr1Focus)}</span>
-        <span style="font-weight:700;">Biological Window: ${escapeHTML(DEFAULT_BIO_HORIZON.short)}</span>
+        <span style="font-weight:700;">Typical Full Recovery Window: ${escapeHTML(DEFAULT_BIO_HORIZON.short)}</span>
       `;
       syncRoadmapModal();
 
@@ -5814,25 +5841,26 @@
       let instMsg = '';
 
       if (state.selectedOption === 'payg') {
-        optLabel = 'Selected Option: Pay-As-You-Go (PAYG)';
+        optLabel = 'Selected Option: Pay Per Visit';
         finalTotal = p.totalPayg;
-        if (p.poolACount > 0) costLines.push(`<div class="p-cost-line"><span>Pool A Core (${p.poolACount} × ${gbp(p.poolAPaygRate)})</span><strong>${gbp(p.poolAPayg)}</strong></div>`);
-        if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Pool B Specialist (${p.poolBCount} × ${gbp(p.poolBPaygRate)})</span><strong>${gbp(p.poolBPayg)}</strong></div>`);
-        if (p.hasPoolC && state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${escapeHTML(p.orth.label)})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
+        if (p.poolACount > 0) costLines.push(`<div class="p-cost-line"><span>Core Care (${p.poolACount} × ${gbp(p.poolAPaygRate)})</span><strong>${gbp(p.poolAPayg)}</strong></div>`);
+        if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Specialist Care (${p.poolBCount} × ${gbp(p.poolBPaygRate)})</span><strong>${gbp(p.poolBPayg)}</strong></div>`);
+        if (p.hasPoolC && state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Custom Orthotics (${escapeHTML(p.orth.label)})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
         instMsg = 'Paid per visit at reception';
       } else if (isStarter) {
         optLabel = 'Selected Option: 6-Session Starter Block';
         finalTotal = p.starterTotal;
-        costLines.push(`<div class="p-cost-line"><span>Pool ${p.starterPool} Starter (6 × ${gbp(p.starterRate)})</span><strong>${gbp(p.starterTotal)}</strong></div>`);
-        if (p.starterSave > 0) saveMsg = `You save ${gbp(p.starterSave)} vs. PAYG (${gbp(p.starterPayg)})`;
+        const starterCareLabel = p.starterPool === 'B' ? 'Specialist Care' : 'Core Care';
+        costLines.push(`<div class="p-cost-line"><span>${starterCareLabel} Starter (6 × ${gbp(p.starterRate)})</span><strong>${gbp(p.starterTotal)}</strong></div>`);
+        if (p.starterSave > 0) saveMsg = `You save ${gbp(p.starterSave)} vs. Pay Per Visit (${gbp(p.starterPayg)})`;
         instMsg = 'Single upfront block payment';
       } else {
         optLabel = 'Selected Option: Full Care Plan';
         finalTotal = p.totalPkg;
-        if (p.poolACount > 0) costLines.push(`<div class="p-cost-line"><span>Pool A Core (${p.poolACount} × ${gbp(p.poolARate)})</span><strong>${gbp(p.poolAPkg)}</strong></div>`);
-        if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Pool B Specialist (${p.poolBCount} × ${gbp(p.poolBRate)})</span><strong>${gbp(p.poolBPkg)}</strong></div>`);
-        if (p.hasPoolC && state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Pool C Orthotics (${escapeHTML(p.orth.label)})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
-        if (p.totalSaving > 0) saveMsg = `You save ${gbp(p.totalSaving)} vs. PAYG (${gbp(p.totalPayg)})`;
+        if (p.poolACount > 0) costLines.push(`<div class="p-cost-line"><span>Core Care (${p.poolACount} × ${gbp(p.poolARate)})</span><strong>${gbp(p.poolAPkg)}</strong></div>`);
+        if (p.poolBCount > 0) costLines.push(`<div class="p-cost-line"><span>Specialist Care (${p.poolBCount} × ${gbp(p.poolBRate)})</span><strong>${gbp(p.poolBPkg)}</strong></div>`);
+        if (p.hasPoolC && state.orthotics !== 'none') costLines.push(`<div class="p-cost-line"><span>Custom Orthotics (${escapeHTML(p.orth.label)})</span><strong>${gbp(p.poolCPrice)}</strong></div>`);
+        if (p.totalSaving > 0) saveMsg = `You save ${gbp(p.totalSaving)} vs. Pay Per Visit (${gbp(p.totalPayg)})`;
         const effectiveInst = (state.instalments === 4 && p.totalPkg <= 1000) ? 2 : state.instalments;
         instMsg = effectiveInst === 1
           ? `Payment: Upfront (${gbp(p.totalPkg)})`
