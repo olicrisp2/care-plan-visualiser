@@ -1,59 +1,59 @@
 /* =========================================================================
    DUAL-THEME DESIGN SYSTEM (100% Offline, Zero CDNs)
-   - Light Mode: Swiss Biomechanical Editorial (#F5F5F3 / #111111 / #D63328)
+   - Light Mode: Warm Kinetic Telehealth (#FBF4EC / #111419 / #2E4757 / #7B503B / #D0936C)
    - Dark Mode:  Topographic Cartography (#0F1115 / #354047 / #7AA6B8 / #D1DB7E / #EB5A3C)
    Used by both index.html (Care-Plan Visualiser) and explainers.html.
    ========================================================================= */
 
-/* LIGHT MODE — SWISS BIOMECHANICAL EDITORIAL */
+/* LIGHT MODE — WARM KINETIC TELEHEALTH (BOLD STANDOUT ACCENTS) */
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg-canvas: #F5F5F3;      /* Archival White */
-  --bg-card: #FFFFFF;        /* Crisp Editorial Sheet */
-  --bg-subtle: #E8E8E3;      /* Paper Tint */
-  --bg-hover: #DCDCD5;
-  --bg-input: #FAF9F7;
-  --border: #D4D4CE;         /* 0.5pt Technical Hairline */
-  --border-strong: #9E9E98;
+  --bg-canvas: #FBF4EC;      /* Warm Cream */
+  --bg-card: #FFFFFF;        /* Clinical White */
+  --bg-subtle: #F3E8DC;      /* Warm Cream Tint */
+  --bg-hover: #E9D9C8;
+  --bg-input: #FFFDF9;
+  --border: #E2D5C5;         /* Warm Hairline */
+  --border-strong: #C9B59E;
 
-  /* Primary Structural Ink — Ink Black & Deep Graphite */
-  --teal: #111111;           /* Ink Black */
-  --teal-hover: #2C2C2C;     /* Deep Graphite */
-  --teal-tint: #EAEAE5;      /* Paper Tint */
-  --teal-border: #8E8E88;
-  --on-teal: #F5F5F3;
+  /* Primary Action & Clinical Structure — Bold Muted Teal-Navy */
+  --teal: #2E4757;           /* Muted Teal-Navy */
+  --teal-hover: #203441;     /* Deep Teal-Navy */
+  --teal-tint: #E6EEF2;      /* Soft Teal-Navy Wash */
+  --teal-border: #8EA8B8;
+  --on-teal: #FFFFFF;
 
-  /* Milestones, Savings & Positive Status — Deep Graphite Editorial */
-  --sage: #2C2C2C;           /* Deep Graphite */
-  --sage-dark: #111111;      /* Ink Black */
-  --sage-tint: #ECECE7;      /* Archival Tint */
-  --sage-border: #B5B5AE;
-  --on-sage: #F5F5F3;
+  /* Recommended Path, Savings & Milestones — Bold Warm Terracotta + Sunlit Ochre */
+  --sage: #7B503B;           /* Warm Terracotta */
+  --sage-dark: #5B3827;      /* Deep Terracotta */
+  --sage-tint: #F7EBE3;      /* Terracotta Wash */
+  --sage-border: #D0936C;    /* Sunlit Ochre */
+  --on-sage: #FFFFFF;
 
-  /* Pain / Risk / Capacity Gap / Blackouts — Inflammation Red (Spot Accent Only) */
-  --amber: #D63328;          /* Inflammation Red */
-  --terracotta: #D63328;
-  --amber-dark: #991B1B;
-  --amber-tint: #FDF2F2;
-  --amber-border: #F2A8A3;
+  /* Highlights, PR1, Risk & Blackouts — Bold Sunlit Ochre / Kinetic Terracotta */
+  --amber: #C46835;          /* Bold Sunlit Terracotta */
+  --terracotta: #B85A28;
+  --amber-dark: #7B3B1A;
+  --amber-tint: #FDF1E7;     /* Sunlit Ochre Wash */
+  --amber-border: #D0936C;   /* Sunlit Ochre */
 
-  /* High-Contrast Typography Neutrals */
-  --text-main: #111111;      /* Ink Black */
-  --text-muted: #2C2C2C;     /* Deep Graphite */
-  --text-soft: #666666;      /* Technical Grey (WCAG AA on #F5F5F3) */
-  --text-faint: #7A7A7A;     /* Technical Grey */
+  /* High-Contrast Typography — Deep Obsidian */
+  --text-main: #111419;      /* Deep Obsidian */
+  --text-muted: #3A3F47;
+  --text-soft: #635D56;
+  --text-faint: #8C8379;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --shadow-sm: 0 1px 2px rgba(17, 17, 17, 0.05);
-  --shadow-md: 0 4px 12px rgba(17, 17, 17, 0.07);
-  --shadow-lg: 0 18px 42px rgba(17, 17, 17, 0.18);
-  --modal-backdrop: rgba(17, 17, 17, 0.52);
-  --opt-rec-bg: linear-gradient(180deg, #F5F5F3 0%, #FFFFFF 45%);
-  --opt-rec-sel-bg: linear-gradient(180deg, #ECECE7 0%, #F5F5F3 100%);
-  --opt-payg-bg: #FAF9F7;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(17, 20, 25, 0.06);
+  --shadow-md: 0 4px 14px rgba(17, 20, 25, 0.08);
+  --shadow-lg: 0 18px 42px rgba(17, 20, 25, 0.16);
+  --modal-backdrop: rgba(17, 20, 25, 0.52);
+  --opt-rec-bg: linear-gradient(180deg, #FDF4EB 0%, #FFFFFF 48%);
+  --opt-rec-sel-bg: linear-gradient(180deg, #F7E8DB 0%, #FBF4EC 100%);
+  --opt-payg-bg: #FFFDF9;
 }
 
 /* DARK MODE — TOPOGRAPHIC CARTOGRAPHY */
@@ -343,42 +343,42 @@ a {
   background: var(--sage-tint);
 }
 
-/* Always lock print / A4 PDF exports to crisp archival Swiss light ink-on-white */
+/* Always lock print / A4 PDF exports to crisp light ink-on-white with bold Warm Kinetic accents */
 @media print {
   :root,
   :root[data-theme="dark"] {
     --bg-canvas: #FFFFFF;
     --bg-card: #FFFFFF;
-    --bg-subtle: #F5F5F3;
-    --bg-hover: #E8E8E3;
+    --bg-subtle: #FBF4EC;
+    --bg-hover: #F3E8DC;
     --bg-input: #FFFFFF;
-    --border: #D4D4CE;
-    --border-strong: #111111;
-    --teal: #111111;
-    --teal-hover: #111111;
-    --teal-tint: #F5F5F3;
-    --teal-border: #C4C4BC;
+    --border: #E2D5C5;
+    --border-strong: #2E4757;
+    --teal: #2E4757;
+    --teal-hover: #203441;
+    --teal-tint: #E6EEF2;
+    --teal-border: #8EA8B8;
     --on-teal: #FFFFFF;
-    --sage: #2C2C2C;
-    --sage-dark: #111111;
-    --sage-tint: #F5F5F3;
-    --sage-border: #C8C8C0;
+    --sage: #7B503B;
+    --sage-dark: #5B3827;
+    --sage-tint: #F7EBE3;
+    --sage-border: #D0936C;
     --on-sage: #FFFFFF;
-    --amber: #D63328;
-    --terracotta: #D63328;
-    --amber-dark: #991B1B;
-    --amber-tint: #FEF2F2;
-    --amber-border: #FCA5A5;
-    --text-main: #111111;
-    --text-muted: #2C2C2C;
-    --text-soft: #555555;
-    --text-faint: #7A7A7A;
+    --amber: #C46835;
+    --terracotta: #B85A28;
+    --amber-dark: #7B3B1A;
+    --amber-tint: #FDF1E7;
+    --amber-border: #D0936C;
+    --text-main: #111419;
+    --text-muted: #3A3F47;
+    --text-soft: #635D56;
+    --text-faint: #8C8379;
   }
   html,
   body {
     background: #FFFFFF !important;
     background-image: none !important;
-    color: #111111 !important;
+    color: #111419 !important;
     transition: none !important;
   }
 }
