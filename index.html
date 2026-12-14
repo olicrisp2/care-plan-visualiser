@@ -2499,7 +2499,7 @@
     }
 
     /* =========================================================================
-       A4 SINGLE-PAGE PRINT RULES (ALWAYS ARCHIVAL SWISS LIGHT INK-ON-WHITE)
+       A4 SINGLE-PAGE PRINT RULES (CRISP LIGHT PAPER + WARM KINETIC ACCENTS)
        ========================================================================= */
     @media print {
       @page {
@@ -2509,26 +2509,26 @@
       :root, :root[data-theme="dark"] {
         --bg-canvas: #FFFFFF !important;
         --bg-card: #FFFFFF !important;
-        --bg-subtle: #F5F5F3 !important;
-        --border: #D4D4CE !important;
-        --border-strong: #9E9E98 !important;
-        --teal: #111111 !important;
-        --sage: #2C2C2C !important;
-        --sage-dark: #111111 !important;
-        --sage-tint: #F5F5F3 !important;
-        --sage-border: #B5B5AE !important;
-        --amber: #D63328 !important;
-        --amber-dark: #991B1B !important;
-        --amber-tint: #FDF2F2 !important;
-        --amber-border: #F2A8A3 !important;
-        --text-main: #111111 !important;
-        --text-muted: #2C2C2C !important;
-        --text-soft: #666666 !important;
+        --bg-subtle: #FBF4EC !important;
+        --border: #E2D5C5 !important;
+        --border-strong: #2E4757 !important;
+        --teal: #2E4757 !important;
+        --sage: #7B503B !important;
+        --sage-dark: #5B3827 !important;
+        --sage-tint: #F7EBE3 !important;
+        --sage-border: #D0936C !important;
+        --amber: #C46835 !important;
+        --amber-dark: #7B3B1A !important;
+        --amber-tint: #FDF1E7 !important;
+        --amber-border: #D0936C !important;
+        --text-main: #111419 !important;
+        --text-muted: #3A3F47 !important;
+        --text-soft: #635D56 !important;
       }
       body {
         background: #ffffff !important;
         background-image: none !important;
-        color: #111111 !important;
+        color: #111419 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -4208,7 +4208,7 @@
 
     // -------------------------------------------------------------------------
     // DE-CLUTTERED 3-LAYER GUIDED RECOVERY ROADMAP SVG (viewBox="0 0 760 285")
-    // Light / Print: Swiss Biomechanical Editorial (#F5F5F3, #111111, #2C2C2C, #D63328)
+    // Light / Print: Warm Kinetic Telehealth (#FBF4EC, #111419, #2E4757, #7B503B, #D0936C)
     // Dark:          Topographic Cartography (#0F1115, #354047, #7AA6B8, #D1DB7E, #EB5A3C)
     // -------------------------------------------------------------------------
     function generateDualLayerSVG(prefix, opts = {}) {
@@ -4234,15 +4234,15 @@
         textMain: '#F2F4F5', textMuted: '#C5CFD6', textSoft: '#90A0AA'
       } : {
         canvasBg: '#FFFFFF',
-        p1Fill: '#FDF2F2', p1Stroke: '#F2A8A3', p1Text: '#991B1B',
-        p2Fill: '#F5F5F3', p2Stroke: '#D4D4CE', p2Text: '#111111',
-        p3Fill: '#ECECE7', p3Stroke: '#B5B5AE', p3Text: '#2C2C2C',
-        gridLine: '#E8E8E3', axisLine: '#9E9E98', pinLine: '#7A7A7A',
-        clinic: '#111111', clinicText: '#F5F5F3',
-        adapt: '#2C2C2C', adaptBg: '#ECECE7', adaptStroke: '#B5B5AE', adaptText: '#111111',
-        risk: '#D63328', riskFill: '#D63328', riskText: '#991B1B',
+        p1Fill: '#FDF1E7', p1Stroke: '#D0936C', p1Text: '#9A471E',
+        p2Fill: '#E6EEF2', p2Stroke: '#8EA8B8', p2Text: '#2E4757',
+        p3Fill: '#F7EBE3', p3Stroke: '#C89B82', p3Text: '#7B503B',
+        gridLine: '#EFE4D8', axisLine: '#C9B59E', pinLine: '#8C8379',
+        clinic: '#2E4757', clinicText: '#FFFFFF',
+        adapt: '#7B503B', adaptBg: '#F7EBE3', adaptStroke: '#D0936C', adaptText: '#5B3827',
+        risk: '#C46835', riskFill: '#C46835', riskText: '#7B3B1A',
         cardBg: '#FFFFFF', dotStroke: '#FFFFFF',
-        textMain: '#111111', textMuted: '#2C2C2C', textSoft: '#666666'
+        textMain: '#111419', textMuted: '#3A3F47', textSoft: '#635D56'
       };
 
       // Single consistent linear Weeks X-axis across Standard, Capacity Gap, and Boom-Bust
@@ -6011,7 +6011,7 @@
     function syncThemeUI() {
       const isDark = getActiveTheme() === 'dark';
       document.querySelectorAll('.theme-toggle-label').forEach(el => {
-        el.textContent = isDark ? 'Swiss Light' : 'Topographic Dark';
+        el.textContent = isDark ? 'Warm Light' : 'Topographic Dark';
       });
       document.querySelectorAll('.theme-toggle-icon').forEach(el => {
         el.textContent = isDark ? '☀' : '◐';
