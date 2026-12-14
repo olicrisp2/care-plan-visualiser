@@ -1442,11 +1442,11 @@
       transition: all 0.16s ease;
     }
     .opt-card.opt-payg {
-      background: #F8FAFC;
+      background: var(--opt-payg-bg);
     }
     .opt-card.opt-recommended {
       border-color: var(--teal-border);
-      background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 42%);
+      background: var(--opt-rec-bg);
       box-shadow: 0 3px 12px rgba(15, 118, 110, 0.08);
       padding-top: 19px;
     }
@@ -1467,7 +1467,7 @@
     }
     .opt-card.opt-recommended.selected {
       border: 2px solid var(--sage);
-      background: linear-gradient(180deg, #F0FDF4 0%, #F0FDFA 100%);
+      background: var(--opt-rec-sel-bg);
       box-shadow: 0 8px 22px rgba(21, 128, 61, 0.14);
     }
     .opt-card.hidden-card { display: none; }
@@ -2399,9 +2399,7 @@
       letter-spacing: -0.02em;
     }
 
-    .opt-card.opt-payg { background: var(--opt-payg-bg); }
-    .opt-card.opt-recommended { background: var(--opt-rec-bg); }
-    .opt-card.opt-recommended.selected { background: var(--opt-rec-sel-bg); }
+    /* .opt-card background tokens are merged into their primary rules above */
 
     /* Dark Mode — Topographic Cartography Surface & Contrast Overrides */
     :root[data-theme="dark"] .btn-secondary,
@@ -2496,6 +2494,94 @@
       :root[data-theme="dark"] .settings-mod-row {
         background: var(--bg-card);
       }
+    }
+
+    /* Quick-Jump Duration Pills & Reset Counts (Priority 2) */
+    .quick-week-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .quick-wk-btn {
+      padding: 4px 9px;
+      min-height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .quick-wk-btn:hover {
+      border-color: var(--teal-border);
+      background: var(--teal-tint);
+      color: var(--teal);
+    }
+    .quick-wk-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--on-teal);
+    }
+    .btn-reset-counts {
+      padding: 4px 10px;
+      min-height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-soft);
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .btn-reset-counts:hover {
+      border-color: var(--amber-border);
+      background: var(--amber-tint);
+      color: var(--amber-dark);
+    }
+
+    /* Calm Above-the-Fold Patient View: Collapsible Weekly Session Schedule */
+    .patient-sched-toggle {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--teal-border);
+      background: var(--teal-tint);
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .patient-sched-toggle:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--on-teal);
+    }
+    .patient-sched-chevron {
+      font-size: 14px;
+      transition: transform 0.18s ease;
+    }
+    #schedule-card.expanded .patient-sched-chevron {
+      transform: rotate(180deg);
+    }
+    body.patient-view .patient-sched-toggle {
+      display: flex;
+    }
+    body.patient-view #schedule-card:not(.expanded) {
+      padding: 10px 14px;
+    }
+    body.patient-view #schedule-card:not(.expanded) #schedule-body {
+      display: none;
+    }
+    body.patient-view #schedule-card.expanded #schedule-body {
+      display: block;
+      margin-top: 12px;
     }
 
     /* =========================================================================
@@ -2757,6 +2843,12 @@
               <span id="val-weeks" class="dur-val">8 weeks</span>
               <button type="button" class="step-btn step-plus" aria-label="Increase weeks" onclick="stepWeeks(1)">+</button>
             </div>
+            <div class="quick-week-pills" role="group" aria-label="Quick duration jumps">
+              <button type="button" class="quick-wk-btn" data-quick-wk="4" onclick="setWeeksQuick(4)">4w</button>
+              <button type="button" class="quick-wk-btn" data-quick-wk="6" onclick="setWeeksQuick(6)">6w</button>
+              <button type="button" class="quick-wk-btn active" data-quick-wk="8" onclick="setWeeksQuick(8)">8w</button>
+              <button type="button" class="quick-wk-btn" data-quick-wk="12" onclick="setWeeksQuick(12)">12w</button>
+            </div>
             <div id="dur-pr" class="dur-pr">
               <div><strong>PR1:</strong> Week 4</div>
               <div><strong>PR2:</strong> Week 8</div>
@@ -2790,6 +2882,10 @@
 
         <!-- 4. Modality Steppers & Pricing Pools -->
         <div id="pools-card" class="card">
+          <div class="card-head" style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border);">
+            <p class="kicker" style="margin:0;">3. Modalities &amp; Services</p>
+            <button type="button" id="btn-reset-counts" class="btn-reset-counts" onclick="resetModalityCounts()" title="Zero all session counts and Orthotics in 1 tap">↺ Reset Counts</button>
+          </div>
           <div id="pool-a-section">
             <div class="card-head">
               <div>
@@ -3039,43 +3135,50 @@
         </div>
 
         <!-- 2. Weekly Session Schedule Grid -->
-        <div class="card">
-          <div class="card-head" style="margin-bottom:4px;">
-            <div>
-              <h2 class="card-title">Weekly Session Schedule</h2>
-              <p id="schedule-dates-sub" class="card-sub">Week-commencing dates with PR1 &amp; PR2 review milestones</p>
+        <div id="schedule-card" class="card">
+          <button type="button" id="patient-sched-toggle" class="patient-sched-toggle" aria-expanded="false" onclick="togglePatientSchedule()">
+            <span id="patient-sched-toggle-text">Show Week-by-Week Schedule (16 Visits)</span>
+            <span class="patient-sched-chevron" aria-hidden="true">▾</span>
+          </button>
+
+          <div id="schedule-body" class="schedule-body">
+            <div class="card-head" style="margin-bottom:4px;">
+              <div>
+                <h2 class="card-title">Weekly Session Schedule</h2>
+                <p id="schedule-dates-sub" class="card-sub">Week-commencing dates with PR1 &amp; PR2 review milestones</p>
+              </div>
             </div>
+
+            <div class="sched-toolbar" aria-label="Appointment cadence controls">
+              <div class="cadence-group" role="radiogroup" aria-label="Appointment spacing pattern">
+                <button type="button" class="cadence-btn active" data-cadence="even" role="radio" aria-checked="true" onclick="setScheduleMode('even')">Even Spread</button>
+                <button type="button" class="cadence-btn" data-cadence="taper" role="radio" aria-checked="false" onclick="setScheduleMode('taper')">Front-Loaded Taper</button>
+                <button type="button" class="cadence-btn" data-cadence="weekly-fortnightly" role="radio" aria-checked="false" onclick="setScheduleMode('weekly-fortnightly')">Weekly → Fortnightly</button>
+              </div>
+
+              <div class="sched-actions">
+                <span id="sched-custom-badge" class="sched-custom-badge">Customised</span>
+                <button type="button" id="sched-edit-btn" class="btn-edit-weeks" aria-pressed="false" onclick="toggleScheduleEdit()">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                  </svg>
+                  <span id="sched-edit-label">Edit Weeks</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="sched-edit-bar" class="sched-edit-bar">
+              <div class="sched-edit-top">
+                <span>Tap <strong>← / →</strong> to move visits between weeks, <strong>×</strong> to remove, or choose a modality below &amp; tap <strong>+ Add</strong> on any week:</span>
+              </div>
+              <div id="quick-mod-row" class="quick-mod-row"></div>
+            </div>
+
+            <div id="legend-strip" class="legend-strip"></div>
+            <p class="drag-hint">Tip: Drag any appointment pill onto another week, or tap <strong>Edit Weeks</strong> to add &amp; remove visits.</p>
+            <div id="week-grid" class="week-grid"></div>
           </div>
-
-          <div class="sched-toolbar" aria-label="Appointment cadence controls">
-            <div class="cadence-group" role="radiogroup" aria-label="Appointment spacing pattern">
-              <button type="button" class="cadence-btn active" data-cadence="even" role="radio" aria-checked="true" onclick="setScheduleMode('even')">Even Spread</button>
-              <button type="button" class="cadence-btn" data-cadence="taper" role="radio" aria-checked="false" onclick="setScheduleMode('taper')">Front-Loaded Taper</button>
-              <button type="button" class="cadence-btn" data-cadence="weekly-fortnightly" role="radio" aria-checked="false" onclick="setScheduleMode('weekly-fortnightly')">Weekly → Fortnightly</button>
-            </div>
-
-            <div class="sched-actions">
-              <span id="sched-custom-badge" class="sched-custom-badge">Customised</span>
-              <button type="button" id="sched-edit-btn" class="btn-edit-weeks" aria-pressed="false" onclick="toggleScheduleEdit()">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 20h9"/>
-                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-                </svg>
-                <span id="sched-edit-label">Edit Weeks</span>
-              </button>
-            </div>
-          </div>
-
-          <div id="sched-edit-bar" class="sched-edit-bar">
-            <div class="sched-edit-top">
-              <span>Tap <strong>← / →</strong> to move visits between weeks, <strong>×</strong> to remove, or choose a modality below &amp; tap <strong>+ Add</strong> on any week:</span>
-            </div>
-            <div id="quick-mod-row" class="quick-mod-row"></div>
-          </div>
-
-          <div id="legend-strip" class="legend-strip"></div>
-          <p class="drag-hint">Tip: Drag any appointment pill onto another week, or tap <strong>Edit Weeks</strong> to add &amp; remove visits.</p>
-          <div id="week-grid" class="week-grid"></div>
         </div>
 
         <!-- 3. Shared Decision-Making Investment Comparison -->
@@ -4000,8 +4103,24 @@
     function computePatternWeeks(mode, weeks, counts) {
       const result = Array.from({ length: weeks }, () => []);
 
+      // Clinical rule: whenever Shockwave is included, always schedule it first
+      // on consecutive weeks starting from Week 1 (1x/wk up to weeks; surplus spread across 1..N)
+      const swCount = counts.shockwave || 0;
+      if (swCount > 0) {
+        const swBase = Math.min(swCount, weeks);
+        for (let w = 0; w < swBase; w++) {
+          result[w].push('shockwave');
+        }
+        const swExtra = swCount - swBase;
+        for (let i = 0; i < swExtra; i++) {
+          result[i % weeks].push('shockwave');
+        }
+      }
+
+      const otherMods = Object.values(MODALITIES).filter(m => m.key !== 'shockwave');
+
       if (mode === 'even') {
-        Object.values(MODALITIES).forEach(m => {
+        otherMods.forEach(m => {
           const count = counts[m.key];
           for (let i = 0; i < count; i++) {
             const idx = Math.min(weeks - 1, Math.floor((i * weeks) / count));
@@ -4011,9 +4130,9 @@
         return result;
       }
 
-      // Build an evenly interleaved list of modality keys so mixed plans stay clinically balanced
+      // Build an evenly interleaved list of remaining modality keys so mixed plans stay clinically balanced
       const tagged = [];
-      Object.values(MODALITIES).forEach((m, mIdx) => {
+      otherMods.forEach((m, mIdx) => {
         const c = counts[m.key];
         for (let i = 0; i < c; i++) {
           tagged.push({ key: m.key, pos: (i + 0.5) / c + mIdx * 0.0001 });
@@ -4299,25 +4418,31 @@
       const p2W = Math.max(20, xP2 - xP1 - 4);
       const p3W = Math.max(20, xEnd - xP2 - 1);
 
-      const p1Label = p1W < 104 ? '1. Calm (1–3)' : '1. Calm &amp; Settle (Wks 1–3)';
-      const p2Label = p2W < 126 ? '2. Rebuild (3–8)' : '2. Rebuild &amp; Load (Wks 3–8)';
-      const p3Label = p3W < 164 ? '3. Strengthen (8+)' : '3. Strengthen &amp; Maintain (Wks 8+)';
+      const p1Top = p1W >= 105 ? '1. Calm &amp; Settle' : (p1W >= 72 ? '1. Calm' : 'Phase 1');
+      const p1Bot = p1W >= 72 ? 'Wks 1–3' : '1–3';
+      const p2Top = p2W >= 115 ? '2. Rebuild &amp; Load' : '2. Rebuild';
+      const p2Bot = 'Wks 3–8';
+      const p3Top = p3W >= 150 ? '3. Strengthen &amp; Maintain' : '3. Strengthen';
+      const p3Bot = 'Wks 8+';
 
       const phaseBandsSVG = `
-        <rect x="${xStart}" y="30" width="${(xP1 - xStart).toFixed(1)}" height="190" fill="${pal.p1Fill}" opacity="${isDark ? '0.68' : '0.65'}" />
-        <rect x="${xP1.toFixed(1)}" y="30" width="${(xP2 - xP1).toFixed(1)}" height="190" fill="${pal.p2Fill}" opacity="${isDark ? '0.62' : '0.78'}" />
-        <rect x="${xP2.toFixed(1)}" y="30" width="${(xEnd - xP2).toFixed(1)}" height="190" fill="${pal.p3Fill}" opacity="${isDark ? '0.58' : '0.62'}" />
-        <line x1="${xP1.toFixed(1)}" y1="30" x2="${xP1.toFixed(1)}" y2="220" stroke="${pal.p1Stroke}" stroke-width="1" opacity="0.8" />
-        <line x1="${xP2.toFixed(1)}" y1="30" x2="${xP2.toFixed(1)}" y2="220" stroke="${pal.p2Stroke}" stroke-width="1" opacity="0.85" />
+        <rect x="${xStart}" y="36" width="${(xP1 - xStart).toFixed(1)}" height="184" fill="${pal.p1Fill}" opacity="${isDark ? '0.68' : '0.65'}" />
+        <rect x="${xP1.toFixed(1)}" y="36" width="${(xP2 - xP1).toFixed(1)}" height="184" fill="${pal.p2Fill}" opacity="${isDark ? '0.62' : '0.78'}" />
+        <rect x="${xP2.toFixed(1)}" y="36" width="${(xEnd - xP2).toFixed(1)}" height="184" fill="${pal.p3Fill}" opacity="${isDark ? '0.58' : '0.62'}" />
+        <line x1="${xP1.toFixed(1)}" y1="36" x2="${xP1.toFixed(1)}" y2="220" stroke="${pal.p1Stroke}" stroke-width="1" opacity="0.8" />
+        <line x1="${xP2.toFixed(1)}" y1="36" x2="${xP2.toFixed(1)}" y2="220" stroke="${pal.p2Stroke}" stroke-width="1" opacity="0.85" />
 
-        <rect x="${xStart}" y="6" width="${p1W.toFixed(1)}" height="20" rx="4" fill="${pal.p1Fill}" stroke="${pal.p1Stroke}" stroke-width="1" />
-        <text x="${(xStart + p1W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="${pal.p1Text}">${p1Label}</text>
+        <rect x="${xStart}" y="5" width="${p1W.toFixed(1)}" height="28" rx="5" fill="${pal.p1Fill}" stroke="${pal.p1Stroke}" stroke-width="1" />
+        <text x="${(xStart + p1W / 2).toFixed(1)}" y="16.5" text-anchor="middle" font-size="8.6" font-weight="800" fill="${pal.p1Text}">${p1Top}</text>
+        <text x="${(xStart + p1W / 2).toFixed(1)}" y="27.5" text-anchor="middle" font-size="8" font-weight="700" fill="${pal.p1Text}" opacity="0.88">${p1Bot}</text>
 
-        <rect x="${(xP1 + 2).toFixed(1)}" y="6" width="${p2W.toFixed(1)}" height="20" rx="4" fill="${pal.p2Fill}" stroke="${pal.p2Stroke}" stroke-width="1" />
-        <text x="${(xP1 + 2 + p2W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="${pal.p2Text}">${p2Label}</text>
+        <rect x="${(xP1 + 2).toFixed(1)}" y="5" width="${p2W.toFixed(1)}" height="28" rx="5" fill="${pal.p2Fill}" stroke="${pal.p2Stroke}" stroke-width="1" />
+        <text x="${(xP1 + 2 + p2W / 2).toFixed(1)}" y="16.5" text-anchor="middle" font-size="8.6" font-weight="800" fill="${pal.p2Text}">${p2Top}</text>
+        <text x="${(xP1 + 2 + p2W / 2).toFixed(1)}" y="27.5" text-anchor="middle" font-size="8" font-weight="700" fill="${pal.p2Text}" opacity="0.88">${p2Bot}</text>
 
-        <rect x="${(xP2 + 2).toFixed(1)}" y="6" width="${p3W.toFixed(1)}" height="20" rx="4" fill="${pal.p3Fill}" stroke="${pal.p3Stroke}" stroke-width="1" />
-        <text x="${(xP2 + 2 + p3W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="${pal.p3Text}">${p3Label}</text>
+        <rect x="${(xP2 + 2).toFixed(1)}" y="5" width="${p3W.toFixed(1)}" height="28" rx="5" fill="${pal.p3Fill}" stroke="${pal.p3Stroke}" stroke-width="1" />
+        <text x="${(xP2 + 2 + p3W / 2).toFixed(1)}" y="16.5" text-anchor="middle" font-size="8.6" font-weight="800" fill="${pal.p3Text}">${p3Top}</text>
+        <text x="${(xP2 + 2 + p3W / 2).toFixed(1)}" y="27.5" text-anchor="middle" font-size="8" font-weight="700" fill="${pal.p3Text}" opacity="0.88">${p3Bot}</text>
       `;
 
       // Layer 2: Single clean recovery curve (solid clinic -> dashed ongoing adaptation)
@@ -4341,6 +4466,35 @@
         shadeD += ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
       }
       shadeD += ` L ${xClinicEnd.toFixed(1)} 220 Z`;
+
+      // Subtle appointment dots along the solid Supervised Clinic Plan curve synced to actual scheduled spacing (capped at 24)
+      const apptWeekPositions = [];
+      if (starterMode) {
+        for (let i = 0; i < 6; i++) {
+          apptWeekPositions.push(((i + 0.5) / 6) * weeks);
+        }
+      } else {
+        const schedWeeks = getScheduledModalityWeeks();
+        schedWeeks.forEach((mods, wIdx) => {
+          const k = mods.length;
+          for (let j = 0; j < k; j++) {
+            const rawWk = wIdx + (j + 0.5) / k;
+            apptWeekPositions.push(Math.max(0.15, Math.min(weeks - 0.15, rawWk)));
+          }
+        });
+      }
+      let displayApptWks = apptWeekPositions;
+      if (apptWeekPositions.length > 24) {
+        displayApptWks = [];
+        for (let i = 0; i < 24; i++) {
+          const idx = Math.round((i * (apptWeekPositions.length - 1)) / 23);
+          displayApptWks.push(apptWeekPositions[idx]);
+        }
+      }
+      const appointmentDotsSVG = displayApptWks.map(wk => {
+        const pt = ptAt(fracOfWeek(wk));
+        return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.2" fill="${pal.cardBg}" stroke="${pal.clinic}" stroke-width="1.8" />`;
+      }).join('');
 
       // Optional Overlays (Capacity Gap / Boom-Bust) rendered cleanly on top of the 3 phases
       let overlaySVG = '';
@@ -4436,11 +4590,11 @@
 
         function pinPath(dotX, dotY, topX) {
           const startY = dotY - 7;
-          const topY = 68;
+          const topY = 73;
           if (Math.abs(dotX - topX) < 3) {
             return `M ${dotX.toFixed(1)} ${startY.toFixed(1)} L ${dotX.toFixed(1)} ${topY}`;
           }
-          const midY = 80;
+          const midY = 84;
           return `M ${dotX.toFixed(1)} ${startY.toFixed(1)} L ${dotX.toFixed(1)} ${midY} L ${topX.toFixed(1)} ${topY}`;
         }
 
@@ -4448,7 +4602,7 @@
           ${pr1 !== pr2 ? `
             <path d="${pinPath(ptPR1.x, ptPR1.y, pr1PinTopX)}" fill="none" stroke="${pal.pinLine}" stroke-width="1.2" />
             <circle cx="${ptPR1.x.toFixed(1)}" cy="${ptPR1.y.toFixed(1)}" r="5.8" fill="${pal.risk}" stroke="${pal.dotStroke}" stroke-width="2" />
-            <g transform="translate(${pr1BoxX.toFixed(1)}, 35)">
+            <g transform="translate(${pr1BoxX.toFixed(1)}, 40)">
               <rect x="0" y="0" width="${pr1W}" height="33" rx="6" fill="${pal.cardBg}" stroke="${pal.p1Stroke}" stroke-width="1.2" />
               <text x="${pr1W / 2}" y="13.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="${pal.p1Text}">Check-In 1 (PR1) • Wk ${pr1}</text>
               <text x="${pr1W / 2}" y="25" text-anchor="middle" font-size="8.6" font-weight="600" fill="${pal.textMuted}">${fmtDDMMM(dates.pr1Date)} • Symptom &amp; Load</text>
@@ -4457,7 +4611,7 @@
 
           <path d="${pinPath(ptPR2.x, ptPR2.y, pr2PinTopX)}" fill="none" stroke="${pal.pinLine}" stroke-width="1.2" />
           <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="5.8" fill="${pal.adapt}" stroke="${pal.dotStroke}" stroke-width="2" />
-          <g transform="translate(${pr2BoxX.toFixed(1)}, 35)">
+          <g transform="translate(${pr2BoxX.toFixed(1)}, 40)">
             <rect x="0" y="0" width="${pr2W}" height="33" rx="6" fill="${pal.cardBg}" stroke="${pal.adaptStroke}" stroke-width="1.2" />
             <text x="${pr2W / 2}" y="13.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="${pal.adaptText}">${starterMode ? 'Starter Review • Wk 4' : (pr1 === pr2 ? `PR1 &amp; PR2 Review • Wk ${pr2}` : `Plan Review (PR2) • Wk ${pr2}`)}</text>
             <text x="${pr2W / 2}" y="25" text-anchor="middle" font-size="8.6" font-weight="600" fill="${pal.textMuted}">${fmtDDMMM(dates.pr2Date)} • ${starterMode ? 'Continue, Taper or Pause' : 'Review &amp; Handover'}</text>
@@ -4496,7 +4650,7 @@
         `;
       }).join('');
 
-      // Single Sleek Clinic Plan Span Bar underneath X-Axis (y = 248 .. 274)
+      // Single Sleek Clinic Plan Span Bar underneath X-Axis (y = 252 .. 278)
       const visClinicBarW = Math.max(64, clinicBarW);
       const dateSpanLabel = `${fmtDDMMM(dates.start)} – ${fmtDDMMM(dates.end)}`;
       let clinicBarText = '';
@@ -4512,7 +4666,7 @@
       const remAfterBarW = xEnd - (xStart + visClinicBarW) - 6;
 
       return `
-        <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guided Recovery Roadmap">
+        <svg viewBox="0 0 760 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guided Recovery Roadmap">
           <defs>
             <linearGradient id="${prefix}-shade" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="${pal.clinic}" stop-opacity="${isDark ? '0.20' : '0.10'}" />
@@ -4521,7 +4675,7 @@
           </defs>
 
           <!-- Background Canvas -->
-          <rect x="0" y="0" width="760" height="285" rx="6" fill="${pal.canvasBg}" />
+          <rect x="0" y="0" width="760" height="292" rx="6" fill="${pal.canvasBg}" />
 
           <!-- Layer 1: Always-Visible 3 Phases of Healing -->
           ${phaseBandsSVG}
@@ -4534,15 +4688,18 @@
 
           <!-- Layer 2: Clean Recovery Curve + Active Clinical Overlay -->
           <path d="${shadeD}" fill="url(#${prefix}-shade)" />
-          <line x1="${xClinicEnd.toFixed(1)}" y1="70" x2="${xClinicEnd.toFixed(1)}" y2="220" stroke="${pal.clinic}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.48" />
+          <line x1="${xClinicEnd.toFixed(1)}" y1="74" x2="${xClinicEnd.toFixed(1)}" y2="220" stroke="${pal.clinic}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.48" />
 
           ${overlaySVG}
 
           <!-- Ongoing Adaptation Curve (Dashed beyond Clinic Plan) -->
           <path d="${adaptCurveD}" fill="none" stroke="${pal.adapt}" stroke-width="3.6" stroke-dasharray="6 5" opacity="0.86" stroke-linecap="round" />
 
-          <!-- Supervised Clinic Plan Curve (Solid, dot-free) -->
+          <!-- Supervised Clinic Plan Curve (Solid) -->
           <path d="${clinicCurveD}" fill="none" stroke="${pal.clinic}" stroke-width="4.6" stroke-linecap="round" />
+
+          <!-- Subtle Scheduled Appointment Dots (rendered underneath Start/End/PR1/PR2 markers) -->
+          ${appointmentDotsSVG}
 
           <!-- Start Marker -->
           <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="7" fill="${pal.clinic}" opacity="0.22" />
@@ -4555,8 +4712,8 @@
           ${prMilestonesSVG}
 
           <!-- Target Resilience Goal Marker & Pill -->
-          <line x1="${ptGoal.x.toFixed(1)}" y1="68" x2="${ptGoal.x.toFixed(1)}" y2="${(ptGoal.y - 8).toFixed(1)}" stroke="${pal.pinLine}" stroke-width="1.2" />
-          <g transform="translate(642, 37)">
+          <line x1="${ptGoal.x.toFixed(1)}" y1="70" x2="${ptGoal.x.toFixed(1)}" y2="${(ptGoal.y - 8).toFixed(1)}" stroke="${pal.pinLine}" stroke-width="1.2" />
+          <g transform="translate(642, 40)">
             <rect x="0" y="0" width="94" height="30" rx="6" fill="${pal.adaptBg}" stroke="${pal.adaptStroke}" stroke-width="1.2" />
             <text x="47" y="13" text-anchor="middle" font-size="8.8" font-weight="800" fill="${pal.adaptText}">Target Goal</text>
             <text x="47" y="24" text-anchor="middle" font-size="8.4" font-weight="800" fill="${pal.adaptText}">Resilient ✓</text>
@@ -4568,15 +4725,15 @@
           <text x="86" y="236" text-anchor="end" font-size="9" font-weight="800" fill="${pal.textSoft}">Weeks</text>
           ${xAxisTicksSVG}
 
-          <rect x="${xStart}" y="248" width="${visClinicBarW.toFixed(1)}" height="26" rx="6" fill="${pal.clinic}" />
-          <text x="${(xStart + visClinicBarW / 2).toFixed(1)}" y="264.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="${pal.clinicText}">
+          <rect x="${xStart}" y="252" width="${visClinicBarW.toFixed(1)}" height="26" rx="6" fill="${pal.clinic}" />
+          <text x="${(xStart + visClinicBarW / 2).toFixed(1)}" y="268.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="${pal.clinicText}">
             ${clinicBarText}
           </text>
 
           ${remAfterBarW >= 82 ? `
-            <rect x="${(xStart + visClinicBarW + 6).toFixed(1)}" y="248" width="${remAfterBarW.toFixed(1)}" height="26" rx="6" fill="${pal.adaptBg}" stroke="${pal.adaptStroke}" stroke-width="1" />
-            <text x="${(xStart + visClinicBarW + 6 + remAfterBarW / 2).toFixed(1)}" y="264.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="${pal.adaptText}">
-              ${remAfterBarW < 155 ? 'Wellness →' : 'Ongoing Adaptation &amp; Wellness →'}
+            <rect x="${(xStart + visClinicBarW + 6).toFixed(1)}" y="252" width="${remAfterBarW.toFixed(1)}" height="26" rx="6" fill="${pal.adaptBg}" stroke="${pal.adaptStroke}" stroke-width="1" />
+            <text x="${(xStart + visClinicBarW + 6 + remAfterBarW / 2).toFixed(1)}" y="268.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="${pal.adaptText}">
+              ${remAfterBarW < 205 ? 'Wellness →' : 'Ongoing Adaptation &amp; Wellness →'}
             </text>
           ` : ''}
         </svg>
@@ -4584,9 +4741,14 @@
     }
 
     // -------------------------------------------------------------------------
-    // MINI-CALENDAR RENDERER (UK MONDAY-FIRST)
+    // MINI-CALENDAR RENDERER (UK MONDAY-FIRST, SIGNATURE-CACHED FOR IPAD SPEED)
     // -------------------------------------------------------------------------
+    let lastMiniCalendarSig = '';
     function renderMiniCalendar() {
+      const sig = `${state.startDate}|${state.weeks}|${state.calYear}|${state.calMonth}|${state.blockedDates.join(',')}`;
+      if (sig === lastMiniCalendarSig) return;
+      lastMiniCalendarSig = sig;
+
       const y = state.calYear;
       const m = state.calMonth;
       document.getElementById('cal-month-title').textContent = `${MONTHS_FULL[m]} ${y}`;
@@ -4655,8 +4817,54 @@
       syncPatientPersonalisation();
     }
 
+    function setWeeksQuick(w) {
+      const next = Math.max(1, Math.min(24, w));
+      if (next === state.weeks) return;
+      state.weeks = next;
+      if (state.scheduleMode === 'custom') {
+        state.scheduleMode = 'even';
+        state.customWeeks = null;
+      }
+      render();
+    }
+
+    function resetModalityCounts() {
+      Object.keys(state.counts).forEach(k => { state.counts[k] = 0; });
+      state.orthotics = 'none';
+      if (state.scheduleMode === 'custom') {
+        state.scheduleMode = 'even';
+      }
+      state.customWeeks = null;
+      render();
+      showToast('All session counts & Orthotics reset to 0');
+    }
+
+    function syncPatientScheduleUI(totalVisits) {
+      const card = document.getElementById('schedule-card');
+      const toggleBtn = document.getElementById('patient-sched-toggle');
+      const toggleTxt = document.getElementById('patient-sched-toggle-text');
+      const expanded = Boolean(state.patientScheduleExpanded);
+      if (card) card.classList.toggle('expanded', expanded);
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(expanded));
+      if (toggleTxt) {
+        const visitLabel = `${totalVisits} ${totalVisits === 1 ? 'Visit' : 'Visits'}`;
+        toggleTxt.textContent = expanded
+          ? `Hide Week-by-Week Schedule (${visitLabel})`
+          : `Show Week-by-Week Schedule (${visitLabel})`;
+      }
+    }
+
+    function togglePatientSchedule() {
+      state.patientScheduleExpanded = !state.patientScheduleExpanded;
+      const totalVisits = Object.values(state.counts).reduce((a, b) => a + b, 0);
+      syncPatientScheduleUI(totalVisits);
+    }
+
     function togglePatientView() {
       state.patientView = !state.patientView;
+      if (state.patientView) {
+        state.patientScheduleExpanded = false;
+      }
       document.body.classList.toggle('patient-view', state.patientView);
       const btn = document.getElementById('patient-view-btn');
       const lbl = document.getElementById('patient-view-label');
@@ -5087,6 +5295,10 @@
 
       // Duration Stepper & Custom PR1/PR2 Review Steppers
       document.getElementById('val-weeks').textContent = `${state.weeks} week${state.weeks === 1 ? '' : 's'}`;
+      document.querySelectorAll('.quick-wk-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.quickWk) === state.weeks);
+      });
+      syncPatientScheduleUI(p.totalVisits);
       document.getElementById('dur-pr').innerHTML = `
         <div><strong>Window:</strong> ${fmtDDMMM(dates.start)} – ${fmtDDMMM(dates.end)}</div>
         <div>${dates.isPrCustom ? 'Custom review weeks set' : 'Auto midpoint &amp; end reviews'}</div>
