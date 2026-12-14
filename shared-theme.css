@@ -1,47 +1,109 @@
 /* =========================================================================
-   SHARED MODERN MEDICAL 60-30-10 DESIGN TOKENS & NAVIGATION CHROME
-   Crisp Jane App / Apple Health clinical aesthetic (100% Offline, Zero CDNs)
+   DUAL-THEME DESIGN SYSTEM (100% Offline, Zero CDNs)
+   - Light Mode: Swiss Biomechanical Editorial (#F5F5F3 / #111111 / #D63328)
+   - Dark Mode:  Topographic Cartography (#0F1115 / #354047 / #7AA6B8 / #D1DB7E / #EB5A3C)
    Used by both index.html (Care-Plan Visualiser) and explainers.html.
    ========================================================================= */
-:root {
-  --bg-canvas: #F6F8FA;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #F1F5F9;
-  --bg-hover: #E2E8F0;
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
 
-  /* Primary Clinical Trust — Modern Medical Teal */
-  --teal: #0F766E;
-  --teal-hover: #0D5E58;
-  --teal-tint: #F0FDFA;
-  --teal-border: #99F6E4;
+/* LIGHT MODE — SWISS BIOMECHANICAL EDITORIAL */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F5F5F3;      /* Archival White */
+  --bg-card: #FFFFFF;        /* Crisp Editorial Sheet */
+  --bg-subtle: #E8E8E3;      /* Paper Tint */
+  --bg-hover: #DCDCD5;
+  --bg-input: #FAF9F7;
+  --border: #D4D4CE;         /* 0.5pt Technical Hairline */
+  --border-strong: #9E9E98;
 
-  /* Recovery, Milestones & Savings — Clinical Emerald */
-  --sage: #15803D;
-  --sage-dark: #166534;
-  --sage-tint: #F0FDF4;
-  --sage-border: #86EFAC;
+  /* Primary Structural Ink — Ink Black & Deep Graphite */
+  --teal: #111111;           /* Ink Black */
+  --teal-hover: #2C2C2C;     /* Deep Graphite */
+  --teal-tint: #EAEAE5;      /* Paper Tint */
+  --teal-border: #8E8E88;
+  --on-teal: #F5F5F3;
 
-  /* Risk / Pain / Capacity Gap / Blackouts — Warm Clinical Coral-Amber */
-  --amber: #B45309;
-  --terracotta: #C2410C;
-  --amber-dark: #7C2D12;
-  --amber-tint: #FFFBEB;
-  --amber-border: #FCD34D;
+  /* Milestones, Savings & Positive Status — Deep Graphite Editorial */
+  --sage: #2C2C2C;           /* Deep Graphite */
+  --sage-dark: #111111;      /* Ink Black */
+  --sage-tint: #ECECE7;      /* Archival Tint */
+  --sage-border: #B5B5AE;
+  --on-sage: #F5F5F3;
+
+  /* Pain / Risk / Capacity Gap / Blackouts — Inflammation Red (Spot Accent Only) */
+  --amber: #D63328;          /* Inflammation Red */
+  --terracotta: #D63328;
+  --amber-dark: #991B1B;
+  --amber-tint: #FDF2F2;
+  --amber-border: #F2A8A3;
 
   /* High-Contrast Typography Neutrals */
-  --text-main: #0F172A;
-  --text-muted: #334155;
-  --text-soft: #64748B;
-  --text-faint: #94A3B8;
+  --text-main: #111111;      /* Ink Black */
+  --text-muted: #2C2C2C;     /* Deep Graphite */
+  --text-soft: #666666;      /* Technical Grey (WCAG AA on #F5F5F3) */
+  --text-faint: #7A7A7A;     /* Technical Grey */
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.22);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-sm: 0 1px 2px rgba(17, 17, 17, 0.05);
+  --shadow-md: 0 4px 12px rgba(17, 17, 17, 0.07);
+  --shadow-lg: 0 18px 42px rgba(17, 17, 17, 0.18);
+  --modal-backdrop: rgba(17, 17, 17, 0.52);
+  --opt-rec-bg: linear-gradient(180deg, #F5F5F3 0%, #FFFFFF 45%);
+  --opt-rec-sel-bg: linear-gradient(180deg, #ECECE7 0%, #F5F5F3 100%);
+  --opt-payg-bg: #FAF9F7;
+}
+
+/* DARK MODE — TOPOGRAPHIC CARTOGRAPHY */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0F1115;      /* Obsidian Void */
+  --bg-card: #161A20;        /* Elevated Contour Surface */
+  --bg-subtle: #1E242B;      /* Deep Slate */
+  --bg-hover: #28313A;
+  --bg-input: #11151A;
+  --border: #354047;         /* Contour Slate */
+  --border-strong: #4C5B65;
+
+  /* Primary Navigation & Supervised Path — Camp Teal */
+  --teal: #7AA6B8;           /* Camp Teal */
+  --teal-hover: #93BACB;
+  --teal-tint: #1A272E;
+  --teal-border: #4A6D7C;
+  --on-teal: #0F1115;
+
+  /* Waypoints, Milestones & Savings — Trail Chartreuse */
+  --sage: #D1DB7E;           /* Trail Chartreuse */
+  --sage-dark: #D1DB7E;
+  --sage-tint: #23281C;
+  --sage-border: #6E763F;
+  --on-sage: #0F1115;
+
+  /* Hazard / Pain / Capacity Gap / Signal Relay — Signal Coral */
+  --amber: #EB5A3C;          /* Signal Coral */
+  --terracotta: #EB5A3C;
+  --amber-dark: #FF947D;
+  --amber-tint: #2B1917;
+  --amber-border: #8F3928;
+
+  /* High-Contrast Cartographic Typography */
+  --text-main: #F2F4F5;      /* Summit White */
+  --text-muted: #C5CFD6;
+  --text-soft: #90A0AA;
+  --text-faint: #6D7D87;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.65);
+  --modal-backdrop: rgba(5, 7, 10, 0.76);
+  --opt-rec-bg: linear-gradient(180deg, #1B2428 0%, #161A20 55%);
+  --opt-rec-sel-bg: linear-gradient(180deg, #1F2821 0%, #172125 100%);
+  --opt-payg-bg: #13171C;
 }
 
 *, *::before, *::after {
@@ -56,6 +118,13 @@ body {
   color: var(--text-main);
   line-height: 1.48;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Subtle architectural grid in Light (Swiss) & contour dot-grid in Dark (Topographic) */
+:root[data-theme="dark"] body {
+  background-image: radial-gradient(rgba(53, 64, 71, 0.38) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 button, input, a {
@@ -107,7 +176,7 @@ a {
 .btn-menu {
   min-height: 40px;
   padding: 7px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--bg-subtle);
   color: var(--text-main);
   border: 1px solid var(--border);
@@ -125,6 +194,29 @@ a {
   color: var(--teal);
 }
 
+.btn-theme {
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.btn-theme:hover {
+  background: var(--teal-tint);
+  border-color: var(--teal-border);
+  color: var(--teal);
+}
+.btn-theme:active { transform: scale(0.98); }
+
 .brand {
   display: flex;
   align-items: center;
@@ -134,9 +226,9 @@ a {
 .brand-mark {
   width: 40px;
   height: 40px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--teal) 0%, var(--sage) 100%);
-  color: #ffffff;
+  border-radius: var(--radius-md);
+  background: var(--teal);
+  color: var(--on-teal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -149,14 +241,14 @@ a {
   font-size: 16.5px;
   font-weight: 800;
   color: var(--text-main);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgba(15, 23, 42, 0.48);
+  background: var(--modal-backdrop);
   backdrop-filter: blur(2px);
   opacity: 0;
   pointer-events: none;
@@ -219,7 +311,7 @@ a {
   width: 100%;
   min-height: 46px;
   padding: 10px 13px;
-  border-radius: 11px;
+  border-radius: var(--radius-md);
   font-size: 14px;
   font-weight: 700;
   color: var(--text-main);
@@ -239,7 +331,7 @@ a {
 .drawer-link.active {
   background: var(--teal);
   border-color: var(--teal);
-  color: #ffffff;
+  color: var(--on-teal);
 }
 
 .drawer-foot {
@@ -249,4 +341,44 @@ a {
   font-weight: 600;
   color: var(--sage-dark);
   background: var(--sage-tint);
+}
+
+/* Always lock print / A4 PDF exports to crisp archival Swiss light ink-on-white */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --bg-canvas: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F5F5F3;
+    --bg-hover: #E8E8E3;
+    --bg-input: #FFFFFF;
+    --border: #D4D4CE;
+    --border-strong: #111111;
+    --teal: #111111;
+    --teal-hover: #111111;
+    --teal-tint: #F5F5F3;
+    --teal-border: #C4C4BC;
+    --on-teal: #FFFFFF;
+    --sage: #2C2C2C;
+    --sage-dark: #111111;
+    --sage-tint: #F5F5F3;
+    --sage-border: #C8C8C0;
+    --on-sage: #FFFFFF;
+    --amber: #D63328;
+    --terracotta: #D63328;
+    --amber-dark: #991B1B;
+    --amber-tint: #FEF2F2;
+    --amber-border: #FCA5A5;
+    --text-main: #111111;
+    --text-muted: #2C2C2C;
+    --text-soft: #555555;
+    --text-faint: #7A7A7A;
+  }
+  html,
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #111111 !important;
+    transition: none !important;
+  }
 }
