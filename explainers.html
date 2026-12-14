@@ -5,11 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>60-Second Patient Visual Explainers — Care-Plan Visualiser</title>
   <link rel="stylesheet" href="shared-theme.css" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get('theme');
+        var t = (q === 'dark' || q === 'light') ? q : window.localStorage.getItem('west_clinic_theme_v1');
+        document.documentElement.dataset.theme = (t === 'dark') ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
   <style>
     /* Page-specific header tweaks for Explainers stage */
     body { line-height: 1.5; }
     .header-top { max-width: 1120px; padding: 11px 18px; }
-    .brand-mark { width: 38px; height: 38px; border-radius: 10px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: var(--radius-md); }
     .brand-title { font-size: 16px; }
     .brand-sub {
       margin: 1px 0 0;
@@ -21,9 +32,9 @@
     .btn-back {
       min-height: 40px;
       padding: 8px 15px;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       background: var(--teal);
-      color: #ffffff;
+      color: var(--on-teal);
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
@@ -33,6 +44,26 @@
       transition: background 0.15s;
     }
     .btn-back:hover { background: var(--teal-hover); }
+
+    :root[data-theme="dark"] .btn-pdf {
+      background: var(--bg-card);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+    :root[data-theme="dark"] .cat-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--on-teal);
+    }
+    :root[data-theme="dark"] .exp-tab.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--on-teal);
+    }
+    :root[data-theme="dark"] .exp-visual {
+      background: #F5F5F3;
+      border-color: var(--border);
+    }
 
     /* Embedded iframe mode (opened inside index.html overlay — parent provides bar) */
     body.is-embedded .app-header,
@@ -420,6 +451,10 @@
       </div>
 
       <div class="header-right">
+        <button type="button" id="theme-toggle-btn" class="btn-theme" onclick="toggleTheme()" title="Switch between Swiss Editorial (Light) and Topographic (Dark) theme" aria-label="Toggle colour theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">Dark Mode</span>
+        </button>
         <button type="button" id="btn-print-handout" class="btn-pdf" onclick="printExplainerPDF()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
             <polyline points="6 9 6 2 18 2 18 9"/>
@@ -1236,9 +1271,37 @@
       });
     }
 
+    const THEME_STORAGE_KEY = 'west_clinic_theme_v1';
+    function getActiveTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+    function syncThemeUI() {
+      const isDark = getActiveTheme() === 'dark';
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.innerHTML = isDark
+          ? '<span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light</span>'
+          : '<span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Dark</span>';
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      }
+    }
+    function applyTheme(theme, persist = true) {
+      const next = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      if (persist) {
+        try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
+      }
+      syncThemeUI();
+    }
+    function toggleTheme() {
+      applyTheme(getActiveTheme() === 'dark' ? 'light' : 'dark', true);
+    }
+
     window.addEventListener('message', e => {
       if (e.data && e.data.type === 'print-explainer') {
         printExplainerPDF();
+      } else if (e.data && e.data.type === 'set-theme') {
+        applyTheme(e.data.theme, false);
       }
     });
 
@@ -1253,6 +1316,7 @@
       if (e.key === 'ArrowLeft') stepExplainer(-1);
     });
 
+    syncThemeUI();
     renderExplainers();
   </script>
 </body>

@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care-Plan Visualiser v3</title>
   <link rel="stylesheet" href="shared-theme.css" />
+  <script>
+    (function () {
+      try {
+        var t = window.localStorage.getItem('west_clinic_theme_v1');
+        document.documentElement.dataset.theme = (t === 'dark') ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
   <style>
     /* =========================================================================
        CARE-PLAN VISUALISER PAGE-SPECIFIC STYLES
@@ -2350,15 +2360,175 @@
     }
 
     /* =========================================================================
-       A4 SINGLE-PAGE PRINT RULES
+       DUAL-THEME COMPONENT POLISH
+       - Light: Swiss Biomechanical Editorial (tight grotesque, archival hairlines)
+       - Dark:  Topographic Cartography (obsidian surfaces, camp teal & chartreuse)
+       ========================================================================= */
+    .btn-primary,
+    .btn-exp-back,
+    .overlay-btn.active,
+    .cadence-btn.active,
+    .btn-edit-weeks.active,
+    .quick-mod-btn.active,
+    .orth-btn.active,
+    .day-pill.active,
+    .time-pill.active,
+    .inst-btn.active {
+      color: var(--on-teal);
+    }
+
+    .btn-present.active,
+    .save-pill,
+    .rec-badge,
+    .toast,
+    .pr-chip.pr2 {
+      color: var(--on-sage);
+    }
+
+    .kicker,
+    .opt-kicker,
+    .drawer-section-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.06em;
+    }
+
+    .card-title,
+    .visual-title,
+    .opt-name,
+    .opt-price {
+      letter-spacing: -0.02em;
+    }
+
+    .opt-card.opt-payg { background: var(--opt-payg-bg); }
+    .opt-card.opt-recommended { background: var(--opt-rec-bg); }
+    .opt-card.opt-recommended.selected { background: var(--opt-rec-sel-bg); }
+
+    /* Dark Mode — Topographic Cartography Surface & Contrast Overrides */
+    :root[data-theme="dark"] .btn-secondary,
+    :root[data-theme="dark"] .btn-exp-pdf,
+    :root[data-theme="dark"] .btn-edit-weeks,
+    :root[data-theme="dark"] .quick-mod-btn,
+    :root[data-theme="dark"] .pr-mini-btn,
+    :root[data-theme="dark"] .toggle-pill.compact,
+    :root[data-theme="dark"] .inst-pills,
+    :root[data-theme="dark"] .sess-pill,
+    :root[data-theme="dark"] .svg-frame,
+    :root[data-theme="dark"] .roadmap-modal-stage,
+    :root[data-theme="dark"] .modal-dialog,
+    :root[data-theme="dark"] .opt-card,
+    :root[data-theme="dark"] .week-grid.editing .week-card,
+    :root[data-theme="dark"] .mini-cal,
+    :root[data-theme="dark"] .cal-day {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    :root[data-theme="dark"] .text-input,
+    :root[data-theme="dark"] .date-input,
+    :root[data-theme="dark"] .pin-input,
+    :root[data-theme="dark"] .settings-field input,
+    :root[data-theme="dark"] .settings-textarea,
+    :root[data-theme="dark"] .settings-mod-row input {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    :root[data-theme="dark"] .text-input:focus,
+    :root[data-theme="dark"] .date-input:focus,
+    :root[data-theme="dark"] .pin-input:focus,
+    :root[data-theme="dark"] .settings-field input:focus,
+    :root[data-theme="dark"] .settings-textarea:focus,
+    :root[data-theme="dark"] .settings-mod-row input:focus {
+      background: var(--bg-card);
+      border-color: var(--teal);
+    }
+
+    :root[data-theme="dark"] .pr-stepper-card.is-custom.pr1 {
+      background: var(--amber-tint);
+      border-color: var(--amber-border);
+    }
+    :root[data-theme="dark"] .pr-stepper-card.is-custom.pr2 {
+      background: var(--sage-tint);
+      border-color: var(--sage-border);
+    }
+
+    :root[data-theme="dark"] .btn-present:hover { background: #2D3523; }
+    :root[data-theme="dark"] .btn-clear:hover,
+    :root[data-theme="dark"] .btn-danger-soft:hover { background: #3D221F; }
+    :root[data-theme="dark"] .btn-expand:hover { background: #23353E; }
+    :root[data-theme="dark"] .overlay-btn:hover,
+    :root[data-theme="dark"] .cadence-btn:hover { background: rgba(242, 244, 245, 0.08); }
+
+    :root[data-theme="dark"] .opt-card.opt-recommended .opt-price {
+      color: var(--sage);
+    }
+    :root[data-theme="dark"] .opt-card.selected .opt-radio::after {
+      background: var(--on-teal);
+    }
+    :root[data-theme="dark"] .opt-card.opt-recommended.selected .opt-radio::after {
+      background: var(--on-sage);
+    }
+    :root[data-theme="dark"] .switch {
+      background: var(--border-strong);
+    }
+    :root[data-theme="dark"] .switch::after {
+      background: #F2F4F5;
+    }
+    :root[data-theme="dark"] .patient-banner {
+      background: linear-gradient(135deg, #1A272E 0%, #23281C 100%);
+      border-color: var(--teal-border);
+    }
+    :root[data-theme="dark"] .cal-day.in-plan {
+      background: var(--teal-tint);
+      border-color: var(--teal-border);
+      color: var(--text-main);
+    }
+    :root[data-theme="dark"] .cal-day.blocked {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0F1115;
+    }
+    :root[data-theme="dark"] .settings-mod-row {
+      background: transparent;
+    }
+    @media (max-width: 680px) {
+      :root[data-theme="dark"] .settings-mod-row {
+        background: var(--bg-card);
+      }
+    }
+
+    /* =========================================================================
+       A4 SINGLE-PAGE PRINT RULES (ALWAYS ARCHIVAL SWISS LIGHT INK-ON-WHITE)
        ========================================================================= */
     @media print {
       @page {
         size: A4 portrait;
         margin: 8mm;
       }
+      :root, :root[data-theme="dark"] {
+        --bg-canvas: #FFFFFF !important;
+        --bg-card: #FFFFFF !important;
+        --bg-subtle: #F5F5F3 !important;
+        --border: #D4D4CE !important;
+        --border-strong: #9E9E98 !important;
+        --teal: #111111 !important;
+        --sage: #2C2C2C !important;
+        --sage-dark: #111111 !important;
+        --sage-tint: #F5F5F3 !important;
+        --sage-border: #B5B5AE !important;
+        --amber: #D63328 !important;
+        --amber-dark: #991B1B !important;
+        --amber-tint: #FDF2F2 !important;
+        --amber-border: #F2A8A3 !important;
+        --text-main: #111111 !important;
+        --text-muted: #2C2C2C !important;
+        --text-soft: #666666 !important;
+      }
       body {
         background: #ffffff !important;
+        background-image: none !important;
+        color: #111111 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -2420,6 +2590,13 @@
       </button>
 
       <p class="drawer-section-label" style="margin-top:14px;">Quick Actions</p>
+      <button type="button" id="drawer-theme-btn" class="drawer-link" onclick="toggleTheme();">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <span class="theme-toggle-label">Topographic Dark</span>
+      </button>
       <button type="button" class="drawer-link" onclick="closeDrawer(); togglePatientView();">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
@@ -2486,6 +2663,10 @@
         </div>
 
         <div class="header-actions">
+          <button type="button" id="theme-toggle-btn" class="btn-theme" aria-label="Switch colour theme" onclick="toggleTheme()">
+            <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+            <span class="theme-toggle-label">Topographic Dark</span>
+          </button>
           <button type="button" id="patient-view-btn" class="btn-header btn-present" aria-pressed="false" onclick="togglePatientView()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
@@ -4027,9 +4208,8 @@
 
     // -------------------------------------------------------------------------
     // DE-CLUTTERED 3-LAYER GUIDED RECOVERY ROADMAP SVG (viewBox="0 0 760 285")
-    // Layer 1: Always-visible 3 Phases of Healing tint bands & top phase pills
-    // Layer 2: Clean recovery curve (#0F766E -> dashed #15803D) + overlays + toggleable PR1/PR2
-    // Layer 3: Unified linear Weeks X-axis + sleek single Clinic Plan span bar
+    // Light / Print: Swiss Biomechanical Editorial (#F5F5F3, #111111, #2C2C2C, #D63328)
+    // Dark:          Topographic Cartography (#0F1115, #354047, #7AA6B8, #D1DB7E, #EB5A3C)
     // -------------------------------------------------------------------------
     function generateDualLayerSVG(prefix, opts = {}) {
       const starterMode = Boolean(opts.starterMode);
@@ -4039,6 +4219,31 @@
       const pr2 = dates.pr2Week;
       const overlay = state.roadmapOverlay;
       const showPrLabels = state.showPrLabels !== false;
+      const isDark = (prefix !== 'print') && (document.documentElement.dataset.theme === 'dark');
+
+      const pal = isDark ? {
+        canvasBg: '#0F1115',
+        p1Fill: '#241816', p1Stroke: '#6D3529', p1Text: '#FF947D',
+        p2Fill: '#162228', p2Stroke: '#3D5C6A', p2Text: '#7AA6B8',
+        p3Fill: '#1C2218', p3Stroke: '#596337', p3Text: '#D1DB7E',
+        gridLine: '#252E35', axisLine: '#354047', pinLine: '#4C5B65',
+        clinic: '#7AA6B8', clinicText: '#0F1115',
+        adapt: '#D1DB7E', adaptBg: '#23281C', adaptStroke: '#6E763F', adaptText: '#D1DB7E',
+        risk: '#EB5A3C', riskFill: '#EB5A3C', riskText: '#FF947D',
+        cardBg: '#161A20', dotStroke: '#0F1115',
+        textMain: '#F2F4F5', textMuted: '#C5CFD6', textSoft: '#90A0AA'
+      } : {
+        canvasBg: '#FFFFFF',
+        p1Fill: '#FDF2F2', p1Stroke: '#F2A8A3', p1Text: '#991B1B',
+        p2Fill: '#F5F5F3', p2Stroke: '#D4D4CE', p2Text: '#111111',
+        p3Fill: '#ECECE7', p3Stroke: '#B5B5AE', p3Text: '#2C2C2C',
+        gridLine: '#E8E8E3', axisLine: '#9E9E98', pinLine: '#7A7A7A',
+        clinic: '#111111', clinicText: '#F5F5F3',
+        adapt: '#2C2C2C', adaptBg: '#ECECE7', adaptStroke: '#B5B5AE', adaptText: '#111111',
+        risk: '#D63328', riskFill: '#D63328', riskText: '#991B1B',
+        cardBg: '#FFFFFF', dotStroke: '#FFFFFF',
+        textMain: '#111111', textMuted: '#2C2C2C', textSoft: '#666666'
+      };
 
       // Single consistent linear Weeks X-axis across Standard, Capacity Gap, and Boom-Bust
       let axisMaxWeeks = 16;
@@ -4099,23 +4304,23 @@
       const p3Label = p3W < 164 ? '3. Strengthen (8+)' : '3. Strengthen &amp; Maintain (Wks 8+)';
 
       const phaseBandsSVG = `
-        <rect x="${xStart}" y="30" width="${(xP1 - xStart).toFixed(1)}" height="190" fill="#FFFBEB" opacity="0.82" />
-        <rect x="${xP1.toFixed(1)}" y="30" width="${(xP2 - xP1).toFixed(1)}" height="190" fill="#F0FDFA" opacity="0.72" />
-        <rect x="${xP2.toFixed(1)}" y="30" width="${(xEnd - xP2).toFixed(1)}" height="190" fill="#F0FDF4" opacity="0.78" />
-        <line x1="${xP1.toFixed(1)}" y1="30" x2="${xP1.toFixed(1)}" y2="220" stroke="#FCD34D" stroke-width="1" opacity="0.85" />
-        <line x1="${xP2.toFixed(1)}" y1="30" x2="${xP2.toFixed(1)}" y2="220" stroke="#99F6E4" stroke-width="1" opacity="0.90" />
+        <rect x="${xStart}" y="30" width="${(xP1 - xStart).toFixed(1)}" height="190" fill="${pal.p1Fill}" opacity="${isDark ? '0.68' : '0.65'}" />
+        <rect x="${xP1.toFixed(1)}" y="30" width="${(xP2 - xP1).toFixed(1)}" height="190" fill="${pal.p2Fill}" opacity="${isDark ? '0.62' : '0.78'}" />
+        <rect x="${xP2.toFixed(1)}" y="30" width="${(xEnd - xP2).toFixed(1)}" height="190" fill="${pal.p3Fill}" opacity="${isDark ? '0.58' : '0.62'}" />
+        <line x1="${xP1.toFixed(1)}" y1="30" x2="${xP1.toFixed(1)}" y2="220" stroke="${pal.p1Stroke}" stroke-width="1" opacity="0.8" />
+        <line x1="${xP2.toFixed(1)}" y1="30" x2="${xP2.toFixed(1)}" y2="220" stroke="${pal.p2Stroke}" stroke-width="1" opacity="0.85" />
 
-        <rect x="${xStart}" y="6" width="${p1W.toFixed(1)}" height="20" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1" />
-        <text x="${(xStart + p1W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#7C2D12">${p1Label}</text>
+        <rect x="${xStart}" y="6" width="${p1W.toFixed(1)}" height="20" rx="4" fill="${pal.p1Fill}" stroke="${pal.p1Stroke}" stroke-width="1" />
+        <text x="${(xStart + p1W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="${pal.p1Text}">${p1Label}</text>
 
-        <rect x="${(xP1 + 2).toFixed(1)}" y="6" width="${p2W.toFixed(1)}" height="20" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
-        <text x="${(xP1 + 2 + p2W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0F766E">${p2Label}</text>
+        <rect x="${(xP1 + 2).toFixed(1)}" y="6" width="${p2W.toFixed(1)}" height="20" rx="4" fill="${pal.p2Fill}" stroke="${pal.p2Stroke}" stroke-width="1" />
+        <text x="${(xP1 + 2 + p2W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="${pal.p2Text}">${p2Label}</text>
 
-        <rect x="${(xP2 + 2).toFixed(1)}" y="6" width="${p3W.toFixed(1)}" height="20" rx="6" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1" />
-        <text x="${(xP2 + 2 + p3W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="#166534">${p3Label}</text>
+        <rect x="${(xP2 + 2).toFixed(1)}" y="6" width="${p3W.toFixed(1)}" height="20" rx="4" fill="${pal.p3Fill}" stroke="${pal.p3Stroke}" stroke-width="1" />
+        <text x="${(xP2 + 2 + p3W / 2).toFixed(1)}" y="19.2" text-anchor="middle" font-size="8.8" font-weight="800" fill="${pal.p3Text}">${p3Label}</text>
       `;
 
-      // Layer 2: Single clean recovery curve (solid #0F766E -> dashed #15803D)
+      // Layer 2: Single clean recovery curve (solid clinic -> dashed ongoing adaptation)
       let clinicCurveD = '';
       for (let i = 0; i <= 36; i++) {
         const pt = ptAt((i / 36) * clinicFrac);
@@ -4173,10 +4378,10 @@
         const gapMidY = (ptAt(gapMidF).y + painPtAt(gapMidF).y) / 2 + 3;
 
         overlaySVG = `
-          <path d="${gapD}" fill="#FCD34D" opacity="0.40" />
-          <path d="${painD}" fill="none" stroke="#C2410C" stroke-width="3" stroke-linecap="round" />
-          <text x="${xStart + 6}" y="90" font-size="9.2" font-weight="800" fill="#B45309">Pain &amp; Symptoms ↓</text>
-          <text x="${gapMidX.toFixed(1)}" y="${gapMidY.toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="#7C2D12">Capacity Gap</text>
+          <path d="${gapD}" fill="${pal.riskFill}" opacity="${isDark ? '0.24' : '0.16'}" />
+          <path d="${painD}" fill="none" stroke="${pal.risk}" stroke-width="3" stroke-linecap="round" />
+          <text x="${xStart + 6}" y="90" font-size="9.2" font-weight="800" fill="${pal.riskText}">Pain &amp; Symptoms ↓</text>
+          <text x="${gapMidX.toFixed(1)}" y="${gapMidY.toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="${pal.riskText}">Capacity Gap</text>
         `;
       } else if (overlay === 'boombust') {
         const ptRef = ptAt(fracOfWeek(pr1));
@@ -4197,9 +4402,9 @@
           C ${(peak2X + 30).toFixed(1)} ${peak2Y.toFixed(1)}, ${(peak2X + 50).toFixed(1)} 204, 732 204
         `;
         overlaySVG = `
-          <path d="${boomBustD}" fill="none" stroke="#C2410C" stroke-width="2.8" opacity="0.92" stroke-linecap="round" />
-          ${peak1X < 620 ? `<text x="${peak1X.toFixed(1)}" y="${(peak1Y - 6).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#B45309">Flare</text>` : ''}
-          ${peak2X < 690 && peak2X > peak1X + 90 ? `<text x="${peak2X.toFixed(1)}" y="${(peak2Y - 6).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#B45309">Stopping Early (Boom–Bust)</text>` : ''}
+          <path d="${boomBustD}" fill="none" stroke="${pal.risk}" stroke-width="2.8" opacity="0.92" stroke-linecap="round" />
+          ${peak1X < 620 ? `<text x="${peak1X.toFixed(1)}" y="${(peak1Y - 6).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="${pal.riskText}">Flare</text>` : ''}
+          ${peak2X < 690 && peak2X > peak1X + 90 ? `<text x="${peak2X.toFixed(1)}" y="${(peak2Y - 6).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="${pal.riskText}">Stopping Early (Boom–Bust)</text>` : ''}
         `;
       }
 
@@ -4241,37 +4446,37 @@
 
         prMilestonesSVG = `
           ${pr1 !== pr2 ? `
-            <path d="${pinPath(ptPR1.x, ptPR1.y, pr1PinTopX)}" fill="none" stroke="#94A3B8" stroke-width="1.2" />
-            <circle cx="${ptPR1.x.toFixed(1)}" cy="${ptPR1.y.toFixed(1)}" r="5.8" fill="#B45309" stroke="#FFFFFF" stroke-width="2" />
+            <path d="${pinPath(ptPR1.x, ptPR1.y, pr1PinTopX)}" fill="none" stroke="${pal.pinLine}" stroke-width="1.2" />
+            <circle cx="${ptPR1.x.toFixed(1)}" cy="${ptPR1.y.toFixed(1)}" r="5.8" fill="${pal.risk}" stroke="${pal.dotStroke}" stroke-width="2" />
             <g transform="translate(${pr1BoxX.toFixed(1)}, 35)">
-              <rect x="0" y="0" width="${pr1W}" height="33" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2" />
-              <text x="${pr1W / 2}" y="13.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#B45309">Check-In 1 (PR1) • Wk ${pr1}</text>
-              <text x="${pr1W / 2}" y="25" text-anchor="middle" font-size="8.6" font-weight="600" fill="#334155">${fmtDDMMM(dates.pr1Date)} • Symptom &amp; Load</text>
+              <rect x="0" y="0" width="${pr1W}" height="33" rx="6" fill="${pal.cardBg}" stroke="${pal.p1Stroke}" stroke-width="1.2" />
+              <text x="${pr1W / 2}" y="13.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="${pal.p1Text}">Check-In 1 (PR1) • Wk ${pr1}</text>
+              <text x="${pr1W / 2}" y="25" text-anchor="middle" font-size="8.6" font-weight="600" fill="${pal.textMuted}">${fmtDDMMM(dates.pr1Date)} • Symptom &amp; Load</text>
             </g>
           ` : ''}
 
-          <path d="${pinPath(ptPR2.x, ptPR2.y, pr2PinTopX)}" fill="none" stroke="#94A3B8" stroke-width="1.2" />
-          <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="5.8" fill="#15803D" stroke="#FFFFFF" stroke-width="2" />
+          <path d="${pinPath(ptPR2.x, ptPR2.y, pr2PinTopX)}" fill="none" stroke="${pal.pinLine}" stroke-width="1.2" />
+          <circle cx="${ptPR2.x.toFixed(1)}" cy="${ptPR2.y.toFixed(1)}" r="5.8" fill="${pal.adapt}" stroke="${pal.dotStroke}" stroke-width="2" />
           <g transform="translate(${pr2BoxX.toFixed(1)}, 35)">
-            <rect x="0" y="0" width="${pr2W}" height="33" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2" />
-            <text x="${pr2W / 2}" y="13.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#166534">${starterMode ? 'Starter Review • Wk 4' : (pr1 === pr2 ? `PR1 &amp; PR2 Review • Wk ${pr2}` : `Plan Review (PR2) • Wk ${pr2}`)}</text>
-            <text x="${pr2W / 2}" y="25" text-anchor="middle" font-size="8.6" font-weight="600" fill="#334155">${fmtDDMMM(dates.pr2Date)} • ${starterMode ? 'Continue, Taper or Pause' : 'Review &amp; Handover'}</text>
+            <rect x="0" y="0" width="${pr2W}" height="33" rx="6" fill="${pal.cardBg}" stroke="${pal.adaptStroke}" stroke-width="1.2" />
+            <text x="${pr2W / 2}" y="13.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="${pal.adaptText}">${starterMode ? 'Starter Review • Wk 4' : (pr1 === pr2 ? `PR1 &amp; PR2 Review • Wk ${pr2}` : `Plan Review (PR2) • Wk ${pr2}`)}</text>
+            <text x="${pr2W / 2}" y="25" text-anchor="middle" font-size="8.6" font-weight="600" fill="${pal.textMuted}">${fmtDDMMM(dates.pr2Date)} • ${starterMode ? 'Continue, Taper or Pause' : 'Review &amp; Handover'}</text>
           </g>
         `;
       }
 
       // Left Y-Axis Labels
       const yAxisLabelsSVG = overlay === 'capacity' ? `
-        <text x="86" y="100" text-anchor="end" font-size="10" font-weight="800" fill="#0F172A">High</text>
-        <text x="86" y="159" text-anchor="end" font-size="10" font-weight="700" fill="#64748B">Mid</text>
-        <text x="86" y="215" text-anchor="end" font-size="10" font-weight="800" fill="#0F172A">Low</text>
+        <text x="86" y="100" text-anchor="end" font-size="10" font-weight="800" fill="${pal.textMain}">High</text>
+        <text x="86" y="159" text-anchor="end" font-size="10" font-weight="700" fill="${pal.textSoft}">Mid</text>
+        <text x="86" y="215" text-anchor="end" font-size="10" font-weight="800" fill="${pal.textMain}">Low</text>
       ` : `
-        <text x="12" y="94" font-size="9.6" font-weight="800" fill="#15803D">Resilience &amp;</text>
-        <text x="12" y="106" font-size="9.6" font-weight="800" fill="#15803D">Wellness</text>
-        <text x="12" y="153" font-size="9.6" font-weight="800" fill="#0F766E">Load</text>
-        <text x="12" y="165" font-size="9.6" font-weight="800" fill="#0F766E">Tolerance</text>
-        <text x="12" y="204" font-size="9.6" font-weight="800" fill="#B45309">Relief &amp;</text>
-        <text x="12" y="216" font-size="9.6" font-weight="800" fill="#B45309">Calming</text>
+        <text x="12" y="94" font-size="9.6" font-weight="800" fill="${pal.adaptText}">Resilience &amp;</text>
+        <text x="12" y="106" font-size="9.6" font-weight="800" fill="${pal.adaptText}">Wellness</text>
+        <text x="12" y="153" font-size="9.6" font-weight="800" fill="${pal.clinic}">Load</text>
+        <text x="12" y="165" font-size="9.6" font-weight="800" fill="${pal.clinic}">Tolerance</text>
+        <text x="12" y="204" font-size="9.6" font-weight="800" fill="${pal.p1Text}">Relief &amp;</text>
+        <text x="12" y="216" font-size="9.6" font-weight="800" fill="${pal.p1Text}">Calming</text>
       `;
 
       // Layer 3: Unified Linear Weeks X-Axis (y = 220 .. 239)
@@ -4286,8 +4491,8 @@
         const label = wk === 0 ? 'Start' : `Wk ${wk}`;
         const anchor = wk === 0 ? 'start' : (wk === axisMaxWeeks ? 'end' : 'middle');
         return `
-          <line x1="${tx.toFixed(1)}" y1="220" x2="${tx.toFixed(1)}" y2="225" stroke="${isPlanEnd ? '#0F766E' : '#94A3B8'}" stroke-width="${isPlanEnd ? '1.6' : '1'}" />
-          <text x="${tx.toFixed(1)}" y="236" text-anchor="${anchor}" font-size="9" font-weight="${isPlanEnd ? '800' : '600'}" fill="${isPlanEnd ? '#0F766E' : '#64748B'}">${label}</text>
+          <line x1="${tx.toFixed(1)}" y1="220" x2="${tx.toFixed(1)}" y2="225" stroke="${isPlanEnd ? pal.clinic : pal.pinLine}" stroke-width="${isPlanEnd ? '1.6' : '1'}" />
+          <text x="${tx.toFixed(1)}" y="236" text-anchor="${anchor}" font-size="9" font-weight="${isPlanEnd ? '800' : '600'}" fill="${isPlanEnd ? pal.clinic : pal.textSoft}">${label}</text>
         `;
       }).join('');
 
@@ -4310,64 +4515,67 @@
         <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guided Recovery Roadmap">
           <defs>
             <linearGradient id="${prefix}-shade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0F766E" stop-opacity="0.14" />
-              <stop offset="100%" stop-color="#0F766E" stop-opacity="0.01" />
+              <stop offset="0%" stop-color="${pal.clinic}" stop-opacity="${isDark ? '0.20' : '0.10'}" />
+              <stop offset="100%" stop-color="${pal.clinic}" stop-opacity="0.01" />
             </linearGradient>
           </defs>
+
+          <!-- Background Canvas -->
+          <rect x="0" y="0" width="760" height="285" rx="6" fill="${pal.canvasBg}" />
 
           <!-- Layer 1: Always-Visible 3 Phases of Healing -->
           ${phaseBandsSVG}
 
           <!-- Subtle Y-Axis Guides -->
-          <line x1="94" y1="96" x2="738" y2="96" stroke="#E2E8F0" stroke-width="1" />
-          <line x1="94" y1="156" x2="738" y2="156" stroke="#E2E8F0" stroke-width="1" />
-          <line x1="94" y1="220" x2="738" y2="220" stroke="#CBD5E1" stroke-width="1.2" />
+          <line x1="94" y1="96" x2="738" y2="96" stroke="${pal.gridLine}" stroke-width="1" />
+          <line x1="94" y1="156" x2="738" y2="156" stroke="${pal.gridLine}" stroke-width="1" />
+          <line x1="94" y1="220" x2="738" y2="220" stroke="${pal.axisLine}" stroke-width="1.2" />
           ${yAxisLabelsSVG}
 
           <!-- Layer 2: Clean Recovery Curve + Active Clinical Overlay -->
           <path d="${shadeD}" fill="url(#${prefix}-shade)" />
-          <line x1="${xClinicEnd.toFixed(1)}" y1="70" x2="${xClinicEnd.toFixed(1)}" y2="220" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.42" />
+          <line x1="${xClinicEnd.toFixed(1)}" y1="70" x2="${xClinicEnd.toFixed(1)}" y2="220" stroke="${pal.clinic}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.48" />
 
           ${overlaySVG}
 
-          <!-- Ongoing Adaptation Curve (Dashed Emerald beyond Clinic Plan) -->
-          <path d="${adaptCurveD}" fill="none" stroke="#15803D" stroke-width="3.6" stroke-dasharray="6 5" opacity="0.82" stroke-linecap="round" />
+          <!-- Ongoing Adaptation Curve (Dashed beyond Clinic Plan) -->
+          <path d="${adaptCurveD}" fill="none" stroke="${pal.adapt}" stroke-width="3.6" stroke-dasharray="6 5" opacity="0.86" stroke-linecap="round" />
 
-          <!-- Supervised Clinic Plan Curve (Solid Modern Medical Teal, dot-free) -->
-          <path d="${clinicCurveD}" fill="none" stroke="#0F766E" stroke-width="4.6" stroke-linecap="round" />
+          <!-- Supervised Clinic Plan Curve (Solid, dot-free) -->
+          <path d="${clinicCurveD}" fill="none" stroke="${pal.clinic}" stroke-width="4.6" stroke-linecap="round" />
 
           <!-- Start Marker -->
-          <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="7" fill="#0F766E" opacity="0.18" />
-          <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="4.2" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.8" />
+          <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="7" fill="${pal.clinic}" opacity="0.22" />
+          <circle cx="${ptStart.x.toFixed(1)}" cy="${ptStart.y.toFixed(1)}" r="4.2" fill="${pal.clinic}" stroke="${pal.dotStroke}" stroke-width="1.8" />
 
           <!-- End-of-Plan Marker (always crisp even when PR labels are hidden) -->
-          <circle cx="${ptClinicEnd.x.toFixed(1)}" cy="${ptClinicEnd.y.toFixed(1)}" r="5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2" />
+          <circle cx="${ptClinicEnd.x.toFixed(1)}" cy="${ptClinicEnd.y.toFixed(1)}" r="5" fill="${pal.clinic}" stroke="${pal.dotStroke}" stroke-width="2" />
 
           <!-- Toggleable PR1/PR2 Milestone Pins & Callout Boxes -->
           ${prMilestonesSVG}
 
           <!-- Target Resilience Goal Marker & Pill -->
-          <line x1="${ptGoal.x.toFixed(1)}" y1="68" x2="${ptGoal.x.toFixed(1)}" y2="${(ptGoal.y - 8).toFixed(1)}" stroke="#94A3B8" stroke-width="1.2" />
+          <line x1="${ptGoal.x.toFixed(1)}" y1="68" x2="${ptGoal.x.toFixed(1)}" y2="${(ptGoal.y - 8).toFixed(1)}" stroke="${pal.pinLine}" stroke-width="1.2" />
           <g transform="translate(642, 37)">
-            <rect x="0" y="0" width="94" height="30" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2" />
-            <text x="47" y="13" text-anchor="middle" font-size="8.8" font-weight="800" fill="#166534">Target Goal</text>
-            <text x="47" y="24" text-anchor="middle" font-size="8.4" font-weight="800" fill="#15803D">Resilient ✓</text>
+            <rect x="0" y="0" width="94" height="30" rx="6" fill="${pal.adaptBg}" stroke="${pal.adaptStroke}" stroke-width="1.2" />
+            <text x="47" y="13" text-anchor="middle" font-size="8.8" font-weight="800" fill="${pal.adaptText}">Target Goal</text>
+            <text x="47" y="24" text-anchor="middle" font-size="8.4" font-weight="800" fill="${pal.adaptText}">Resilient ✓</text>
           </g>
-          <circle cx="${ptGoal.x.toFixed(1)}" cy="${ptGoal.y.toFixed(1)}" r="6.8" fill="#15803D" stroke="#FFFFFF" stroke-width="2" />
-          <path d="M ${(ptGoal.x - 2.8).toFixed(1)} ${ptGoal.y.toFixed(1)} L ${(ptGoal.x - 0.7).toFixed(1)} ${(ptGoal.y + 2.2).toFixed(1)} L ${(ptGoal.x + 3.2).toFixed(1)} ${(ptGoal.y - 2.2).toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${ptGoal.x.toFixed(1)}" cy="${ptGoal.y.toFixed(1)}" r="6.8" fill="${pal.adapt}" stroke="${pal.dotStroke}" stroke-width="2" />
+          <path d="M ${(ptGoal.x - 2.8).toFixed(1)} ${ptGoal.y.toFixed(1)} L ${(ptGoal.x - 0.7).toFixed(1)} ${(ptGoal.y + 2.2).toFixed(1)} L ${(ptGoal.x + 3.2).toFixed(1)} ${(ptGoal.y - 2.2).toFixed(1)}" fill="none" stroke="${pal.dotStroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 
           <!-- Layer 3: Unified Bottom Linear Weeks X-Axis + Single Sleek Clinic Plan Span Bar -->
-          <text x="86" y="236" text-anchor="end" font-size="9" font-weight="800" fill="#64748B">Weeks</text>
+          <text x="86" y="236" text-anchor="end" font-size="9" font-weight="800" fill="${pal.textSoft}">Weeks</text>
           ${xAxisTicksSVG}
 
-          <rect x="${xStart}" y="248" width="${visClinicBarW.toFixed(1)}" height="26" rx="8" fill="#0F766E" />
-          <text x="${(xStart + visClinicBarW / 2).toFixed(1)}" y="264.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">
+          <rect x="${xStart}" y="248" width="${visClinicBarW.toFixed(1)}" height="26" rx="6" fill="${pal.clinic}" />
+          <text x="${(xStart + visClinicBarW / 2).toFixed(1)}" y="264.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="${pal.clinicText}">
             ${clinicBarText}
           </text>
 
           ${remAfterBarW >= 82 ? `
-            <rect x="${(xStart + visClinicBarW + 6).toFixed(1)}" y="248" width="${remAfterBarW.toFixed(1)}" height="26" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1" />
-            <text x="${(xStart + visClinicBarW + 6 + remAfterBarW / 2).toFixed(1)}" y="264.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#166534">
+            <rect x="${(xStart + visClinicBarW + 6).toFixed(1)}" y="248" width="${remAfterBarW.toFixed(1)}" height="26" rx="6" fill="${pal.adaptBg}" stroke="${pal.adaptStroke}" stroke-width="1" />
+            <text x="${(xStart + visClinicBarW + 6 + remAfterBarW / 2).toFixed(1)}" y="264.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="${pal.adaptText}">
               ${remAfterBarW < 155 ? 'Wellness →' : 'Ongoing Adaptation &amp; Wellness →'}
             </text>
           ` : ''}
@@ -5440,9 +5648,12 @@
     function openExplainersModal() {
       const overlay = document.getElementById('explainers-modal');
       const frame = document.getElementById('explainers-iframe');
+      const activeTheme = getActiveTheme();
       if (!explainersLoaded && frame) {
-        frame.src = 'explainers.html?embed=1';
+        frame.src = `explainers.html?embed=1&theme=${activeTheme}`;
         explainersLoaded = true;
+      } else if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'set-theme', theme: activeTheme }, '*');
       }
       overlay.classList.add('open');
       document.body.classList.add('overlay-locked');
@@ -5787,7 +5998,46 @@
       }
     });
 
+    // -------------------------------------------------------------------------
+    // DUAL-THEME ENGINE (SWISS BIOMECHANICAL EDITORIAL LIGHT / TOPOGRAPHIC DARK)
+    // Persists only non-PHI theme preference under west_clinic_theme_v1.
+    // -------------------------------------------------------------------------
+    const THEME_STORAGE_KEY = 'west_clinic_theme_v1';
+
+    function getActiveTheme() {
+      return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    }
+
+    function syncThemeUI() {
+      const isDark = getActiveTheme() === 'dark';
+      document.querySelectorAll('.theme-toggle-label').forEach(el => {
+        el.textContent = isDark ? 'Swiss Light' : 'Topographic Dark';
+      });
+      document.querySelectorAll('.theme-toggle-icon').forEach(el => {
+        el.textContent = isDark ? '☀' : '◐';
+      });
+      const frame = document.getElementById('explainers-iframe');
+      if (frame && frame.contentWindow && explainersLoaded) {
+        frame.contentWindow.postMessage({ type: 'set-theme', theme: isDark ? 'dark' : 'light' }, '*');
+      }
+    }
+
+    function applyTheme(theme) {
+      const next = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch (e) {}
+      syncThemeUI();
+      render();
+    }
+
+    function toggleTheme() {
+      applyTheme(getActiveTheme() === 'dark' ? 'light' : 'dark');
+    }
+
     // Initial render
+    syncThemeUI();
     render();
   </script>
 </body>
